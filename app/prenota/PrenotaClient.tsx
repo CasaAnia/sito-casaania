@@ -8,6 +8,8 @@ import Image from 'next/image'
 import { MessageCircle } from 'lucide-react'
 import { ROOMS, roomPricing } from '@/lib/rooms'
 import { sendSiteEvent } from '@/lib/siteEvents'
+import NottiDisponibili from './NottiDisponibili'
+import { nottiDelPeriodo, periodiDelleNotti, giornoDopo, elencoNotti } from '@/lib/nottiRichieste'
 
 // Foto di copertina delle camere: nella proposta alternativa la camera si
 // presenta con la sua foto, non solo col nome
@@ -92,6 +94,12 @@ function countNights(checkIn: string, checkOut: string): number {
 }
 
 type Segment = { roomId: string; roomName: string; checkIn: string; checkOut: string }
+type PartialAvailability = {
+  checkIn: string
+  checkOut: string
+  nights: number
+  solution: Segment[]
+}
 type Step = 'form' | 'secondStay' | 'confirm' | 'done' | 'error'
 
 const inputClass =
@@ -127,15 +135,21 @@ export default function PrenotaClient() {
   }
   const demoEsaurito = demoParam === 'esaurito'
   const demoErrore = demoParam === 'errore'
+  const demoParziale = demoParam === 'parziale'
+  const demoPeriodiParziali: PartialAvailability[] = demoParziale ? [
+    { checkIn: '2027-09-25', checkOut: '2027-09-27', nights: 2, solution: [{ roomId: ROOMS[0].id, roomName: ROOMS[0].name, checkIn: '2027-09-25', checkOut: '2027-09-27' }] },
+    { checkIn: '2027-09-23', checkOut: '2027-09-24', nights: 1, solution: [{ roomId: ROOMS[0].id, roomName: ROOMS[0].name, checkIn: '2027-09-23', checkOut: '2027-09-24' }] },
+  ] : []
 
   const [form, setForm] = useState({
     firstName: demoDone ? 'Mario' : '',
     lastName: demoDone ? 'Rossi' : '',
     phone: demoDone ? '333 123 4567' : '',
     notes: '',
+    selectedNights: null as string[] | null,
     numGuests: '1',
-    checkIn: getTodayStr(),
-    checkOut: getTomorrowStr(),
+    checkIn: demoParziale ? '2027-09-20' : getTodayStr(),
+    checkOut: demoParziale ? '2027-09-28' : getTomorrowStr(),
     preferredRoomId: demoConfirm || demoDoppione2 || demoDoppione3 ? 'bfe8414c-97de-4aae-96c0-c6b0225d1a05' : demoConfirmUno ? 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1' : preselectedRoomId,
     // Honeypot: resta vuoto per gli umani. Il nome del campo NON deve
     // somigliare a niente di autocompilabile (website/url/azienda...):
@@ -156,7 +170,7 @@ export default function PrenotaClient() {
     return () => clearTimeout(t)
   }, [])
   const [step, setStep] = useState<Step>(
-    demoConfirm || demoConfirmUno ? 'confirm' : demoDone || demoDoppione || demoDoppione2 || demoDoppione3 ? 'done' : demoEsaurito || demoErrore ? 'error' : 'form'
+    demoConfirm || demoConfirmUno ? 'confirm' : demoDone || demoDoppione || demoDoppione2 || demoDoppione3 ? 'done' : demoEsaurito || demoErrore || demoParziale ? 'error' : 'form'
   )
   const [solution, setSolution] = useState<Segment[]>(
     demoDone
@@ -169,6 +183,7 @@ export default function PrenotaClient() {
             ? [{ roomId: 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1', roomName: 'Singola Amelia', checkIn: getTodayStr(), checkOut: getTomorrowStr() }]
             : []
   )
+  const [partialSelection, setPartialSelection] = useState<string[]>(demoPeriodiParziali.flatMap(p => nottiDelPeriodo(p.checkIn, p.checkOut)).sort())
   const [multiRoom, setMultiRoom] = useState(false)
   const [duplicate, setDuplicate] = useState(demoDoppione || demoDoppione2 || demoDoppione3)
   // Sistemazione proposta dalla verifica, in attesa del "sì" dell'ospite
@@ -201,10 +216,14 @@ export default function PrenotaClient() {
   const [allowSecondStay, setAllowSecondStay] = useState(false)
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState(demoErrore ? 'Errore di connessione. Riprova.' : '')
-  // 'full' = davvero nessuna disponibilità (409); 'tech' = qualsiasi altro
-  // problema. Prima ogni errore diventava "tutto esaurito": una bugia che
-  // mandava i clienti su Booking.
-  const [errorKind, setErrorKind] = useState<'full' | 'tech'>(demoEsaurito ? 'full' : 'tech')
+  // 'full' = davvero nessuna disponibilità, 'partial' = esiste un tratto
+  // continuo più breve, 'tech' = qualsiasi altro problema. Prima ogni 409
+  // diventava "tutto esaurito" anche quando qualche notte era libera.
+  const [errorKind, setErrorKind] = useState<'full' | 'partial' | 'tech'>(demoParziale ? 'partial' : demoEsaurito ? 'full' : 'tech')
+  const [partialAvailability, setPartialAvailability] = useState<PartialAvailability | null>(demoPeriodiParziali[0] ?? null)
+  const [partialAlternatives, setPartialAlternatives] = useState<PartialAvailability[]>(demoPeriodiParziali)
+  const [partialRequestedDates, setPartialRequestedDates] = useState(demoParziale ? { checkIn: '2027-09-20', checkOut: '2027-09-28' } : { checkIn: '', checkOut: '' })
+  const requestInFlight = useRef(false)
   const formStarted = useRef(false)
 
   function set(field: string, value: string) {
@@ -212,7 +231,7 @@ export default function PrenotaClient() {
       formStarted.current = true
       sendSiteEvent('modulo_iniziato', '/prenota')
     }
-    setForm(f => ({ ...f, [field]: value }))
+    setForm(f => ({ ...f, [field]: value, selectedNights: null }))
   }
 
   // Ogni cambio di schermata riparte dall'alto: senza questo si atterra a
@@ -221,20 +240,28 @@ export default function PrenotaClient() {
     window.scrollTo(0, 0)
   }, [step])
 
-  async function callApi(extra: Record<string, unknown>) {
+  async function callApi(extra: Record<string, unknown>, formOverride: Partial<typeof form> = {}) {
     const res = await fetch('/api/prenota', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...form, numGuests: Number(form.numGuests), ...extra }),
+      body: JSON.stringify({ ...form, ...formOverride, numGuests: Number(form.numGuests), ...extra }),
     })
     const data = await res.json()
     return { res, data }
   }
 
-  function showError(res: Response, data: { error?: string }) {
+  function showError(res: Response, data: { error?: string; partialAvailability?: PartialAvailability; partialAlternatives?: PartialAvailability[] }, dates = form) {
     sendSiteEvent('richiesta_errore', '/prenota')
     setErrorMsg(data.error || 'Errore durante la prenotazione')
-    setErrorKind(res.status === 409 ? 'full' : 'tech')
+    const partial = res.status === 409 && Array.isArray(data.partialAvailability?.solution)
+      && data.partialAvailability?.checkIn && data.partialAvailability.checkOut
+      ? data.partialAvailability
+      : null
+    setPartialSelection((partial ? (data.partialAlternatives?.length ? data.partialAlternatives : [partial]) : []).flatMap(p => nottiDelPeriodo(p.checkIn, p.checkOut)).sort())
+    setPartialAvailability(partial)
+    setPartialAlternatives(partial ? (data.partialAlternatives?.length ? data.partialAlternatives : [partial]) : [])
+    setPartialRequestedDates({ checkIn: dates.checkIn, checkOut: dates.checkOut })
+    setErrorKind(partial ? 'partial' : res.status === 409 ? 'full' : 'tech')
     setStep('error')
   }
 
@@ -252,15 +279,18 @@ export default function PrenotaClient() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setAllowSecondStay(false)
-    await submitRequest(false)
+    setForm(f => ({ ...f, selectedNights: null }))
+    await submitRequest(false, { selectedNights: null })
   }
 
-  async function submitRequest(secondStayOk: boolean) {
+  async function submitRequest(secondStayOk: boolean, dateOverride?: Partial<typeof form>) {
+    if (requestInFlight.current) return
+    requestInFlight.current = true
     setLoading(true)
     setErrorMsg('')
     try {
-      const check = await callApi({ checkOnly: true, secondStayOk })
-      if (!check.res.ok) { showError(check.res, check.data); return }
+      const check = await callApi({ checkOnly: true, secondStayOk }, dateOverride)
+      if (!check.res.ok) { showError(check.res, check.data, { ...form, ...dateOverride }); return }
       if (check.data.duplicate) { showDone(check.data); return }
       if (check.data.needsIntent) {
         setRecentPending(check.data.recentPending)
@@ -270,7 +300,7 @@ export default function PrenotaClient() {
 
       const sol: Segment[] = check.data.solution
       const needsConfirm =
-        check.data.multiRoom || (form.preferredRoomId !== '' && sol[0]?.roomId !== form.preferredRoomId)
+        Boolean(dateOverride && 'selectedNights' in dateOverride ? dateOverride.selectedNights : form.selectedNights) || check.data.multiRoom || (form.preferredRoomId !== '' && sol[0]?.roomId !== form.preferredRoomId)
       if (needsConfirm) {
         setProposal(sol)
         setProposalMultiRoom(check.data.multiRoom)
@@ -281,31 +311,49 @@ export default function PrenotaClient() {
       }
 
       // Fase 2 diretta: la camera è quella chiesta (o nessuna preferenza)
-      const book = await callApi({ secondStayOk })
-      if (!book.res.ok) { showError(book.res, book.data) } else { showDone(book.data) }
+      const book = await callApi({ secondStayOk }, dateOverride)
+      if (!book.res.ok) { showError(book.res, book.data, { ...form, ...dateOverride }) }
+      else if (book.data.needsIntent) { setRecentPending(book.data.recentPending); setStep('secondStay') }
+      else if (book.data.needsConfirmation) { setProposal(book.data.solution); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata: controlli la sistemazione aggiornata prima di inviare.'); setStep('confirm') }
+      else { showDone(book.data) }
     } catch {
       setErrorMsg('Errore di connessione. Riprova.')
       setErrorKind('tech')
       setStep('error')
     } finally {
+      requestInFlight.current = false
       setLoading(false)
     }
   }
 
+  async function handlePartialAccept() {
+    if (partialSelection.length === 0 || requestInFlight.current) return
+    const dates = { checkIn: partialSelection[0], checkOut: giornoDopo(partialSelection.at(-1)!), selectedNights: partialSelection }
+    setForm(f => ({ ...f, ...dates }))
+    await submitRequest(allowSecondStay, dates)
+  }
+
   // Fase 2 dopo il "sì" dell'ospite sulla camera scelta tra quelle libere
   async function handleConfirm() {
+    if (requestInFlight.current) return
+    requestInFlight.current = true
     setLoading(true)
     try {
       const book = await callApi({
         preferredRoomId: confirmRoomId || (proposal.length === 1 ? proposal[0].roomId : form.preferredRoomId),
         secondStayOk: allowSecondStay,
+        ...(form.selectedNights ? { acceptedSolution: proposal } : {}),
       })
-      if (!book.res.ok) { showError(book.res, book.data) } else { showDone(book.data) }
+      if (!book.res.ok) { showError(book.res, book.data) }
+      else if (book.data.needsIntent) { setRecentPending(book.data.recentPending); setStep('secondStay') }
+      else if (book.data.needsConfirmation) { setProposal(book.data.solution); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata: controlli la sistemazione aggiornata prima di inviare.'); setStep('confirm') }
+      else { showDone(book.data) }
     } catch {
       setErrorMsg('Errore di connessione. Riprova.')
       setErrorKind('tech')
       setStep('error')
     } finally {
+      requestInFlight.current = false
       setLoading(false)
     }
   }
@@ -337,14 +385,15 @@ export default function PrenotaClient() {
 
   const roomOptions = getRoomOptions(Number(form.numGuests))
   const selectedRoom = roomOptions.find(r => r.id === form.preferredRoomId)
-  const nights = countNights(form.checkIn, form.checkOut)
+  const nights = form.selectedNights?.length ?? countNights(form.checkIn, form.checkOut)
+  const periodSummary = form.selectedNights ? `notti del ${elencoNotti(form.selectedNights)}` : `dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}`
 
   // Doppione con date diverse: l'ospite non sta rimandando la stessa
   // richiesta, sta provando a cambiare il soggiorno. Il messaggio deve
   // dirlo chiaramente invece di un generico "già ricevuta".
   const dupCheckIn = solution.reduce((a, s) => (a === '' || s.checkIn < a ? s.checkIn : a), '')
   const dupCheckOut = solution.reduce((a, s) => (s.checkOut > a ? s.checkOut : a), '')
-  const dupSameDates = dupCheckIn === form.checkIn && dupCheckOut === form.checkOut
+  const dupSameDates = form.selectedNights ? JSON.stringify([...new Set(solution.flatMap(s => nottiDelPeriodo(s.checkIn, s.checkOut)))].sort()) === JSON.stringify(form.selectedNights) : dupCheckIn === form.checkIn && dupCheckOut === form.checkOut
   // Stessa camera già richiesta (o nessuna preferenza): insieme alle stesse
   // date è un semplice reinvio. Se invece l'ospite continua a chiedere
   // un'altra camera, va mostrata anche quella (voluto da Ania, ago 2026)
@@ -357,7 +406,7 @@ export default function PrenotaClient() {
     .map(seg => `la ${seg.roomName}, dal ${formatDate(seg.checkIn)} al ${formatDate(seg.checkOut)}`)
     .join(' e ')
 
-  const requestSummary = `${form.numGuests} ${Number(form.numGuests) === 1 ? 'persona' : 'persone'}, dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}`
+  const requestSummary = `${form.numGuests} ${Number(form.numGuests) === 1 ? 'persona' : 'persone'}, ${periodSummary}`
 
   return (
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
@@ -602,6 +651,22 @@ export default function PrenotaClient() {
         })()}
 
         {step === 'confirm' && (() => {
+          if (form.selectedNights) return (
+            <div className="text-center">
+              <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6">Le notti della sua richiesta</h2>
+              {errorMsg && <p role="alert" className="mb-4">{errorMsg}</p>}
+              <div className="bg-white rounded-2xl p-5 text-left border border-gray-100 mb-6">
+                <p className="font-semibold">Notti del {elencoNotti(form.selectedNights)}</p>
+                <p className="text-sm mt-2 mb-4">{nights} {nights === 1 ? 'notte' : 'notti'} in totale · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
+                {proposal.map((s, i) => <p key={i} className="text-sm mb-3"><strong>{s.roomName}</strong><br />Arrivo {formatDate(s.checkIn)} · Partenza {formatDate(s.checkOut)}</p>)}
+                {periodiDelleNotti(form.selectedNights).length > 1 && <p className="text-sm font-medium">Le altre notti sono escluse: tra questi periodi dovrà lasciare la camera.</p>}
+                {proposalMultiRoom && <p className="text-sm mt-3">Le notti selezionate prevedono camere diverse.</p>}
+              </div>
+              <button onClick={handleConfirm} disabled={loading} className="w-full min-h-12 bg-green-700 text-white font-semibold py-4 px-4 rounded-2xl disabled:opacity-60">{loading ? 'Invio...' : 'Invia un’unica richiesta per queste notti'}</button>
+              <button disabled={loading} onClick={() => { setStep('error'); setErrorKind('partial') }} className="w-full min-h-12 mt-3 underline">Modifica le notti selezionate</button>
+              <p className="text-sm text-[#6f6a5e] mt-5">La richiesta non riserva le camere. Ania ricontrollerà la disponibilità e le risponderà personalmente.</p>
+            </div>
+          )
           // "Matrimoniale Allegra" → "Allegra": nella conversazione si dice
           // "la camera Allegra", il tipo è già noto dal form
           const shortName = (n?: string) => (n || '').split(' ').pop()
@@ -870,13 +935,14 @@ export default function PrenotaClient() {
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
               <p className="font-semibold text-[#1f3d2f] mb-3">Riepilogo</p>
               <p className="text-sm text-[#3a3a35] mb-1">{form.firstName} {form.lastName} · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
-              <p className="text-sm text-[#3a3a35] mb-3">Dal {formatDate(form.checkIn)} al {formatDate(form.checkOut)}</p>
-              {multiRoom ? (
+              <p className="text-sm text-[#3a3a35] mb-3 capitalize">{periodSummary}</p>
+              {form.selectedNights && <p className="text-sm mb-3">Solo queste {nights} {nights === 1 ? 'notte' : 'notti'}. Le altre notti sono escluse dalla richiesta.</p>}
+              {multiRoom || (form.selectedNights && solution.length > 1) ? (
                 <>
                   <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3">
-                    <p className="text-amber-800 text-sm font-semibold mb-1">Soggiorno con cambio camera</p>
+                    <p className="text-amber-800 text-sm font-semibold mb-1">{multiRoom ? 'Soggiorno con cambio camera' : 'Periodi richiesti'}</p>
                     <p className="text-amber-700 text-xs">
-                      Per le date richieste il soggiorno è diviso in più camere. Per chiarimenti chiama direttamente la proprietaria.
+                      {multiRoom ? 'Le notti richieste prevedono più camere.' : 'Le notti tra un periodo e l’altro sono escluse.'} Ania ricontrollerà personalmente la sistemazione.
                     </p>
                   </div>
                   {solution.map((seg, i) => (
@@ -907,6 +973,42 @@ export default function PrenotaClient() {
               {duplicate ? 'Scrivi ad Ania su WhatsApp' : 'Scrivi su WhatsApp'}
             </a>
             <Link href="/" className="inline-block text-sm font-semibold text-[#23231e] underline py-2">Torna alla home</Link>
+          </div>
+        )}
+
+        {step === 'error' && errorKind === 'partial' && partialAvailability && (
+          <div className="text-center">
+            <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance">
+              Purtroppo sono disponibili solo alcune notti
+            </h2>
+            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
+              <p className="text-[#3a3a35] text-base leading-relaxed">
+                Non possiamo ospitarla per tutto il periodo richiesto, <strong>{formatPeriodo(partialRequestedDates.checkIn, partialRequestedDates.checkOut)}</strong>.{' '}
+                Al momento possiamo proporle soltanto queste notti:
+              </p>
+              <NottiDisponibili checkIn={partialRequestedDates.checkIn} checkOut={partialRequestedDates.checkOut} periodi={partialAlternatives}
+                selezionate={partialSelection} onChange={setPartialSelection} disabled={loading} />
+              <div className="mt-5 rounded-xl bg-[#f5f3eb] p-4" aria-live="polite">
+                <p className="font-semibold text-[#1f3d2f]">{partialSelection.length ? `${partialSelection.length} ${partialSelection.length === 1 ? 'notte selezionata' : 'notti selezionate'}` : 'Selezioni almeno una notte'}</p>
+                {partialSelection.length > 0 && <p className="text-sm mt-1">Notti del {elencoNotti(partialSelection)}</p>}
+                {periodiDelleNotti(partialSelection).map(p => <p key={p.arrivo} className="text-sm text-[#6f6a5e] mt-2">Arrivo {formatDate(p.arrivo)} · Partenza {formatDate(p.partenza)}</p>)}
+                {periodiDelleNotti(partialSelection).length > 1 && <p className="text-sm mt-3 font-medium">Sono periodi separati: le notti tra un periodo e l’altro non sono incluse.</p>}
+              </div>
+            </div>
+            <p className="text-[#3a3a35] text-base leading-relaxed mb-8">
+              Vuole comunque inviare la richiesta per queste notti?
+            </p>
+            <button onClick={handlePartialAccept} disabled={loading || partialSelection.length === 0}
+              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-base mb-3 disabled:opacity-60">
+              {loading ? 'Verifica disponibilità...' : 'Prosegui con le notti selezionate'}
+            </button>
+            <button onClick={() => { setPartialAvailability(null); setForm(f => ({ ...f, ...partialRequestedDates, selectedNights: null })); setStep('form') }} disabled={loading}
+              className="block w-full border-2 border-gray-300 text-[#3a3a35] font-semibold py-3.5 rounded-2xl text-sm bg-white">
+              ← Preferisco cambiare le date
+            </button>
+            <p className="text-sm text-[#6f6a5e] leading-relaxed mt-5">
+              La richiesta non è vincolante e non riserva la camera. Ania verificherà personalmente la disponibilità e le risponderà su WhatsApp o per telefono.
+            </p>
           </div>
         )}
 

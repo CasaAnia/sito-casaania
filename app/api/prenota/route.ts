@@ -4,6 +4,8 @@ import { createAdminClient } from '@/lib/supabaseAdmin'
 import { costruisciCorpo, inviaAlGestionale, GESTIONALE_URL_DEFAULT } from '@/lib/richiesteGestionale'
 import { avvisaRipiego } from '@/lib/ripiego'
 import { inviaEmailRipiego } from '@/lib/emailRipiego'
+import { periodiDisponibili } from '@/lib/disponibilitaParziale'
+import { selezioneNottiValida, periodiDelleNotti, nottiDellaRichiesta, elencoNotti } from '@/lib/nottiRichieste'
 
 // Rate limit in memoria, per IP. Vive per la durata dell'istanza serverless:
 // non è una difesa assoluta, ma ferma i submit a raffica e i bot più rozzi.
@@ -33,7 +35,7 @@ function getDatesInRange(checkIn: string, checkOut: string): string[] {
   const end = new Date(checkOut)
   while (d < end) {
     dates.push(d.toISOString().slice(0, 10))
-    d.setDate(d.getDate() + 1)
+    d.setUTCDate(d.getUTCDate() + 1)
   }
   return dates
 }
@@ -69,6 +71,7 @@ function validate(body: Record<string, unknown>): { error: string } | null {
   if (nights.length > 30) {
     return { error: 'Per soggiorni oltre 30 notti scrivici direttamente su WhatsApp: troviamo la soluzione migliore insieme.' }
   }
+  if (body.selectedNights != null && !selezioneNottiValida(body.selectedNights, checkIn, checkOut)) return { error: 'Selezioni almeno una notte valida, in ordine e senza ripetizioni.' }
   return null
 }
 
@@ -115,6 +118,12 @@ function findSolution(
   numGuests: number,
   preferredRoomId?: string
 ): Segment[] | null {
+  const periods = periodiDelleNotti(nights)
+  if (periods.length > 1) {
+    const solutions = periods.map(p => findSolution(getDatesInRange(p.arrivo, p.partenza), occupiedByDate, numGuests, preferredRoomId))
+    return solutions.every(s => s !== null) ? solutions.flatMap(s => s!) : null
+  }
+  if (nights.length === 0) return null
   const eligibleRooms = ROOMS.filter(r => r.maxGuests >= numGuests)
   if (eligibleRooms.length === 0) return null
 
@@ -163,20 +172,40 @@ function findSolution(
   return segments
 }
 
+// I periodi separati da notti occupate restano distinti: ogni richiesta
+// conserva le singole notti scelte dal cliente, anche in periodi separati.
+function findPartialSolutions(
+  nights: string[],
+  occupiedByDate: Map<string, Set<string>>,
+  numGuests: number,
+  preferredRoomId?: string,
+): { checkIn: string; checkOut: string; nights: number; solution: Segment[] }[] {
+  const eligibleRooms = ROOMS.filter(r => r.maxGuests >= numGuests)
+  const periods = periodiDisponibili(
+    nights,
+    night => eligibleRooms.some(room => !occupiedByDate.get(night)?.has(room.id)),
+  )
+  return periods.flatMap(period => {
+    const start = nights.indexOf(period.checkIn)
+    const solution = findSolution(nights.slice(start, start + period.nights), occupiedByDate, numGuests, preferredRoomId)
+    return solution ? [{ ...period, solution }] : []
+  })
+}
+
 function addDay(dateStr: string): string {
   const d = new Date(dateStr)
-  d.setDate(d.getDate() + 1)
+  d.setUTCDate(d.getUTCDate() + 1)
   return d.toISOString().slice(0, 10)
 }
 
 // Richieste APERTE del gestionale (tabella richieste, canale web) dello stesso
 // telefono: dal pezzo 5B le richieste del sito vivono lì, non più in bookings.
-type RichiestaAperta = { camera_id: string | null; arrivo: string; partenza: string; telefono: string | null; created_at: string }
+type RichiestaAperta = { camera_id: string | null; arrivo: string; partenza: string; telefono: string | null; created_at: string; notti_richieste?: string[] | null }
 async function richiesteAperteDelTelefono(supabase: AdminClient, phoneDigits: string): Promise<RichiestaAperta[]> {
   try {
     const { data, error } = await supabase
       .from('richieste')
-      .select('camera_id, arrivo, partenza, telefono, created_at')
+      .select('*')
       .in('stato', ['in_attesa', 'proposta_inviata'])
     if (error || !data) return []
     return (data as RichiestaAperta[]).filter(r => {
@@ -187,12 +216,12 @@ async function richiesteAperteDelTelefono(supabase: AdminClient, phoneDigits: st
     return []
   }
 }
-const segmentoDaRichiesta = (r: RichiestaAperta): Segment => ({
+const segmentiDaRichiesta = (r: RichiestaAperta): Segment[] => periodiDelleNotti(nottiDellaRichiesta(r)).map(p => ({
   roomId: r.camera_id || '',
   roomName: r.camera_id ? (ROOMS.find(x => x.id === r.camera_id)?.name || 'Camera') : 'Camera a scelta',
-  checkIn: r.arrivo,
-  checkOut: r.partenza,
-})
+  checkIn: p.arrivo,
+  checkOut: p.partenza,
+}))
 
 // Se lo stesso telefono ha già una richiesta aperta (o una prenotazione
 // confermata) che si sovrappone alle stesse date, non creare un doppione: il
@@ -202,11 +231,12 @@ async function findExistingRequest(
   supabase: AdminClient,
   phoneDigits: string,
   checkIn: string,
-  checkOut: string
+  checkOut: string,
+  selectedNights: string[] | null
 ): Promise<Segment[] | null> {
   const aperte = (await richiesteAperteDelTelefono(supabase, phoneDigits))
-    .filter(r => r.arrivo < checkOut && r.partenza > checkIn)
-  if (aperte.length > 0) return aperte.map(segmentoDaRichiesta)
+    .filter(r => nottiDellaRichiesta(r).some(n => (selectedNights ?? getDatesInRange(checkIn, checkOut)).includes(n)))
+  if (aperte.length > 0) return aperte.flatMap(segmentiDaRichiesta)
   try {
     const { data, error } = await supabase
       .from('bookings')
@@ -219,6 +249,7 @@ async function findExistingRequest(
       const guest = Array.isArray(b.guests) ? b.guests[0] : b.guests
       const p = String((guest as { phone?: string } | null)?.phone || '').replace(/\D/g, '')
       return p.length > 0 && p === phoneDigits
+        && (!selectedNights || selectedNights.some(n => n >= b.check_in && n < b.check_out))
     })
     if (mine.length === 0) return null
     return mine.map(b => ({
@@ -245,7 +276,7 @@ async function findRecentPending(
 ): Promise<Segment[] | null> {
   const cutoff = new Date(Date.now() - RECENT_PENDING_HOURS * 3600 * 1000).toISOString()
   const aperte = (await richiesteAperteDelTelefono(supabase, phoneDigits)).filter(r => r.created_at >= cutoff)
-  if (aperte.length > 0) return aperte.map(segmentoDaRichiesta)
+  if (aperte.length > 0) return aperte.flatMap(segmentiDaRichiesta)
   try {
     const { data, error } = await supabase
       .from('bookings')
@@ -348,14 +379,15 @@ export async function POST(req: NextRequest) {
   }
 
   const guests = Number(numGuests)
-  const nights = getDatesInRange(checkIn, checkOut)
+  const selectedNights: string[] | null = body.selectedNights ?? null
+  const nights = selectedNights ?? getDatesInRange(checkIn, checkOut)
   const supabase = createAdminClient()
   const phoneDigits = String(phone).replace(/\D/g, '')
 
   // Richiesta già ricevuta per queste date? Niente doppioni.
-  const existing = await findExistingRequest(supabase, phoneDigits, checkIn, checkOut)
+  const existing = await findExistingRequest(supabase, phoneDigits, checkIn, checkOut, selectedNights)
   if (existing) {
-    return NextResponse.json({ ok: true, duplicate: true, solution: existing, multiRoom: existing.length > 1 })
+    return NextResponse.json({ ok: true, duplicate: true, solution: existing, multiRoom: new Set(existing.map(s => s.roomId)).size > 1 })
   }
 
   // Richiesta recente in attesa con date diverse: si chiede all'ospite cosa
@@ -382,7 +414,18 @@ export async function POST(req: NextRequest) {
   const solution = findSolution(nights, occupiedByDate, guests, preferredRoomId)
 
   if (!solution) {
-    return NextResponse.json({ error: 'Nessuna disponibilità per queste date' }, { status: 409 })
+    const partials = findPartialSolutions(nights, occupiedByDate, guests, preferredRoomId)
+    return NextResponse.json({
+      error: 'Nessuna disponibilità per l’intero periodo richiesto',
+      ...(partials.length ? {
+        partialAvailability: partials[0],
+        partialAlternatives: partials,
+      } : {}),
+    }, { status: 409 })
+  }
+
+  if (selectedNights && !checkOnly && body.acceptedSolution && JSON.stringify(body.acceptedSolution) !== JSON.stringify(solution)) {
+    return NextResponse.json({ ok: true, needsConfirmation: true, solution, multiRoom: new Set(solution.map(s => s.roomId)).size > 1 })
   }
 
   // Fase di sola verifica: dice al client quale sistemazione uscirebbe,
@@ -398,7 +441,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       checkOnly: true,
       solution,
-      multiRoom: solution.length > 1,
+      multiRoom: new Set(solution.map(s => s.roomId)).size > 1,
       alternatives: freeRooms.length,
       // Lista completa delle camere libere: il client la mostra al cliente
       // e lascia scegliere, invece di proporne una sola d'ufficio.
@@ -411,10 +454,10 @@ export async function POST(req: NextRequest) {
   // entra nella sezione Richieste del gestionale, che avvisa Ania (push +
   // Pushover) e le fa preparare la proposta. Il cliente vede lo stesso
   // messaggio di sempre.
-  const multiRoom = solution.length > 1
+  const multiRoom = new Set(solution.map(s => s.roomId)).size > 1
   const preferita = ROOMS.find(r => r.id === preferredRoomId)
   const corpo = costruisciCorpo({
-    firstName, lastName, phone, numGuests: guests, checkIn, checkOut, preferredRoomId, notes: guestNotes,
+    firstName, lastName, phone, numGuests: guests, checkIn, checkOut, preferredRoomId, notes: guestNotes, selectedNights,
     utmSource: body.utm_source, utmCampaign: body.utm_campaign,
   })
   const esito = await inviaAlGestionale(corpo, {
@@ -434,7 +477,7 @@ export async function POST(req: NextRequest) {
     // Nuova richiesta. Nel log solo il motivo e l'esito dei due invii.
     const base = (process.env.GESTIONALE_URL || GESTIONALE_URL_DEFAULT).replace(/\/$/, '')
     const esitoAvvisi = await avvisaRipiego({
-      nome: corpo.nome, cognome: corpo.cognome, periodo: formatRangeIt(checkIn, checkOut), persone: guests,
+      nome: corpo.nome, cognome: corpo.cognome, periodo: selectedNights ? `Notti del ${elencoNotti(selectedNights)} (solo queste notti)` : formatRangeIt(checkIn, checkOut), persone: guests,
       camera: preferita ? preferita.name : 'qualsiasi', telefono: corpo.telefono, note: corpo.note || undefined,
       motivo: esito.motivo, linkNuovaRichiesta: `${base}/richieste/nuova`,
     }, {

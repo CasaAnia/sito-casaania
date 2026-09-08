@@ -27,6 +27,7 @@ export type CorpoGestionale = {
   email: string
   note: string
   origine: string
+  notti_richieste?: string[]
 }
 
 const pulisci = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '')
@@ -42,7 +43,7 @@ export function origineDa(utmSource?: unknown, utmCampaign?: unknown): string {
 export function costruisciCorpo(input: {
   firstName: unknown; lastName: unknown; phone: unknown; numGuests: number
   checkIn: string; checkOut: string; preferredRoomId?: unknown; notes?: unknown
-  email?: unknown; utmSource?: unknown; utmCampaign?: unknown
+  email?: unknown; utmSource?: unknown; utmCampaign?: unknown; selectedNights?: string[] | null
 }): CorpoGestionale {
   const roomId = typeof input.preferredRoomId === 'string' ? input.preferredRoomId : ''
   return {
@@ -56,6 +57,7 @@ export function costruisciCorpo(input: {
     email: pulisci(input.email, 120),
     note: typeof input.notes === 'string' ? input.notes.trim().slice(0, 500) : '',
     origine: origineDa(input.utmSource, input.utmCampaign),
+    ...(input.selectedNights ? { notti_richieste: [...input.selectedNights] } : {}),
   }
 }
 
@@ -101,6 +103,12 @@ export async function inviaAlGestionale(
   const fetchFn: FetchLike = opzioni.fetchFn ?? ((u, i) => fetch(u, i))
   if (!opzioni.segreto) return { tipo: 'ripiego', motivo: 'RICHIESTE_WEB_SECRET mancante' }
   try {
+    if (corpo.notti_richieste) {
+      // Non inviare a una versione vecchia che ignorerebbe le notti e salverebbe l'intero intervallo.
+      const check = await fetchFn(`${base}/api/richieste/web`, { method: 'GET', headers: { Authorization: `Bearer ${opzioni.segreto}` }, signal: AbortSignal.timeout(opzioni.timeoutMs ?? TIMEOUT_MS), cache: 'no-store' })
+      const cap = await check.json() as { nottiRichieste?: boolean }
+      if (check.status !== 200 || cap.nottiRichieste !== true) return { tipo: 'ripiego', motivo: 'selezione notti non ancora disponibile nel gestionale' }
+    }
     const r = await fetchFn(`${base}/api/richieste/web`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${opzioni.segreto}`, 'Content-Type': 'application/json' },
