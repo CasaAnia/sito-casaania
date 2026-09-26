@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-const TITLE = 'Informazioni per il tuo soggiorno · a 140 metri da Humanitas'
+const TITLE = 'Informazioni per il suo soggiorno · Casa Ania'
 const DESCRIPTION =
   'Tutte le informazioni utili per il tuo soggiorno: come arrivare, orari di check-in e check-out, contatto WhatsApp.'
 
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     locale: 'it_IT',
     type: 'website',
-    images: [{ url: '/og-info.jpg', width: 1200, height: 630 }],
+    images: [{ url: '/og-info-avorio-v8.jpg', width: 1730, height: 909 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-info.jpg'],
+    images: ['/og-info-avorio-v8.jpg'],
   },
 }
 
