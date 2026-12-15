@@ -9,7 +9,9 @@ const PHONE = '3427004354'
 const PHONE_DISPLAY = '342 700 4354'
 const WA_LINK = `https://wa.me/39${PHONE}`
 const TEL_LINK = `tel:+39${PHONE}`
-const PHOTOS = [1, 2, 4, 3, 5, 7, 8, 9]
+const PHOTOS = [1, 4, 2, 3, 7, 8]
+
+const photoSrc = (n: number) => `/camere/ritocchi-20261215/allegra/foto${n}.jpg`
 
 export default function CameraAllegra() {
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -18,7 +20,7 @@ export default function CameraAllegra() {
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
 
       {/* LIGHTBOX */}
-      <Lightbox photos={PHOTOS} current={lightbox} src={n => `/camere/allegra/foto${n}.jpg`}
+      <Lightbox photos={PHOTOS} current={lightbox} src={photoSrc}
         onClose={() => setLightbox(null)} onChange={setLightbox} />
 
       <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
@@ -52,15 +54,15 @@ export default function CameraAllegra() {
         </div>
 
         <div className="relative h-80 md:h-[500px] overflow-hidden mb-4 cursor-pointer -mx-4"
-          onClick={() => setLightbox(1)}>
-          <Image src="/camere/allegra/foto1.jpg" alt="Camera Allegra" fill preload sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
+          onClick={() => setLightbox(PHOTOS[0])}>
+          <Image src={photoSrc(PHOTOS[0])} alt="Camera Allegra" fill preload sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
         </div>
 
         <div className="grid grid-cols-3 mb-8 -mx-4">
-          {[2, 4, 3, 5, 7, 8, 9].map(n => (
+          {PHOTOS.slice(1).map(n => (
             <div key={n} className="relative overflow-hidden cursor-pointer" style={{ aspectRatio: '1/1' }}
               onClick={() => setLightbox(n)}>
-              <Image src={`/camere/allegra/foto${n}.jpg`} alt={`Camera Allegra ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
+              <Image src={photoSrc(n)} alt={`Camera Allegra ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
             </div>
           ))}
         </div>

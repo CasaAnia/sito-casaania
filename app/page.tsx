@@ -22,7 +22,7 @@ const rooms = [
       { label: '1–2 persone', amount: 80 },
       { label: '3 persone (letto aggiuntivo)', amount: 90 },
     ],
-    img: '/camere/ambra/foto1.jpg',
+    img: '/camere/ritocchi-20261215/ambra/foto1.jpg',
     href: '/camere/ambra',
     roomId: '6a8870ce-be2b-41d9-971e-5c833a85eb4a',
   },
@@ -33,7 +33,7 @@ const rooms = [
       { label: '1–2 persone', amount: 80 },
       { label: '3 persone (letto aggiuntivo)', amount: 90 },
     ],
-    img: '/camere/allegra/foto1.jpg',
+    img: '/camere/ritocchi-20261215/allegra/foto1.jpg',
     href: '/camere/allegra',
     roomId: 'bfe8414c-97de-4aae-96c0-c6b0225d1a05',
   },
@@ -45,7 +45,7 @@ const rooms = [
       { label: '3 persone', amount: 90 },
       { label: '4 persone (letto aggiuntivo)', amount: 100 },
     ],
-    img: '/camere/lena/foto1b.jpg',
+    img: '/camere/ritocchi-20261215/lena/foto13.jpg',
     badge: 'Bagno privato esterno',
     href: '/camere/lena',
     roomId: '19ae4611-c0a4-42ae-8530-210f9a948e9e',
@@ -57,7 +57,7 @@ const rooms = [
       { label: '1 persona', amount: 70 },
       { label: '2 persone (letto aggiuntivo)', amount: 75 },
     ],
-    img: '/camere/singola/foto1.jpg',
+    img: '/camere/ritocchi-20261215/singola/amelia-banner.jpg',
     href: '/camere/singola',
     roomId: 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1',
   },
@@ -199,7 +199,7 @@ export default function Home() {
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
               <Image
-                src="/camere/ambra/foto1.jpg"
+                src="/camere/ritocchi-20261215/ambra/foto1.jpg"
                 alt="Camera Ambra di Casa Ania"
                 fill
                 sizes="(min-width: 768px) 800px, 100vw"
@@ -349,7 +349,7 @@ export default function Home() {
                       // La foto verticale di Amelia nel riquadro orizzontale
                       // subirebbe un crop estremo: qui si usa la sua foto
                       // orizzontale reale, già in uso nel carosello mobile.
-                      src={room.name === 'Amelia' ? '/camere/singola/amelia-banner.jpg' : room.img}
+                      src={room.name === 'Amelia' ? '/camere/ritocchi-20261215/singola/amelia-banner.jpg' : room.img}
                       alt={room.name}
                       fill
                       sizes="(min-width: 768px) 300px, 100vw"

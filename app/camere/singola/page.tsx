@@ -9,7 +9,9 @@ const PHONE = '3427004354'
 const PHONE_DISPLAY = '342 700 4354'
 const WA_LINK = `https://wa.me/39${PHONE}`
 const TEL_LINK = `tel:+39${PHONE}`
-const PHOTOS = [1, 2, 5, 3, 6, 8, 7, 10, 11, 12]
+const PHOTOS = [1, 2, 5, 7, 10, 12]
+
+const photoSrc = (n: number) => `/camere/ritocchi-20261215/singola/${n === 1 ? 'amelia-banner.jpg' : `foto${n}.jpg`}`
 
 export default function CameraSingola() {
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -18,7 +20,8 @@ export default function CameraSingola() {
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
 
       {/* LIGHTBOX */}
-      <Lightbox photos={PHOTOS} current={lightbox} src={n => `/camere/singola/foto${n}.jpg`}
+      <Lightbox photos={PHOTOS} current={lightbox} src={photoSrc}
+        caption={n => n === 12 ? "Balcone in comune con la camera Lena" : undefined}
         onClose={() => setLightbox(null)} onChange={setLightbox} />
 
       <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
@@ -52,15 +55,18 @@ export default function CameraSingola() {
         </div>
 
         <div className="relative h-80 md:h-[500px] overflow-hidden mb-4 cursor-pointer -mx-4"
-          onClick={() => setLightbox(1)}>
-          <Image src="/camere/singola/foto1.jpg" alt="Camera Amelia" fill preload sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
+          onClick={() => setLightbox(PHOTOS[0])}>
+          <Image src={photoSrc(PHOTOS[0])} alt="Camera Amelia" fill preload sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
         </div>
 
         <div className="grid grid-cols-3 mb-8 -mx-4">
-          {[2, 5, 3, 6, 8, 7, 10, 11, 12].map(n => (
+          {PHOTOS.slice(1).map(n => (
             <div key={n} className="relative overflow-hidden cursor-pointer" style={{ aspectRatio: '1/1' }}
               onClick={() => setLightbox(n)}>
-              <Image src={`/camere/singola/foto${n}.jpg`} alt={`Camera Amelia ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
+              <Image src={photoSrc(n)} alt={n === 12 ? "Balcone in comune con la camera Lena" : `Camera Amelia ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
+              {n === 12 && (
+                <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-center text-xs text-white">Balcone in comune con la camera Lena</span>
+              )}
             </div>
           ))}
         </div>
