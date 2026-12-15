@@ -219,6 +219,13 @@ input[type='date'] {
     color: #1f3d2f;
     font-size: 13px;
   }
+  .home-mobile-review-track[data-adaptive-height] { overflow-y: hidden; }
+  .home-mobile-review-track[data-adaptive-height] .home-mobile-review-slide {
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .home-mobile-review-slide > figure { scroll-snap-align: none; }
   .home-mobile-review-track figure { padding: 18px 20px; }
   .home-mobile-review-track figure > p,
   .home-mobile-review-track blockquote { margin-bottom: 8px; }

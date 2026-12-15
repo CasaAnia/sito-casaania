@@ -55,12 +55,13 @@ export default function RecensioniSlider({
   useEffect(() => {
     const track = trackRef.current
     if (!compact || !track) return
-    const figure = track.children[active] as HTMLElement | undefined
+    const figure = track.children[active]?.querySelector('figure')
     if (!figure) return
 
     const resize = () => {
       const height = Math.ceil(figure.getBoundingClientRect().height)
       track.style.height = height > 0 ? `${height}px` : ''
+      track.toggleAttribute('data-adaptive-height', height > 0)
     }
     resize()
     const observer = new ResizeObserver(resize)
@@ -68,6 +69,7 @@ export default function RecensioniSlider({
     return () => {
       observer.disconnect()
       track.style.height = ''
+      track.removeAttribute('data-adaptive-height')
     }
   }, [active, compact])
 
@@ -97,26 +99,33 @@ export default function RecensioniSlider({
         } ${compact ? 'items-start home-mobile-review-track' : ''
         }`}
         style={{ WebkitOverflowScrolling: 'touch' }}>
-        {testimonials.map((t, i) => (
-          <figure
-            key={i}
-            className={
-              variant === 'aria'
-                ? 'snap-start shrink-0 w-full md:w-[calc((100%-5rem)/3)] flex flex-col py-2 md:border-l md:border-[#e7e2d6] md:pl-8 md:first:border-l-0 md:first:pl-0'
-                : 'snap-start shrink-0 w-full md:w-[calc((100%-3.5rem)/3)] bg-white rounded-2xl p-7 md:p-8 border border-black/[0.04] flex flex-col'
-            }
-            style={variant === 'aria' ? undefined : { boxShadow: '0 1px 3px rgba(31,61,47,0.04)' }}>
-            <p style={{ color: '#2d6a4f' }} className="text-[17px] md:text-[18px] tracking-[0.15em] mb-4" aria-label={`${t.rating} stelle su 5`}>
-              {'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}
-            </p>
-            <blockquote className="text-[#3a3a35] text-[16px] md:text-[17px] leading-[1.65] mb-5">
-              "{t.text}"
-            </blockquote>
-            <figcaption className="text-[14px] font-semibold mt-auto" style={{ color: '#1f3d2f' }}>
-              — {t.name}
-            </figcaption>
-          </figure>
-        ))}
+        {testimonials.map((t, i) => {
+          const figure = (
+            <figure
+              key={i}
+              className={
+                variant === 'aria'
+                  ? 'snap-start shrink-0 w-full md:w-[calc((100%-5rem)/3)] flex flex-col py-2 md:border-l md:border-[#e7e2d6] md:pl-8 md:first:border-l-0 md:first:pl-0'
+                  : 'snap-start shrink-0 w-full md:w-[calc((100%-3.5rem)/3)] bg-white rounded-2xl p-7 md:p-8 border border-black/[0.04] flex flex-col'
+              }
+              style={variant === 'aria' ? undefined : { boxShadow: '0 1px 3px rgba(31,61,47,0.04)' }}>
+              <p style={{ color: '#2d6a4f' }} className="text-[17px] md:text-[18px] tracking-[0.15em] mb-4" aria-label={`${t.rating} stelle su 5`}>
+                {'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}
+              </p>
+              <blockquote className="text-[#3a3a35] text-[16px] md:text-[17px] leading-[1.65] mb-5">
+                "{t.text}"
+              </blockquote>
+              <figcaption className="text-[14px] font-semibold mt-auto" style={{ color: '#1f3d2f' }}>
+                — {t.name}
+              </figcaption>
+            </figure>
+          )
+          return compact ? (
+            <div key={i} className="home-mobile-review-slide snap-start w-full shrink-0">
+              {figure}
+            </div>
+          ) : figure
+        })}
       </div>
 
       {/* Puntini: visibili solo quando c'è davvero altro da scorrere */}
