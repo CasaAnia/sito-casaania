@@ -284,7 +284,7 @@ export default function Home() {
               <div key={i} className="overflow-hidden flex flex-col h-full md:grid md:grid-rows-subgrid md:row-span-4 md:pb-8">
                 <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0 ${room.name === 'Ambra' ? 'aspect-[4/3]' : 'h-80'}`}>
                   {room.name === 'Ambra' ? (
-                    <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-contain" />
+                    <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-contain" style={{ borderRadius: "inherit" }} />
                   ) : room.name === 'Lena' ? (
                     <Image src={room.img} alt={room.name} fill sizes="(min-width: 768px) 448px, 100vw" className="object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-active:scale-105" />
                   ) : (
@@ -355,6 +355,7 @@ export default function Home() {
                       alt={room.name}
                       fill
                       sizes="(min-width: 768px) 300px, 100vw"
+                      style={room.name === 'Ambra' ? { borderRadius: 'inherit' } : undefined}
                       className={room.name === 'Ambra' ? 'object-contain' : "object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"}
                     />
                   </Link>
