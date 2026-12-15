@@ -184,16 +184,14 @@ input[type='date'] {
   .home-mobile-story {
     margin: 0 20px 29px;
     padding: 18px 16px;
-    border-radius: 14px;
-    background-color: #eef3eb;
     text-align: center;
   }
 
   .home-mobile-story h2 {
-    color: #2d6a4f;
+    color: #1f3d2f;
     font-size: 23px;
     font-style: italic;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.15;
   }
 
