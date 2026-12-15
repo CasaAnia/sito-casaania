@@ -162,6 +162,19 @@ input[type='date'] {
 
 .home-desktop-hero-booking { padding-inline: 24px; }
 
+.home-room-rate-box {
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #b5c8bc;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(31, 61, 47, 0.07);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-room-rate-box { padding-inline: 7px; }
+  .home-room-rate-box > div > p:first-child { overflow-wrap: anywhere; }
+}
+
 @media (max-width: 767.98px) {
   .home-mobile-booking--header {
     flex-shrink: 0;

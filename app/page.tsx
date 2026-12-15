@@ -308,12 +308,12 @@ export default function Home() {
                       <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold ml-2 shrink-0">{room.badge}</span>
                     )}
                   </div>
-                  <p className="text-base leading-[1.6] text-[#3a3a35] mb-2">{room.desc}</p>
+                  <p className="text-base leading-[1.6] text-[#3a3a35] mb-0.5">{room.desc}</p>
                 </Link>
-                <Link href={room.href} className="mx-4 mb-2 w-fit py-1 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
+                <Link href={room.href} className="mx-4 mb-[18px] w-fit py-0.5 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
                   Dettagli camera <span aria-hidden="true">→</span>
                 </Link>
-                <div className="mx-4 pt-px">
+                <div className="home-room-rate-box mx-4">
                   {room.prices.map((p, j) => (
                     <div key={j} className="flex items-center justify-between gap-2 py-2">
                       <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
@@ -374,12 +374,12 @@ export default function Home() {
                     )}
                   </div>
                   <div>
-                    <p className="text-[14.5px] leading-[1.6] text-[#3a3a35] mb-2">{room.desc}</p>
-                    <Link href={room.href} className="inline-block w-fit py-1 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
+                    <p className="text-[14.5px] leading-[1.6] text-[#3a3a35] mb-0.5">{room.desc}</p>
+                    <Link href={room.href} className="inline-block w-fit py-0.5 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
                       Dettagli camera <span aria-hidden="true">→</span>
                     </Link>
                   </div>
-                  <div className="grid pt-4" style={{ gridRow: "span 3", gridTemplateRows: "subgrid" }}>
+                  <div className="home-room-rate-box mt-[18px] grid" style={{ gridRow: "span 3", gridTemplateRows: "subgrid" }}>
                     {room.prices.map((p, j) => (
                       <div key={j} className="flex items-start justify-between gap-2 py-2">
                         <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
