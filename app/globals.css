@@ -128,7 +128,7 @@ input[type='date'] {
 }
 
 /* Stesso stile dei pulsanti di prenotazione nella homepage. */
-:is(.home-mobile-booking, .home-desktop-rooms-booking) {
+:is(.home-mobile-booking, .home-desktop-rooms-booking, .home-desktop-hero-booking) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,18 +147,20 @@ input[type='date'] {
   transition: background-color 150ms ease, transform 150ms ease;
 }
 
-:is(.home-mobile-booking, .home-desktop-rooms-booking):hover {
+:is(.home-mobile-booking, .home-desktop-rooms-booking, .home-desktop-hero-booking):hover {
   background-color: #dceade;
 }
 
-:is(.home-mobile-booking, .home-desktop-rooms-booking):active {
+:is(.home-mobile-booking, .home-desktop-rooms-booking, .home-desktop-hero-booking):active {
   transform: scale(0.97);
 }
 
-:is(.home-mobile-booking, .home-desktop-rooms-booking):focus-visible {
+:is(.home-mobile-booking, .home-desktop-rooms-booking, .home-desktop-hero-booking):focus-visible {
   outline: 2px solid #21523d;
   outline-offset: 2px;
 }
+
+.home-desktop-hero-booking { padding-inline: 24px; }
 
 @media (max-width: 767.98px) {
   .home-mobile-booking--header {
