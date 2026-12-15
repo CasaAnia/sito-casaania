@@ -393,7 +393,7 @@ export default function Home() {
           </Reveal>
           <div className="text-center mt-12">
             <Link href="/prenota"
-              className="inline-flex items-center justify-center h-[52px] px-8 rounded-lg bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold text-base tracking-wide">
+              className="home-desktop-rooms-booking">
               VERIFICA DISPONIBILITÀ
             </Link>
           </div>
