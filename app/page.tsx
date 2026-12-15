@@ -302,11 +302,11 @@ export default function Home() {
                   </div>
                   <p className="text-base leading-[1.6] text-[#3a3a35] mb-4">{room.desc}</p>
                 </Link>
-                <div className="mx-4 border-t border-gray-100 pt-3 grid grid-cols-2 gap-3">
+                <div className="mx-4 divide-y divide-[#e4e6df] border-t border-[#dce3db]">
                   {room.prices.map((p, j) => (
-                    <div key={j} className={j % 2 === 1 ? 'border-l border-gray-100 pl-3' : ''}>
-                      <p className="text-xs text-ink mb-0.5 leading-tight min-h-[2rem] flex items-start">{p.label}</p>
-                      <p className="text-xl font-semibold text-forest">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                    <div key={j} className="flex items-center justify-between gap-2 py-2">
+                      <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
+                      <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-forest">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
                     </div>
                   ))}
                 </div>

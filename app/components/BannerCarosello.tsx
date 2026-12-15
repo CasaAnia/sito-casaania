@@ -114,7 +114,7 @@ export default function BannerCarosello() {
         <p className="text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
-        <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[26px]">
+        <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[26px] max-[359px]:-mr-3 max-[359px]:gap-1.5">
           <MapPin size={18} strokeWidth={2} aria-hidden="true" />
           <span>Circa <span className="text-[#c5221a]">2 minuti a piedi</span> da Humanitas</span>
         </p>
