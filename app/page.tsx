@@ -282,7 +282,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-8 md:gap-y-0">
             {rooms.map((room, i) => (
               <div key={i} className="overflow-hidden flex flex-col h-full md:grid md:grid-rows-subgrid md:row-span-4 md:pb-8">
-                <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0 ${(room.name === 'Ambra' || room.name === 'Lena') ? 'aspect-[4/3]' : 'h-80'}`}>
+                <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0 ${(room.name === 'Ambra' || room.name === 'Lena') ? 'aspect-[4/3]' : 'h-80'}`} style={room.name === "Ambra" || room.name === "Lena" ? { width: "calc(100% - 2rem)" } : undefined}>
                   {(room.name === 'Ambra' || room.name === 'Lena') ? (
                     <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-contain" style={{ borderRadius: "inherit" }} />
                   ) : (
