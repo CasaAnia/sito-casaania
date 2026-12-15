@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 
 type Testimonial = { name: string; rating: number; text: string }
 
@@ -27,7 +28,13 @@ export default function RecensioniSlider({
   variant?: 'card' | 'aria'
   compact?: boolean
 }) {
+  const regionRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const [paused, setPaused] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [touching, setTouching] = useState(false)
   const [active, setActive] = useState(0)
   const [positions, setPositions] = useState(testimonials.length)
 
@@ -50,28 +57,44 @@ export default function RecensioniSlider({
     return () => ro.disconnect()
   }, [testimonials.length])
 
-  // Only for the mobile-home variant: auto height until hydration, then
-  // follow the complete active figure (including font/layout reflows).
+  // Autoplay only in the compact homepage variant, while it can be read.
   useEffect(() => {
-    const track = trackRef.current
-    if (!compact || !track) return
-    const figure = track.children[active]?.querySelector('figure')
-    if (!figure) return
+    const region = regionRef.current
+    if (!compact || !region) return
 
-    const resize = () => {
-      const height = Math.ceil(figure.getBoundingClientRect().height)
-      track.style.height = height > 0 ? `${height}px` : ''
-      track.toggleAttribute('data-adaptive-height', height > 0)
-    }
-    resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(figure)
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updatePreference = () => setReducedMotion(preference.matches)
+    updatePreference()
+    preference.addEventListener('change', updatePreference)
+
+    let inView = false
+    const updateVisibility = () => setVisible(inView && document.visibilityState === 'visible')
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.6
+      updateVisibility()
+    }, { threshold: 0.6 })
+    observer.observe(region)
+    document.addEventListener('visibilitychange', updateVisibility)
     return () => {
       observer.disconnect()
-      track.style.height = ''
-      track.removeAttribute('data-adaptive-height')
+      preference.removeEventListener('change', updatePreference)
+      document.removeEventListener('visibilitychange', updateVisibility)
     }
-  }, [active, compact])
+  }, [compact])
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!compact || !track || !visible || paused || reducedMotion || focused || touching || positions < 2) return
+    const advance = () => {
+      const step = stepWidth(track)
+      // Let a native swipe or its momentum settle without interrupting it.
+      if (Math.abs(track.scrollLeft - active * step) > 2) return
+      const next = (active + 1) % positions
+      track.scrollTo({ left: next * step, behavior: next === 0 ? 'instant' : 'smooth' })
+    }
+    const timer = window.setInterval(advance, 15000)
+    return () => window.clearInterval(timer)
+  }, [active, compact, focused, paused, positions, reducedMotion, touching, visible])
 
   // Il conto è banale e setState non fa nulla se il valore non cambia:
   // niente requestAnimationFrame (in schede nascoste non scatterebbe).
@@ -90,13 +113,20 @@ export default function RecensioniSlider({
   }
 
   return (
-    <div className={compact ? "home-mobile-review-slider" : undefined}>
+    <div ref={compact ? regionRef : undefined} className={compact ? "home-mobile-review-slider" : undefined}
+      onFocus={compact ? (e) => setFocused(e.target.matches(':focus-visible')) : undefined}
+      onBlur={compact ? (e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
+      } : undefined}
+      onTouchStart={compact ? () => setTouching(true) : undefined}
+      onTouchEnd={compact ? (e) => { if (!e.touches.length) setTouching(false) } : undefined}
+      onTouchCancel={compact ? () => setTouching(false) : undefined}>
       <div
         ref={trackRef}
         onScroll={onScroll}
         className={`flex overflow-x-auto snap-x snap-mandatory scrollbar-none ${
           variant === 'aria' ? 'gap-4 md:gap-10' : 'gap-4 md:gap-7'
-        } ${compact ? 'items-start home-mobile-review-track' : ''
+        } ${compact ? 'home-mobile-review-track' : ''
         }`}
         style={{ WebkitOverflowScrolling: 'touch' }}>
         {testimonials.map((t, i) => {
@@ -150,6 +180,13 @@ export default function RecensioniSlider({
               />
             </button>
           ))}
+          {compact && !reducedMotion && (
+            <button type="button" className="home-mobile-review-playback rounded-full text-[#2d6a4f]"
+              onClick={() => setPaused((value) => !value)}
+              aria-label={paused ? 'Riprendi la rotazione delle recensioni' : 'Metti in pausa la rotazione delle recensioni'}>
+              {paused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+            </button>
+          )}
         </div>
       )}
     </div>

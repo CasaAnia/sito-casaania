@@ -219,18 +219,19 @@ input[type='date'] {
     color: #1f3d2f;
     font-size: 13px;
   }
-  .home-mobile-review-track[data-adaptive-height] { overflow-y: hidden; }
-  .home-mobile-review-track[data-adaptive-height] .home-mobile-review-slide {
-    height: 100%;
-    overflow: hidden;
-    overflow: clip;
-  }
+  /* The flex track follows the tallest natural review, not the current slide. */
+  .home-mobile-review-track { align-items: stretch; overflow-y: hidden; }
   .home-mobile-review-slide > figure { scroll-snap-align: none; }
   .home-mobile-review-track figure { padding: 18px 20px; }
   .home-mobile-review-track figure > p,
   .home-mobile-review-track blockquote { margin-bottom: 8px; }
   .home-mobile-review-track figcaption { margin-top: 0; }
-  .home-mobile-review-dots { margin-top: 5px; }
+  .home-mobile-review-dots { margin-top: 5px; position: relative; }
+  .home-mobile-review-dots .home-mobile-review-playback {
+    position: absolute;
+    left: calc(50% + 60px);
+    top: 0;
+  }
   .home-mobile-review-dots button {
     display: grid;
     place-items: center;

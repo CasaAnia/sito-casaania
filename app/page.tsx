@@ -300,7 +300,7 @@ export default function Home() {
                   {room.prices.map((p, j) => (
                     <div key={j} className="flex items-center justify-between gap-2 py-2">
                       <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
-                      <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-forest">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                      <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-[#2d6a4f]">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
                     </div>
                   ))}
                 </div>
@@ -364,7 +364,7 @@ export default function Home() {
                     {room.prices.map((p, j) => (
                       <div key={j} className="flex items-start justify-between gap-2 py-2">
                         <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
-                        <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-forest">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                        <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-[#2d6a4f]">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
                       </div>
                     ))}
                   </div>
