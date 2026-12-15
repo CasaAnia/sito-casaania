@@ -116,7 +116,7 @@ export default function BannerCarosello() {
         </p>
         <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[26px]">
           <MapPin size={18} strokeWidth={2} aria-hidden="true" />
-          Circa 2 minuti a piedi da Humanitas
+          <span>Circa <span className="text-[#9d2929]">2 minuti a piedi</span> da Humanitas</span>
         </p>
         <Link href="/prenota"
           className="inline-flex items-center justify-center h-[52px] px-8 rounded-lg bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold text-[15px] tracking-wide mt-[18px]">
