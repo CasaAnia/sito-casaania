@@ -114,8 +114,9 @@ export default function BannerCarosello() {
         <p className="max-md:text-center text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
-        <p className="mt-[28px] text-center text-[#1f3d2f] font-semibold text-base min-[360px]:text-[18px] min-[390px]:text-[19px] max-[359px]:-mx-2">
-          Circa <span className="text-[#d2251d]">2 minuti a piedi</span> da Humanitas
+        <p className="mt-[28px] text-center text-[#1f3d2f] font-semibold text-[18px] min-[345px]:text-[20px] min-[360px]:text-[21px] min-[375px]:text-[22px] max-[359px]:-mx-2"
+          style={{ fontFamily: "'Avenir Next', ui-rounded, system-ui, sans-serif" }}>
+          <span className="text-[#d2251d]">2 minuti a piedi</span> da Humanitas
         </p>
         <div className="max-md:text-center md:contents">
           <Link href="/prenota"
