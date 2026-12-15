@@ -111,17 +111,19 @@ export default function BannerCarosello() {
       </section>
       {/* Su mobile il resto del testo sta sotto la foto, così la camera resta luminosa */}
       <div className="md:hidden px-7 pt-5 pb-1 hero-in" style={{ backgroundColor: '#f9f6f1' }}>
-        <p className="text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
+        <p className="max-md:text-center text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
         <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[26px] max-[359px]:-mr-3 max-[359px]:gap-1.5">
           <MapPin size={18} strokeWidth={2} aria-hidden="true" />
           <span>Circa <span className="text-[#d2251d] min-[360px]:[font-size:16px]">2 minuti a piedi</span> da Humanitas</span>
         </p>
-        <Link href="/prenota"
-          className="home-mobile-booking mt-[18px]">
-          CHIEDI DISPONIBILITÀ
-        </Link>
+        <div className="max-md:text-center md:contents">
+          <Link href="/prenota"
+            className="home-mobile-booking mt-[18px]">
+            CHIEDI DISPONIBILITÀ
+          </Link>
+        </div>
       </div>
     </>
   )
