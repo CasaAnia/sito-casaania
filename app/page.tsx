@@ -302,7 +302,7 @@ export default function Home() {
                   </div>
                   <p className="text-base leading-[1.6] text-[#3a3a35] mb-4">{room.desc}</p>
                 </Link>
-                <div className="mx-4 divide-y divide-[#e4e6df] border-t border-[#dce3db]">
+                <div className="mx-4 border-t border-[#dce3db]">
                   {room.prices.map((p, j) => (
                     <div key={j} className="flex items-center justify-between gap-2 py-2">
                       <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
@@ -367,13 +367,18 @@ export default function Home() {
                   </div>
                   <p className="text-[14.5px] leading-[1.6] text-[#3a3a35]">{room.desc}</p>
                   <div className="mt-auto pt-4">
-                    <div className="border-t pt-3 flex items-baseline justify-between" style={{ borderColor: '#e7e2d6' }}>
-                      <p className="text-[13px] text-clay">
-                        da <span className="text-[20px] font-semibold text-forest">€{room.prices[0].amount}</span> / notte
-                      </p>
-                      <Link href={room.href} className="group text-[14px] text-green-700 font-medium inline-flex items-center gap-1">
-                        Scopri la camera <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
-                      </Link>
+                    <div className="border-t pt-1" style={{ borderColor: '#e7e2d6' }}>
+                      {room.prices.map((p, j) => (
+                        <div key={j} className="flex items-center justify-between gap-2 py-2">
+                          <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
+                          <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-forest">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                        </div>
+                      ))}
+                      <div className="flex justify-end pt-2">
+                        <Link href={room.href} className="group text-[14px] text-green-700 font-medium inline-flex items-center gap-1">
+                          Scopri la camera <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
