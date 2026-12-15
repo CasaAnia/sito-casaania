@@ -92,7 +92,7 @@ export default function RecensioniSlider({
       const next = (active + 1) % positions
       track.scrollTo({ left: next * step, behavior: next === 0 ? 'instant' : 'smooth' })
     }
-    const timer = window.setInterval(advance, 15000)
+    const timer = window.setInterval(advance, 10000)
     return () => window.clearInterval(timer)
   }, [active, compact, focused, paused, positions, reducedMotion, touching, visible])
 
