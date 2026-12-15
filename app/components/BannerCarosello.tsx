@@ -119,7 +119,7 @@ export default function BannerCarosello() {
           <span>Circa <span className="text-[#d2251d] min-[360px]:[font-size:16px]">2 minuti a piedi</span> da Humanitas</span>
         </p>
         <Link href="/prenota"
-          className="inline-flex items-center justify-center h-[52px] px-8 rounded-lg bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold text-[15px] tracking-wide mt-[18px]">
+          className="home-mobile-booking mt-[18px]">
           CHIEDI DISPONIBILITÀ
         </Link>
       </div>

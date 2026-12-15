@@ -140,10 +140,10 @@ export default function Home() {
       {/* HEADER */}
       <header className="bg-white sticky top-0 z-50" style={{boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}}>
         {/* Header mobile: invariato */}
-        <div className="md:hidden max-w-4xl mx-auto px-5 sm:px-4 py-4 flex items-center justify-between">
+        <div className="md:hidden max-w-4xl mx-auto px-5 sm:px-4 py-4 flex items-center justify-between home-mobile-booking-bar">
           <Logo header />
           <Link href="/prenota"
-            className="bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white text-[12px] font-semibold px-3 py-3 rounded-full uppercase tracking-[0.03em] whitespace-nowrap">
+            className="home-mobile-booking home-mobile-booking--header uppercase">
             Chiedi disponibilità
           </Link>
         </div>
@@ -311,7 +311,7 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="mx-4 mt-5 pb-2 flex flex-col gap-2 md:flex-row-reverse md:items-center md:justify-between md:gap-3">
-                  <Link href={`/prenota?room=${room.roomId}`} className="inline-flex items-center justify-center w-[88%] self-center md:w-auto md:self-auto h-[52px] md:h-auto rounded-lg bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold text-[15px] md:text-sm tracking-wide md:px-5 md:py-3 whitespace-nowrap">
+                  <Link href={`/prenota?room=${room.roomId}`} className="home-mobile-booking self-center">
                     VERIFICA DISPONIBILITÀ
                   </Link>
                   <Link href={room.href} className="group self-center md:self-auto text-[15px] text-green-700 font-medium py-2 inline-flex items-center gap-1">
