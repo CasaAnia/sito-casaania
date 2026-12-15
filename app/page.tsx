@@ -14,7 +14,7 @@ const WA_LINK = `https://wa.me/39${PHONE}`
 const WA_CHECKIN_LINK = `${WA_LINK}?text=${encodeURIComponent('Ciao Ania! Ho una prenotazione a Casa Ania e penso di arrivare dopo le 20:00. Possiamo organizzarci per il check-in? Grazie!')}`
 const TEL_LINK = `tel:+39${PHONE}`
 
-const showsFullRoomPhoto = (name: string) => ['Ambra', 'Amelia', 'Lena'].includes(name)
+const showsFullRoomPhoto = (name: string) => ['Allegra', 'Ambra', 'Amelia', 'Lena'].includes(name)
 
 const rooms = [
   {
