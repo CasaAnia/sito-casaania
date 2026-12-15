@@ -282,8 +282,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-8 md:gap-y-0">
             {rooms.map((room, i) => (
               <div key={i} className="overflow-hidden flex flex-col h-full md:grid md:grid-rows-subgrid md:row-span-4 md:pb-8">
-                <Link href={room.href} className="group relative block h-80 overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0">
-                  {room.name === 'Lena' ? (
+                <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0 ${room.name === 'Ambra' ? 'aspect-[4/3]' : 'h-80'}`}>
+                  {room.name === 'Ambra' ? (
+                    <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-contain" />
+                  ) : room.name === 'Lena' ? (
                     <Image src={room.img} alt={room.name} fill sizes="(min-width: 768px) 448px, 100vw" className="object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-active:scale-105" />
                   ) : (
                     <div className="parallax-wrap relative" data-parallax>
@@ -344,7 +346,7 @@ export default function Home() {
                 <div key={room.name} className="flex flex-col">
                   {/* 6/5 invece di 4/3: foto più alte e con più presenza,
                       senza appesantire le card (le foto native sono 4/3) */}
-                  <Link href={room.href} className="group relative block aspect-[6/5] rounded-xl overflow-hidden bg-gray-100">
+                  <Link href={room.href} className={`group relative block rounded-xl overflow-hidden bg-gray-100 ${room.name === 'Ambra' ? 'aspect-[4/3]' : 'aspect-[6/5]'}`}>
                     <Image
                       // La foto verticale di Amelia nel riquadro orizzontale
                       // subirebbe un crop estremo: qui si usa la sua foto
@@ -353,7 +355,7 @@ export default function Home() {
                       alt={room.name}
                       fill
                       sizes="(min-width: 768px) 300px, 100vw"
-                      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
+                      className={room.name === 'Ambra' ? 'object-contain' : "object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"}
                     />
                   </Link>
                   <div className="flex items-start justify-between gap-2 mt-4 mb-2">
