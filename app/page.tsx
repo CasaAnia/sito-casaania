@@ -218,11 +218,11 @@ export default function Home() {
               { Icon: Bus, label: 'Navetta su richiesta' },
               { Icon: Accessibility, label: 'Ascensore e accesso senza barriere' },
             ].map(({ Icon, label }) => (
-              <div key={label} className="flex items-center gap-3">
+              <div key={label} className={`flex items-center ${Icon === MapPin ? "gap-[10px] xl:gap-3" : "gap-3"}`}>
                 <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#e8f0ea' }}>
                   <Icon size={19} strokeWidth={2} className="text-green-700" aria-hidden="true" />
                 </span>
-                <span className="text-[15px] font-semibold leading-snug" style={{ color: '#1f3d2f' }}>{label}</span>
+                <span className="text-[15px] font-semibold leading-snug" style={Icon === MapPin ? { color: '#c5221a', fontWeight: 700 } : { color: '#1f3d2f' }}>{label}</span>
               </div>
             ))}
           </div>
