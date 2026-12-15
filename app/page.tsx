@@ -293,7 +293,7 @@ export default function Home() {
                     </div>
                   )}
                 </Link>
-                <Link href={room.href} className={`group/desc block px-4 ${room.name === 'Lena' ? 'pt-0 md:pt-4' : 'pt-5 md:pt-9'}`}>
+                <Link href={room.href} className="group/desc block px-4 pt-5 md:pt-9">
                   <div className="flex items-start justify-between mb-3 md:mb-6">
                     <h3 className="text-[22px] md:text-xl font-semibold leading-[1.2] tracking-[-0.01em] transition-colors group-hover/desc:text-green-700" style={{ color: '#2d6a4f' }}>{room.name}</h3>
                     {room.badge && (
