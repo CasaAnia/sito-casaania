@@ -59,7 +59,7 @@ const rooms = [
       { label: '1 persona', amount: 70 },
       { label: '2 persone (letto aggiuntivo)', amount: 75 },
     ],
-    img: '/camere/ritocchi-20261215/singola/amelia-banner.jpg',
+    img: '/camere/ritocchi-20261215/singola/amelia-home-b.jpg',
     href: '/camere/singola',
     roomId: 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1',
   },
@@ -351,7 +351,7 @@ export default function Home() {
                       // La foto verticale di Amelia nel riquadro orizzontale
                       // subirebbe un crop estremo: qui si usa la sua foto
                       // orizzontale reale, già in uso nel carosello mobile.
-                      src={room.name === 'Amelia' ? '/camere/ritocchi-20261215/singola/amelia-banner.jpg' : room.img}
+                      src={room.img}
                       alt={room.name}
                       fill
                       sizes="(min-width: 768px) 300px, 100vw"
