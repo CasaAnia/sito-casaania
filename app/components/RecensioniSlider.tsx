@@ -18,12 +18,14 @@ type Testimonial = { name: string; rating: number; text: string }
 export default function RecensioniSlider({
   testimonials,
   variant = 'card',
+  compact = false,
 }: {
   testimonials: Testimonial[]
   // 'card' è l'aspetto storico (scatole bianche, usato su mobile);
   // 'aria' è la versione desktop editoriale: niente scatole, solo
   // separatori sottili, spazio bianco e tipografia.
   variant?: 'card' | 'aria'
+  compact?: boolean
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -48,12 +50,34 @@ export default function RecensioniSlider({
     return () => ro.disconnect()
   }, [testimonials.length])
 
+  // Only for the mobile-home variant: auto height until hydration, then
+  // follow the complete active figure (including font/layout reflows).
+  useEffect(() => {
+    const track = trackRef.current
+    if (!compact || !track) return
+    const figure = track.children[active] as HTMLElement | undefined
+    if (!figure) return
+
+    const resize = () => {
+      const height = Math.ceil(figure.getBoundingClientRect().height)
+      track.style.height = height > 0 ? `${height}px` : ''
+    }
+    resize()
+    const observer = new ResizeObserver(resize)
+    observer.observe(figure)
+    return () => {
+      observer.disconnect()
+      track.style.height = ''
+    }
+  }, [active, compact])
+
   // Il conto è banale e setState non fa nulla se il valore non cambia:
   // niente requestAnimationFrame (in schede nascoste non scatterebbe).
   const onScroll = () => {
     const track = trackRef.current
     if (!track) return
-    setActive(Math.min(positions - 1, Math.round(track.scrollLeft / stepWidth(track))))
+    const index = Math.min(positions - 1, Math.round(track.scrollLeft / stepWidth(track)))
+    setActive(compact ? Math.max(0, index) : index)
   }
 
   const goTo = (i: number) => {
@@ -64,12 +88,13 @@ export default function RecensioniSlider({
   }
 
   return (
-    <div>
+    <div className={compact ? "home-mobile-review-slider" : undefined}>
       <div
         ref={trackRef}
         onScroll={onScroll}
         className={`flex overflow-x-auto snap-x snap-mandatory scrollbar-none ${
           variant === 'aria' ? 'gap-4 md:gap-10' : 'gap-4 md:gap-7'
+        } ${compact ? 'items-start home-mobile-review-track' : ''
         }`}
         style={{ WebkitOverflowScrolling: 'touch' }}>
         {testimonials.map((t, i) => (
@@ -96,7 +121,7 @@ export default function RecensioniSlider({
 
       {/* Puntini: visibili solo quando c'è davvero altro da scorrere */}
       {positions > 1 && (
-        <div className="flex justify-center gap-1 mt-5">
+        <div className={`flex justify-center gap-1 ${compact ? "home-mobile-review-dots" : "mt-5"}`}>
           {Array.from({ length: positions }, (_, i) => (
             <button
               key={i}

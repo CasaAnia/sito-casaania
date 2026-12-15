@@ -188,7 +188,7 @@ input[type='date'] {
   }
 
   .home-mobile-story h2 {
-    color: #1f3d2f;
+    color: #2d6a4f;
     font-size: 23px;
     font-style: italic;
     font-weight: 700;
@@ -201,5 +201,49 @@ input[type='date'] {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.52;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-mobile-reviews { padding-top: 34px; }
+  .home-mobile-reviews-heading { margin-bottom: 13px; }
+  .home-mobile-reviews-heading h2 {
+    color: #2b2a25;
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .home-mobile-reviews-heading p {
+    margin-top: 5px;
+    color: #1f3d2f;
+    font-size: 13px;
+  }
+  .home-mobile-review-track figure { padding: 18px 20px; }
+  .home-mobile-review-track figure > p,
+  .home-mobile-review-track blockquote { margin-bottom: 8px; }
+  .home-mobile-review-track figcaption { margin-top: 0; }
+  .home-mobile-review-dots { margin-top: 5px; }
+  .home-mobile-review-dots button {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+  }
+  .home-mobile-review-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .home-mobile-review-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    color: #2d6a4f;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }

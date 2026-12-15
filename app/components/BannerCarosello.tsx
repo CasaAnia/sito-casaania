@@ -114,13 +114,13 @@ export default function BannerCarosello() {
         <p className="max-md:text-center text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
-        <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[26px] max-[359px]:-mr-3 max-[359px]:gap-1.5">
+        <p className="flex items-center gap-2 text-[#1f3d2f] font-semibold text-[15px] mt-[28px] max-[359px]:-mr-3 max-[359px]:gap-1.5">
           <MapPin size={18} strokeWidth={2} aria-hidden="true" />
           <span>Circa <span className="text-[#d2251d] min-[360px]:[font-size:16px]">2 minuti a piedi</span> da Humanitas</span>
         </p>
         <div className="max-md:text-center md:contents">
           <Link href="/prenota"
-            className="home-mobile-booking mt-[18px]">
+            className="home-mobile-booking mt-[22px]">
             CHIEDI DISPONIBILITÀ
           </Link>
         </div>

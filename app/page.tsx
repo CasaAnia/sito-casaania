@@ -229,31 +229,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RECENSIONI (mobile: invariata; su desktop la sezione ariosa sta dopo le camere) */}
-      <section className="md:hidden pt-14 pb-2 px-5">
+      {/* RECENSIONI MOBILE */}
+      <section className="md:hidden pb-2 px-5 home-mobile-reviews">
         <div className="max-w-4xl md:max-w-5xl mx-auto">
-          <div className="text-center mb-9 md:mb-11">
-            <p className="text-[15px] md:text-base font-medium text-[#1f3d2f] mb-3">
+          <div className="text-center home-mobile-reviews-heading">
+            <h2>Le parole dei nostri ospiti</h2>
+            <p>
               <span style={{ color: '#2d6a4f' }}>★★★★★</span> <span className="font-semibold">5,0 su Google</span>
             </p>
-            <h2 className="font-medium text-[24px] md:text-[34px] leading-[1.2] tracking-[-0.01em]" style={{ color: '#2b2a25' }}>
-              Le parole dei nostri ospiti
-            </h2>
           </div>
           <Reveal>
-            <RecensioniSlider testimonials={testimonials} />
+            <RecensioniSlider testimonials={testimonials} compact />
           </Reveal>
-          <div className="text-center mt-7">
-            <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border text-sm font-semibold uppercase tracking-wide bg-transparent hover:bg-green-50 transition active:scale-[0.97]"
-              style={{ borderColor: '#2d6a4f', color: '#2d6a4f' }}>
+          <div className="home-mobile-review-links">
+            <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer">
               Leggi tutte le recensioni su Google
             </a>
-            <p className="text-sm mt-3">
-              <Link href="/recensioni" className="inline-block underline py-2" style={{ color: '#6f6a5e', textUnderlineOffset: '4px' }}>
-                Recensioni anche su TripAdvisor →
-              </Link>
-            </p>
+            <Link href="/recensioni">
+              Recensioni anche su TripAdvisor →
+            </Link>
           </div>
         </div>
       </section>
