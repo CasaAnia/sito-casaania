@@ -88,6 +88,20 @@ const testimonials = [
   },
 ]
 
+const mobileTestimonials = [
+  ...testimonials,
+  {
+    name: 'Caterina L.',
+    rating: 5,
+    text: 'Disponibilità eccezionale, camere eccellenti, pulite e accoglienti. Ania persona eccezionale, disponibilissima, ci ha aiutati tantissimo nel momento di bisogno.',
+  },
+  {
+    name: 'Irena S.',
+    rating: 5,
+    text: 'Bellissimo posto, ambiente pulito e profumato, ottima accoglienza da parte della gentilissima proprietaria Ania.',
+  },
+]
+
 const faqs = [
   {
     q: "Quanto dista Casa Ania dall'ospedale Humanitas?",
@@ -239,7 +253,7 @@ export default function Home() {
             </p>
           </div>
           <Reveal>
-            <RecensioniSlider testimonials={testimonials} compact />
+            <RecensioniSlider testimonials={mobileTestimonials} compact />
           </Reveal>
           <div className="home-mobile-review-links">
             <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer">
@@ -294,7 +308,10 @@ export default function Home() {
                       <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold ml-2 shrink-0">{room.badge}</span>
                     )}
                   </div>
-                  <p className="text-base leading-[1.6] text-[#3a3a35] mb-4">{room.desc}</p>
+                  <p className="text-base leading-[1.6] text-[#3a3a35] mb-2">{room.desc}</p>
+                </Link>
+                <Link href={room.href} className="mx-4 mb-2 w-fit py-1 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
+                  Dettagli camera <span aria-hidden="true">→</span>
                 </Link>
                 <div className="mx-4 pt-px">
                   {room.prices.map((p, j) => (
@@ -307,9 +324,6 @@ export default function Home() {
                 <div className="mx-4 mt-5 pb-2 flex flex-col gap-2 md:flex-row-reverse md:items-center md:justify-between md:gap-3">
                   <Link href={`/prenota?room=${room.roomId}`} className="home-mobile-booking self-center">
                     VERIFICA DISPONIBILITÀ
-                  </Link>
-                  <Link href={room.href} className="group self-center md:self-auto text-[15px] text-green-700 font-medium py-2 inline-flex items-center gap-1">
-                    Scopri la camera <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1 group-active:translate-x-1">→</span>
                   </Link>
                 </div>
               </div>
