@@ -514,38 +514,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CHECK-IN FLESSIBILE (mobile: su desktop è nella fascia servizi) */}
-      <section className="md:hidden pt-8 pb-4 px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-center text-[13px] md:text-sm font-semibold uppercase tracking-[0.14em] mb-5" style={{ color: '#2d6a4f' }}>Check-in flessibile</h2>
-          <p className="text-left text-[#3a3a35] text-[18px] font-semibold leading-[1.4] mb-2">
-            Check-in dalle 15:00 alle 20:00
-          </p>
-          <p className="text-left text-[#3a3a35] text-[16px] leading-[1.55] mb-4">
-            Se la camera è pronta prima, ti avvisiamo noi: quando possibile puoi entrare anche in anticipo, <strong className="font-bold">senza costi aggiuntivi</strong>.
-          </p>
-          <p className="text-left text-green-700 text-[17px] font-semibold leading-[1.4] mb-2">
-            Pensi di arrivare dopo le 20:00?
-          </p>
-          <p className="text-left text-[#3a3a35] text-[16px] leading-[1.55] mb-3">
-            Nessun problema: avvisaci in anticipo e organizzeremo con te la modalità di accesso.
-          </p>
-          <a href={WA_CHECKIN_LINK} target="_blank" rel="noopener noreferrer"
-            className="group inline-block py-2 text-left text-green-700 text-[15px] font-semibold">
-            Arrivi dopo le 20:00? Scrivi ad Ania su <span className="whitespace-nowrap">WhatsApp <span className="inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1 group-active:translate-x-1">→</span></span>
+      {/* L'ARRIVO MOBILE (versione «D») */}
+      <section className="md:hidden home-m" style={{ padding: '38px 18px 0' }}>
+        <p className="hm-lab">L&apos;arrivo</p>
+        <h2 className="hm-h2">Check-in flessibile</h2>
+        <p className="hm-lead">Check-in dalle 15:00 alle 20:00</p>
+        <p className="hm-p">L&apos;orario di check-in è dalle 15:00 e quello di check-out è alle 10:00. Entrambi gli orari sono flessibili, su richiesta e in base alla disponibilità.</p>
+        <p className="hm-p" style={{ fontWeight: 700, color: '#2f2f2a', margin: '12px 0 2px' }}>Arrivo dopo le 20:00?</p>
+        <p className="hm-p">Nessun problema, avvisaci in anticipo e ci organizziamo per accoglierti.</p>
+        <p className="hm-p">
+          <a className="hm-link" href={WA_CHECKIN_LINK} target="_blank" rel="noopener noreferrer">
+            Arrivi dopo le 20:00? Scrivi ad Ania su WhatsApp →
           </a>
-        </div>
-      </section>
-
-      {/* SERVIZIO NAVETTA (mobile: su desktop è nella fascia servizi) */}
-      <section className="md:hidden py-4 px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-center text-[13px] md:text-sm font-semibold uppercase tracking-[0.14em] mb-5" style={{ color: '#2d6a4f' }}>Servizio navetta</h2>
-          <p className="text-left text-[#3a3a35] leading-relaxed">
-            Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus.
-            Autisti di fiducia, prezzo in base alla tratta. Scrivici su WhatsApp con data e orario: rispondiamo subito.
-          </p>
-        </div>
+        </p>
       </section>
 
       {/* A DUE PASSI DA HUMANITAS */}
