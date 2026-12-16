@@ -1,25 +1,153 @@
 'use client'
 
-/* Pulsante WhatsApp flottante (solo telefono): sempre visibile in basso a destra. */
-export default function WhatsAppFab({ href }: { href: string }) {
+import { useEffect, useId, useState } from 'react'
+import { Calendar, User, X } from 'lucide-react'
+
+const VERDE = '#1f3d2f'
+const BORDO = '#bed5c6'
+const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
+
+function breve(iso: string) {
+  if (!iso) return ''
+  const [, m, d] = iso.split('-').map(Number)
+  return `${d} ${MESI_BREVI[m - 1]}`
+}
+function oggiIso() {
+  const d = new Date()
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+/* Tasto WhatsApp flottante (solo telefono) con finestra di messaggi già pronti. */
+export default function WhatsAppFab({ href, checkinHref }: { href: string; checkinHref?: string }) {
+  const [aperto, setAperto] = useState(false)
+  const [arrivo, setArrivo] = useState('')
+  const [partenza, setPartenza] = useState('')
+  const [persone, setPersone] = useState('2')
+  const titoloId = useId()
+
+  const chiudi = () => {
+    setAperto(false)
+    setArrivo('')
+    setPartenza('')
+    setPersone('2')
+  }
+  const apri = (url: string) => {
+    window.open(url, '_blank', 'noopener,noreferrer')
+    chiudi()
+  }
+
+  useEffect(() => {
+    if (!aperto) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && chiudi()
+    document.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [aperto])
+
+  const dateOk = !!arrivo && !!partenza && partenza > arrivo
+  const messaggioCamera = () =>
+    `Ciao Ania! Vorrei chiedere la disponibilità per ${persone} ${persone === '1' ? 'persona' : 'persone'} dal ${arrivo} al ${partenza}. Grazie!`
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Scrivi ad Ania su WhatsApp"
-      className="md:hidden fixed z-[60] flex items-center justify-center rounded-full"
-      style={{
-        right: '16px',
-        bottom: 'calc(24px + env(safe-area-inset-bottom))',
-        width: '60px',
-        height: '60px',
-        background: '#25D366',
-        boxShadow: '0 4px 14px rgba(0,0,0,.25)',
-      }}
-    >
-      <WhatsAppIcon size={32} />
-    </a>
+    <div className="md:hidden">
+      {!aperto && (
+        <button
+          type="button"
+          onClick={() => setAperto(true)}
+          aria-label="Scrivi ad Ania su WhatsApp"
+          className="fixed z-[60] flex items-center justify-center rounded-full"
+          style={{ right: '16px', bottom: 'calc(24px + env(safe-area-inset-bottom))', width: '60px', height: '60px', background: '#25D366', boxShadow: '0 4px 14px rgba(0,0,0,.25)' }}
+        >
+          <WhatsAppIcon size={32} />
+        </button>
+      )}
+      {aperto && (
+        <>
+          <div className="fixed inset-0 z-[70]" style={{ background: 'rgba(0,0,0,.4)' }} onClick={chiudi} aria-hidden="true" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titoloId}
+            className="wa-finestra fixed z-[80] overflow-hidden"
+            style={{ left: '12px', right: '12px', height: '470px', maxHeight: 'calc(100dvh - 24px)', bottom: 'calc(24px + 60px + 12px + env(safe-area-inset-bottom))', background: '#f9f6f1', borderRadius: '18px', boxShadow: '0 10px 30px rgba(0,0,0,.3)', fontFamily: 'var(--font-instrument), Arial, sans-serif' }}
+          >
+            <div className="flex items-center gap-3" style={{ background: VERDE, color: '#fff', padding: '16px' }}>
+              <div className="flex items-center justify-center shrink-0" style={{ width: 44, height: 44, borderRadius: '50%', background: '#e4efe6', color: VERDE, font: '600 17px Georgia, serif' }}>CA</div>
+              <div>
+                <div id={titoloId} style={{ fontWeight: 700, fontSize: 17 }}>Scrivi ad Ania</div>
+                <div style={{ fontSize: 14, color: '#dfe7df' }}>Ti risponde lei, su WhatsApp</div>
+              </div>
+              <button type="button" onClick={chiudi} aria-label="Chiudi" className="ml-auto flex items-center justify-center" style={{ width: 44, height: 44, color: '#dfe7df', margin: '-8px -8px -8px 0' }}>
+                <X size={24} aria-hidden="true" />
+              </button>
+            </div>
+            <div style={{ padding: 14 }}>
+              <p style={{ margin: '0 0 10px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Quando vorresti venire da noi?</p>
+              <div className="flex gap-[10px]">
+                <Campo etichetta="Arrivo" icona={<Calendar size={18} aria-hidden="true" />} testo={breve(arrivo)}>
+                  <input type="date" value={arrivo} min={oggiIso()} onChange={(e) => setArrivo(e.target.value)} aria-label="Data di arrivo" style={inputNascosto} />
+                </Campo>
+                <Campo etichetta="Partenza" icona={<Calendar size={18} aria-hidden="true" />} testo={breve(partenza)}>
+                  <input type="date" value={partenza} min={arrivo || oggiIso()} onChange={(e) => setPartenza(e.target.value)} aria-label="Data di partenza" style={inputNascosto} />
+                </Campo>
+              </div>
+              <div style={{ marginTop: 10 }}>
+                <Campo etichetta="Persone" icona={<User size={18} aria-hidden="true" />} testo={persone}>
+                  <select value={persone} onChange={(e) => setPersone(e.target.value)} aria-label="Numero di persone" style={inputNascosto}>
+                    {['1', '2', '3', '4'].map((n) => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </Campo>
+              </div>
+              <TastoWa attivo={dateOk} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioCamera())}`)} />
+              {!dateOk && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
+              <div style={{ borderTop: '1px solid #e7e2d6', margin: '14px 0 10px' }} />
+              <div className="flex flex-wrap gap-2">
+                <Pillola onClick={() => apri(checkinHref ?? href)}>Arrivo dopo le 20:00</Pillola>
+                <Pillola onClick={() => apri(`${href}?text=${encodeURIComponent('Ciao Ania! ')}`)}>Altra domanda</Pillola>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+const inputNascosto: React.CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, fontSize: 16, cursor: 'pointer' }
+
+function Campo({ etichetta, icona, testo, children }: { etichetta: string; icona: React.ReactNode; testo: string; children: React.ReactNode }) {
+  return (
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ fontSize: 13, fontWeight: 600, color: '#3a3a35', marginBottom: 4 }}>{etichetta}</div>
+      <div className="relative flex items-center gap-2" style={{ background: '#fff', border: `1px solid ${BORDO}`, borderRadius: 12, minHeight: 46, padding: '0 12px', fontSize: 16, color: VERDE, fontWeight: 700 }}>
+        {icona}
+        <span>{testo}</span>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function Pillola({ onClick, children, scelta }: { onClick: () => void; children: React.ReactNode; scelta?: boolean }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={scelta}
+      style={{ minHeight: 44, background: scelta ? VERDE : '#fff', color: scelta ? '#fff' : VERDE, border: `1px solid ${scelta ? VERDE : BORDO}`, borderRadius: 999, padding: '9px 13px', fontSize: 14.5, fontWeight: scelta ? 600 : 500 }}>
+      {children}
+    </button>
+  )
+}
+
+function TastoWa({ attivo, onClick }: { attivo: boolean; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} disabled={!attivo} className="flex w-full items-center justify-center gap-2"
+      style={{ background: '#15803d', color: '#fff', borderRadius: 999, minHeight: 48, fontWeight: 600, fontSize: 16, marginTop: 14, opacity: attivo ? 1 : 0.45 }}>
+      <WhatsAppIcon size={20} /> Chiedi su WhatsApp
+    </button>
   )
 }
 

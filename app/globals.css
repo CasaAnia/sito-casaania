@@ -338,3 +338,8 @@ input[type='date'] {
 .home-mobile-whatsapp:hover { background-color: #136f34; }
 .home-mobile-whatsapp:active { transform: scale(0.97); }
 .home-mobile-whatsapp:focus-visible { outline: 2px solid #15803d; outline-offset: 2px; }
+
+/* Finestra WhatsApp: apertura dal basso, 200 ms */
+@keyframes wa-su { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.wa-finestra { animation: wa-su 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .wa-finestra { animation: none; } }
