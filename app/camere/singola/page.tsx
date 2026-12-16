@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Logo from '../../components/Logo'
 import Lightbox from '../../components/Lightbox'
+import RoomPageMobile from '../RoomPageMobile'
 import { useState } from 'react'
 
 const PHONE = '3427004354'
@@ -13,15 +14,48 @@ const PHOTOS = [1, 2, 5, 7, 10, 12]
 
 const photoSrc = (n: number) => `/camere/ritocchi-20261215/singola/${n === 1 ? 'amelia-banner.jpg' : `foto${n}.jpg`}`
 
+const ROOM_ID = 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1'
+const BADGES = [{ icon: '🚿', text: "Bagno in camera" }, { icon: '🌿', text: "Balcone condiviso" }]
+const SHORT = "Piccola, curata, silenziosa — nel cuore di Casa Ania, con vista sulla clinica Humanitas."
+const PRICES = [
+  { label: "1 persona", price: '€70' },
+  { label: "2 persone (letto aggiuntivo)", price: '€75' },
+]
+const DESCRIPTION = [
+  "Amelia è la camera più piccola e raccolta di Casa Ania, pensata soprattutto per chi viaggia da solo e cerca un ambiente tranquillo, semplice e curato.",
+  "Ha un letto singolo e bagno privato direttamente in camera, con tutto ciò che serve per un soggiorno comodo e indipendente. All'occorrenza è possibile aggiungere un secondo letto: lo spazio diventa più intimo, ma rimane accogliente e funzionale.",
+  "Amelia condivide con Lena il balcone con vista sulla clinica Humanitas, dove è possibile uscire per prendere un po' d'aria durante la giornata.",
+  "Piccola nelle dimensioni, ma preparata con la stessa attenzione delle altre camere: biancheria fresca, ordine, pulizia e quella cura dei dettagli che caratterizza Casa Ania.",
+]
+const INCLUDES = [
+  "Bagno privato",
+  "Aria condizionata e riscaldamento",
+  "WiFi veloce gratuito",
+  "TV",
+  "Piccolo frigorifero",
+  "Phon",
+  "Lenzuola e 3 asciugamani (telo doccia, viso e mani)",
+  "Bagno schiuma, sapone mani e carta igienica",
+  "Cambio lenzuola e asciugamani ogni 4 notti con pulizia completa della camera",
+]
+const photoCaption = (n: number) => (n === 12 ? "Balcone in comune con la camera Lena" : undefined)
+
 export default function CameraSingola() {
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   return (
-    <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
+    <>
+    <div className="md:hidden">
+      <RoomPageMobile name="Amelia" type="Camera singola" roomId={ROOM_ID} short={SHORT}
+        badges={BADGES.map(b => b.text)} prices={PRICES}
+        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
+        description={DESCRIPTION} includes={INCLUDES} />
+    </div>
+    <main className="hidden md:block min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
 
       {/* LIGHTBOX */}
       <Lightbox photos={PHOTOS} current={lightbox} src={photoSrc}
-        caption={n => n === 12 ? "Balcone in comune con la camera Lena" : undefined}
+        caption={photoCaption}
         onClose={() => setLightbox(null)} onChange={setLightbox} />
 
       <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
@@ -43,15 +77,18 @@ export default function CameraSingola() {
 
         <h1 className="text-3xl font-semibold text-[#3a3a35] mb-2 tracking-[-0.01em]">Amelia</h1>
         <div className="flex gap-2 mb-3">
-          <span className="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full">🚿 Bagno in camera</span>
-          <span className="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full">🌿 Balcone condiviso</span>
+          {BADGES.map(b => (
+            <span key={b.text} className="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full">{b.icon} {b.text}</span>
+          ))}
         </div>
-        <p className="text-[#3a3a35] text-lg mb-5">Piccola, curata, silenziosa — nel cuore di Casa Ania, con vista sulla clinica Humanitas.</p>
+        <p className="text-[#3a3a35] text-lg mb-5">{SHORT}</p>
         <div className="border-t border-gray-200 pt-4 mb-8 grid grid-cols-2 gap-x-4">
-          <p className="text-sm text-[#3a3a35]">1 persona</p>
-          <p className="text-sm text-[#3a3a35]">2 persone (letto aggiuntivo)</p>
-          <p className="text-2xl font-semibold text-[#1f3d2f] mt-1">€70 <span className="text-xs font-normal text-[#6f6a5e]">/ notte</span></p>
-          <p className="text-2xl font-semibold text-[#1f3d2f] mt-1">€75 <span className="text-xs font-normal text-[#6f6a5e]">/ notte</span></p>
+          {PRICES.map(p => (
+            <p key={p.label} className="text-sm text-[#3a3a35]">{p.label}</p>
+          ))}
+          {PRICES.map(p => (
+            <p key={p.label + p.price} className="text-2xl font-semibold text-[#1f3d2f] mt-1">{p.price} <span className="text-xs font-normal text-[#6f6a5e]">/ notte</span></p>
+          ))}
         </div>
 
         <div className="relative h-80 md:h-[500px] overflow-hidden mb-4 cursor-pointer -mx-4"
@@ -63,16 +100,16 @@ export default function CameraSingola() {
           {PHOTOS.slice(1).map(n => (
             <div key={n} className="relative overflow-hidden cursor-pointer" style={{ aspectRatio: '1/1' }}
               onClick={() => setLightbox(n)}>
-              <Image src={photoSrc(n)} alt={n === 12 ? "Balcone in comune con la camera Lena" : `Camera Amelia ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
+              <Image src={photoSrc(n)} alt={photoCaption(n) ?? `Camera Amelia ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
               {n === 12 && (
-                <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-center text-xs text-white">Balcone in comune con la camera Lena</span>
+                <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-center text-xs text-white">{photoCaption(n)}</span>
               )}
             </div>
           ))}
         </div>
 
         <div className="text-center mb-8">
-          <Link href="/prenota?room=fed43a69-5e19-4cf9-b1b3-64affa46f9b1"
+          <Link href={`/prenota?room=${ROOM_ID}`}
             className="inline-block bg-green-700 hover:bg-green-800 transition-colors text-white font-bold px-8 py-3 rounded-full text-sm uppercase">
             Chiedi disponibilità
           </Link>
@@ -80,35 +117,16 @@ export default function CameraSingola() {
 
         <div className="border-t border-gray-200 pt-8 mb-8">
           <h2 className="text-xl font-semibold mb-3 text-[#3a3a35]">Descrizione</h2>
-          <p className="text-[#3a3a35] leading-relaxed text-lg mb-3">
-            Amelia è la camera più piccola e raccolta di Casa Ania, pensata soprattutto per chi viaggia da solo e cerca un ambiente tranquillo, semplice e curato.
-          </p>
-          <p className="text-[#3a3a35] leading-relaxed text-lg mb-3">
-            Ha un letto singolo e bagno privato direttamente in camera, con tutto ciò che serve per un soggiorno comodo e indipendente. All'occorrenza è possibile aggiungere un secondo letto: lo spazio diventa più intimo, ma rimane accogliente e funzionale.
-          </p>
-          <p className="text-[#3a3a35] leading-relaxed text-lg mb-3">
-            Amelia condivide con Lena il balcone con vista sulla clinica Humanitas, dove è possibile uscire per prendere un po' d'aria durante la giornata.
-          </p>
-          <p className="text-[#3a3a35] leading-relaxed text-lg">
-            Piccola nelle dimensioni, ma preparata con la stessa attenzione delle altre camere: biancheria fresca, ordine, pulizia e quella cura dei dettagli che caratterizza Casa Ania.
-          </p>
+          {DESCRIPTION.map((t, i) => (
+            <p key={i} className={`text-[#3a3a35] leading-relaxed text-lg${i < DESCRIPTION.length - 1 ? ' mb-3' : ''}`}>{t}</p>
+          ))}
         </div>
 
         <div className="border-t border-gray-200 pt-8 mb-8">
           <h2 className="text-xl font-semibold mb-3 text-[#3a3a35]">Ogni soggiorno include</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#3a3a35] text-lg">
-            {[
-              '✓ Bagno privato',
-              '✓ Aria condizionata e riscaldamento',
-              '✓ WiFi veloce gratuito',
-              '✓ TV',
-              '✓ Piccolo frigorifero',
-              '✓ Phon',
-              '✓ Lenzuola e 3 asciugamani (telo doccia, viso e mani)',
-              '✓ Bagno schiuma, sapone mani e carta igienica',
-              '✓ Cambio lenzuola e asciugamani ogni 4 notti con pulizia completa della camera',
-            ].map(s => (
-              <li key={s}>{s}</li>
+            {INCLUDES.map(s => (
+              <li key={s}>{'✓ ' + s}</li>
             ))}
           </ul>
         </div>
@@ -135,5 +153,6 @@ export default function CameraSingola() {
         💬
       </a>
     </main>
+    </>
   )
 }
