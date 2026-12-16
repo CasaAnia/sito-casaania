@@ -1,39 +1,32 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { MessageCircle } from 'lucide-react'
-
-/* Pulsante WhatsApp flottante (solo mobile).
-   Durante lo scroll si ritira per non coprire prezzi e CTA delle camere,
-   e riappare appena lo scroll si ferma. */
+/* Pulsante WhatsApp flottante (solo telefono): sempre visibile in basso a destra. */
 export default function WhatsAppFab({ href }: { href: string }) {
-  const [nascosto, setNascosto] = useState(false)
-  const timer = useRef<number | null>(null)
-
-  useEffect(() => {
-    const onScroll = () => {
-      setNascosto(true)
-      if (timer.current) window.clearTimeout(timer.current)
-      timer.current = window.setTimeout(() => setNascosto(false), 350)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (timer.current) window.clearTimeout(timer.current)
-    }
-  }, [])
-
   return (
-    <div
-      className={`md:hidden fixed right-3 z-50 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        nascosto ? 'opacity-0 motion-safe:translate-y-3 motion-safe:scale-90 pointer-events-none' : 'opacity-100'
-      }`}
-      style={{ bottom: 'calc(14px + env(safe-area-inset-bottom))' }}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Scrivi ad Ania su WhatsApp"
+      className="md:hidden fixed z-[60] flex items-center justify-center rounded-full"
+      style={{
+        right: '16px',
+        bottom: 'calc(24px + env(safe-area-inset-bottom))',
+        width: '60px',
+        height: '60px',
+        background: '#25D366',
+        boxShadow: '0 4px 14px rgba(0,0,0,.25)',
+      }}
     >
-      <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Scrivici su WhatsApp"
-        className="bg-green-700 hover:bg-green-800 transition-colors text-white rounded-full w-[48px] h-[48px] flex items-center justify-center shadow-[0_2px_10px_rgba(0,0,0,0.15)]">
-        <MessageCircle size={22} strokeWidth={2} aria-hidden="true" />
-      </a>
-    </div>
+      <WhatsAppIcon size={32} />
+    </a>
+  )
+}
+
+export function WhatsAppIcon({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="#fff" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z" />
+    </svg>
   )
 }
