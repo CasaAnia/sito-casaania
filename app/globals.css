@@ -293,7 +293,7 @@ input[type='date'] {
   }
   .home-mobile-distance small {
     display:flex; align-items:center; gap:4px; margin-top:7px;
-    font-size:clamp(11px,3.2vw,14px); color:#54544e;
+    font-size:clamp(11px,3.2vw,14px); color:#bf231f;
   }
   .home-mobile-distance small svg { color:#849b8c; flex:none }
   .walk-icon {
