@@ -53,10 +53,10 @@ export default function BannerCarosello() {
   }, [count, i])
 
   return (
-    <>
+    <div className="md:hidden home-mobile-intro">
       {/* Da md in su la hero è la composizione a due colonne in page.tsx:
           il carosello resta solo su telefono (versione «D», 16/12/2026). */}
-      <section className="md:hidden relative h-[430px] overflow-hidden bg-gray-100">
+      <section className="relative overflow-hidden bg-gray-100">
         {fotos.map((f, idx) => (
           <Image
             key={idx}
@@ -89,12 +89,12 @@ export default function BannerCarosello() {
         )}
       </section>
       {/* Sotto la foto: frase, distanza da Humanitas e pulsante */}
-      <div className="md:hidden home-m px-[18px] pt-[22px] pb-1 hero-in" style={{ backgroundColor: '#f9f6f1' }}>
+      <div className="home-m px-[18px] pt-[22px] pb-4" style={{ backgroundColor: '#f9f6f1' }}>
         <p className="text-[18px] font-normal leading-[1.35] text-center" style={{ margin: '0 0 8px', color: '#2f2f2a' }}>
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
-        <p className="text-center text-[22px] min-[375px]:text-[24px] font-bold whitespace-nowrap" style={{ color: '#1f3d2f', margin: '12px 0 16px' }}>
-          <span style={{ color: '#d2251d' }}>2 minuti a piedi</span> da Humanitas
+        <p className="home-mobile-distance">
+          <span>2 minuti a piedi</span>{' '}da Humanitas
         </p>
         <div className="text-center">
           <Link href="/prenota" className="home-mobile-booking">
@@ -102,6 +102,6 @@ export default function BannerCarosello() {
           </Link>
         </div>
       </div>
-    </>
+    </div>
   )
 }
