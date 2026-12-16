@@ -64,12 +64,13 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
 
   return (
     <div className="md:hidden">
-      {!aperto && (
+      {(
         <button
           type="button"
-          onClick={() => setAperto(true)}
+          onClick={() => (aperto ? chiudi() : setAperto(true))}
+          aria-expanded={aperto}
           aria-label="Scrivi ad Ania su WhatsApp"
-          className="fixed z-[60] flex items-center justify-center rounded-full"
+          className="fixed z-[90] flex items-center justify-center rounded-full"
           style={{ right: '16px', bottom: 'calc(24px + env(safe-area-inset-bottom))', width: '60px', height: '60px', background: '#25D366', boxShadow: '0 4px 14px rgba(0,0,0,.25)' }}
         >
           <WhatsAppIcon size={32} />
@@ -82,7 +83,7 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
             role="dialog"
             aria-modal="true"
             aria-labelledby={titoloId}
-            className="wa-finestra fixed z-[80] overflow-hidden"
+            className="wa-finestra fixed z-[80] overflow-y-auto"
             style={{ left: '12px', right: '12px', height: '470px', maxHeight: 'calc(100dvh - 24px)', bottom: 'calc(24px + 60px + 12px + env(safe-area-inset-bottom))', background: '#f9f6f1', borderRadius: '18px', boxShadow: '0 10px 30px rgba(0,0,0,.3)', fontFamily: 'var(--font-instrument), Arial, sans-serif' }}
           >
             <div className="flex items-center gap-3" style={{ background: VERDE, color: '#fff', padding: '16px' }}>
@@ -102,9 +103,9 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
               </button>
             </div>
             {vista === 'camera' ? (
-            <div style={{ padding: 14 }}>
-              <p style={{ margin: '0 0 10px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Quando vorresti venire da noi?</p>
-              <div className="flex gap-[10px]">
+            <div style={{ padding: '14px 14px 2px' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Quando vorresti venire da noi?</p>
+              <div className="flex gap-2">
                 <Campo etichetta="Arrivo" icona={<Calendar size={18} aria-hidden="true" />} testo={breve(arrivo)}>
                   <input type="date" value={arrivo} min={oggiIso()} onChange={(e) => setArrivo(e.target.value)} aria-label="Data di arrivo" style={inputNascosto} />
                 </Campo>
@@ -112,7 +113,7 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
                   <input type="date" value={partenza} min={arrivo || oggiIso()} onChange={(e) => setPartenza(e.target.value)} aria-label="Data di partenza" style={inputNascosto} />
                 </Campo>
               </div>
-              <div style={{ marginTop: 10 }}>
+              <div style={{ marginTop: 8 }}>
                 <Campo etichetta="Persone" icona={<User size={18} aria-hidden="true" />} testo={persone}>
                   <select value={persone} onChange={(e) => setPersone(e.target.value)} aria-label="Numero di persone" style={inputNascosto}>
                     {['1', '2', '3', '4'].map((n) => <option key={n} value={n}>{n}</option>)}
@@ -120,8 +121,8 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
                 </Campo>
               </div>
               <TastoWa attivo={dateOk} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioCamera(persone, arrivo, partenza))}`)} />
-              {!dateOk && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
-              <div style={{ borderTop: '1px solid #e7e2d6', margin: '14px 0 10px' }} />
+              {!dateOk && <p style={{ margin: '4px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
+              <div style={{ borderTop: '1px solid #e7e2d6', margin: '10px 0 8px' }} />
               <div className="flex flex-wrap gap-2">
                 <Pillola onClick={() => setVista('navetta')}>Info navetta</Pillola>
                 <Pillola onClick={() => apri(checkinHref ?? href)}>Arrivo dopo le 20:00</Pillola>
@@ -129,8 +130,8 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
               </div>
             </div>
             ) : (
-            <div style={{ padding: 14 }}>
-              <p style={{ margin: '0 0 10px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Da dove arrivi?</p>
+            <div style={{ padding: '14px 14px 2px' }}>
+              <p style={{ margin: '0 0 8px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Da dove arrivi?</p>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Luogo di partenza">
                 {LUOGHI.map((l) => <Pillola key={l} scelta={luogo === l} onClick={() => setLuogo(l)}>{l}</Pillola>)}
               </div>
@@ -179,7 +180,7 @@ function Pillola({ onClick, children, scelta }: { onClick: () => void; children:
 function TastoWa({ attivo, onClick }: { attivo: boolean; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} disabled={!attivo} className="flex w-full items-center justify-center gap-2"
-      style={{ background: '#15803d', color: '#fff', borderRadius: 999, minHeight: 48, fontWeight: 600, fontSize: 16, marginTop: 14, opacity: attivo ? 1 : 0.45 }}>
+      style={{ background: '#15803d', color: '#fff', borderRadius: 999, minHeight: 48, fontWeight: 600, fontSize: 16, marginTop: 12, opacity: attivo ? 1 : 0.45 }}>
       <WhatsAppIcon size={20} /> Chiedi su WhatsApp
     </button>
   )
