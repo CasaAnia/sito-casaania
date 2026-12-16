@@ -529,6 +529,14 @@ export default function Home() {
         </p>
       </section>
 
+      {/* SERVIZIO NAVETTA MOBILE (versione «D») */}
+      <section className="md:hidden home-m" style={{ padding: '38px 18px 0' }}>
+        <p className="hm-lab">Dall&apos;aeroporto o dalla stazione</p>
+        <h2 className="hm-h2">Servizio navetta</h2>
+        <p className="hm-lead">Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus.</p>
+        <p className="hm-p">Autisti di fiducia, prezzo in base alla tratta. Scrivici su WhatsApp con data e orario: rispondiamo subito.</p>
+      </section>
+
       {/* A DUE PASSI DA HUMANITAS */}
       <section id="dove-siamo" className="py-12 px-4">
         <div className="max-w-2xl mx-auto text-center">
