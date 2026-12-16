@@ -273,20 +273,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LA CASA MOBILE (versione «D») */}
+      <section className="md:hidden home-m px-[18px]">
+        {/* FOTO CASA: qui andrà la foto dell'ingresso/facciata, formato 16:10 a tutta larghezza */}
+        <p className="hm-lab hm-lab--verde">La casa</p>
+        <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Non un albergo. Una casa.</h2>
+        <p className="hm-lead" style={{ paddingLeft: '12px', borderLeft: '3px solid #b07a52' }}>
+          Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
+        </p>
+        <p className="hm-p">
+          Perché quando sei lontano da casa per stare vicino a chi ami, anche le piccole attenzioni fanno la differenza.
+        </p>
+      </section>
+
       {/* CAMERE (mobile: invariata) */}
       <section className="md:hidden pt-10 pb-8">
         <div className="max-w-4xl mx-auto">
-          <div className="home-mobile-story">
-            <h2 className="font-display">
-              Non un albergo. Una casa.
-            </h2>
-            <p>
-              Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
-            </p>
-            <p>
-              Perché quando sei lontano da casa per stare vicino a chi ami, anche le piccole attenzioni fanno la differenza.
-            </p>
-          </div>
           <div className="px-7 mb-10 md:mb-12">
             <h2 className="font-medium text-center text-[26px] md:text-[34px] leading-[1.2] tracking-[-0.01em] mb-3" style={{ color: '#2b2a25' }}>
               Le nostre camere
