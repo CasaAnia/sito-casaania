@@ -89,7 +89,7 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
           >
             <div className="flex items-center gap-3" style={{ background: VERDE, color: '#fff', padding: '14px 12px' }}>
               {vista === 'camera' ? (
-                <span className="size-[52px] shrink-0 overflow-hidden rounded-full">
+                <span className="mx-auto size-[52px] shrink-0 overflow-hidden rounded-full">
                   <Image src="/ania-whatsapp.webp" alt="Ania" width={52} height={52}
                     style={{ transform: 'translate(1px, 1px) scale(1.15)' }} />
                 </span>
