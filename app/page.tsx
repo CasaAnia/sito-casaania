@@ -277,7 +277,7 @@ export default function Home() {
       <section className="md:hidden home-m px-[18px] pb-[30px]">
         {/* FOTO CASA: qui andrà la foto dell'ingresso/facciata, formato 16:10 a tutta larghezza */}
         <p className="hm-lab">La casa</p>
-        <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Non un albergo. Una casa.</h2>
+        <h2 className="font-display text-center italic font-bold" style={{ color: "#2d6a4f", fontSize: "23px", lineHeight: 1.15, margin: "0 0 8px" }}>Non un albergo. Una casa.</h2>
         <p className="hm-lead" style={{ paddingLeft: '12px', borderLeft: '3px solid #b07a52' }}>
           Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
         </p>
