@@ -246,7 +246,7 @@ export default function Home() {
       {/* RECENSIONI MOBILE (versione «D») */}
       <section className="md:hidden home-m" style={{ padding: '38px 0 30px' }}>
         <div className="px-[18px]">
-          <p className="hm-lab hm-lab--verde">Le recensioni</p>
+          <p className="hm-lab">Le recensioni</p>
           <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Le parole dei nostri ospiti</h2>
           <p className="hm-p">
             <span style={{ color: '#2d6a4f', letterSpacing: '2px' }}>★★★★★</span> <b>5,0 su Google</b>
@@ -276,7 +276,7 @@ export default function Home() {
       {/* LA CASA MOBILE (versione «D») */}
       <section className="md:hidden home-m px-[18px] pb-[30px]">
         {/* FOTO CASA: qui andrà la foto dell'ingresso/facciata, formato 16:10 a tutta larghezza */}
-        <p className="hm-lab hm-lab--verde">La casa</p>
+        <p className="hm-lab">La casa</p>
         <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Non un albergo. Una casa.</h2>
         <p className="hm-lead" style={{ paddingLeft: '12px', borderLeft: '3px solid #b07a52' }}>
           Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
