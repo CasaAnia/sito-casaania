@@ -85,9 +85,9 @@ input[type='date'] {
   from { transform: scale(1); }
   to   { transform: scale(1.035); }
 }
-@media (min-width: 768px) {
-  .kenburns { animation-name: kenburnsDesktop; }
-}
+/* Anche su telefono lo zoom si ferma al +3,5%: l'inquadratura resta quasi
+   intera (16/12/2026, Ania). */
+.kenburns { animation-name: kenburnsDesktop; }
 
 /* Parallax leggero sulle foto camere: l'immagine (più alta del riquadro) scorre
    un filo più lenta della pagina, dando profondità. Il JS aggiorna translateY. */
@@ -278,8 +278,8 @@ input[type='date'] {
    Riserviamo 76px alla testata e il resto a frase, distanza e pulsante. */
 @media (width < 48rem) {
   .home-mobile-intro > section {
-    height: clamp(160px, 100vh - 390px, 430px);
-    height: clamp(160px, 100svh - 390px, 430px);
+    height: clamp(160px, 100vh - 390px, 340px);
+    height: clamp(160px, 100svh - 390px, 340px);
   }
   .home-mobile-distance {
     display:grid; grid-template-columns:auto 1fr; align-items:start; column-gap:clamp(8px,3vw,14px);
