@@ -283,26 +283,26 @@ input[type='date'] {
   }
   .home-mobile-distance {
     display:flex; align-items:flex-start; gap:clamp(8px,3vw,14px);
-    padding:19px 4%; margin:22px 0;
+    padding:19px 0; margin:22px 0;
 
-    font-size:clamp(18px,5.5vw,22px); line-height:1.25; color:#292926;
+    font-size:clamp(20px,6.1vw,25px); line-height:1.25; color:#292926;
   }
   .home-mobile-distance strong {
-    display:block; font:bold clamp(18px,6.3vw,26px)/1.2 Georgia,serif;
+    display:block; font:bold clamp(20px,6.9vw,29px)/1.2 Georgia,serif;
     text-transform:uppercase; color:#223f30;
   }
   .home-mobile-distance small {
     display:flex; align-items:center; gap:4px; margin-top:7px;
-    font-size:clamp(11px,3.2vw,14px); color:#bf231f;
+    font-size:clamp(12px,3.5vw,15px); color:#bf231f;
   }
-  .home-mobile-distance small svg { color:#849b8c; flex:none }
+  .home-mobile-distance small svg { width:16px; height:16px; color:#849b8c; flex:none }
   .walk-icon {
     position:relative; flex:none; display:grid; place-items:center;
-    width:clamp(40px,13vw,52px); aspect-ratio:1; border-radius:10px;
+    width:clamp(44px,14.4vw,58px); aspect-ratio:1; border-radius:10px;
     background:#e5ebe5; color:#243f31;
   }
-  .walk-icon svg:first-child { margin-right:7px }
-  .walk-icon svg:last-child { position:absolute; bottom:8px; right:5px; background:#e5ebe5 }
+  .walk-icon svg:first-child { width:32px; height:38px; margin-right:8px }
+  .walk-icon svg:last-child { width:17px; height:17px; position:absolute; bottom:8px; right:5px; background:#e5ebe5 }
 
 }
 .home-m {
