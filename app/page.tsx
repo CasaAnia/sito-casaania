@@ -617,8 +617,20 @@ export default function Home() {
         </p>
       </section>
 
-      {/* CTA INTERMEDIA */}
-      <section className="pt-8 pb-12 px-4">
+      {/* DOMANDE FREQUENTI MOBILE (versione «D»): risposte sempre visibili */}
+      <section className="md:hidden home-m" style={{ padding: '34px 18px 30px' }}>
+        <p className="hm-lab">Prima di prenotare</p>
+        <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Domande frequenti</h2>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3 className="font-bold text-[17px]" style={{ color: '#2f2f2a', margin: '12px 0 2px' }}>{q}</h3>
+            <p className="hm-p">{a}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* CTA INTERMEDIA (solo desktop) */}
+      <section className="hidden md:block pt-8 pb-12 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold px-8 py-3 rounded-full text-sm">
@@ -627,8 +639,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="py-12 px-4">
+      {/* FAQ (solo desktop) */}
+      <section id="faq" className="hidden md:block py-12 px-4">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-center text-[13px] md:text-sm font-semibold uppercase tracking-[0.14em] mb-8" style={{ color: '#2d6a4f' }}>Domande frequenti</h2>
           <div className="text-left space-y-5">
