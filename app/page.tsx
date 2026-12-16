@@ -602,21 +602,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ACCESSIBILITÀ (mobile: su desktop è nella fascia servizi) */}
-      <section id="accessibilita" className="md:hidden pt-4 pb-8 px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-center text-[13px] md:text-sm font-semibold uppercase tracking-[0.14em] mb-5" style={{ color: '#2d6a4f' }}>Accessibilità</h2>
-          <p className="text-left text-[#3a3a35] text-[16px] leading-[1.55] mb-4">
-            Casa Ania dispone di <strong className="font-bold">rampa di accesso</strong> e <strong className="font-bold">ascensore</strong>. La carrozzina può accedere alle camere e ai relativi bagni, <strong className="font-bold">ad eccezione del bagno privato della camera Amelia</strong>.
-          </p>
-          <p className="text-left text-[#3a3a35] text-[16px] leading-[1.55] mb-5">
-            Se hai esigenze specifiche di mobilità, scrivici prima del soggiorno: ti aiutiamo a scegliere la camera più adatta.
-          </p>
-          <Link href="/dormire-vicino-humanitas#accessibilita" style={{ textUnderlineOffset: '4px' }}
-            className="group inline-block text-sm text-green-700 font-semibold underline">
-            Scopri tutti i dettagli sull&apos;accessibilità <span className="inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1 group-active:translate-x-1">→</span>
+      {/* ACCESSIBILITÀ MOBILE (versione «D»; su desktop è nella fascia servizi) */}
+      <section id="accessibilita" className="md:hidden home-m" style={{ padding: '38px 18px 0' }}>
+        <p className="hm-lab">Per chi ha difficoltà a camminare</p>
+        <h2 className="hm-h2">Accessibilità</h2>
+        <p className="hm-lead" style={{ fontWeight: 500 }}>
+          Casa Ania dispone di <strong>rampa di accesso</strong> e <strong>ascensore</strong>. La carrozzina può accedere alle camere e ai relativi bagni, <strong>ad eccezione del bagno privato della camera Amelia</strong>.
+        </p>
+        <p className="hm-p">Se hai esigenze specifiche di mobilità, scrivici prima del soggiorno: ti aiutiamo a scegliere la camera più adatta.</p>
+        <p className="hm-p">
+          <Link className="hm-link" href="/dormire-vicino-humanitas#accessibilita">
+            Scopri tutti i dettagli sull&apos;accessibilità →
           </Link>
-        </div>
+        </p>
       </section>
 
       {/* CTA INTERMEDIA */}
