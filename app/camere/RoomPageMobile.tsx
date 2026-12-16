@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Check } from 'lucide-react'
 import Logo from '../components/Logo'
 import Lightbox from '../components/Lightbox'
+import WhatsAppFab from '../components/WhatsAppFab'
 
 /**
  * Pagina camera SOLO per telefono (sotto 768 px), stesso stile della home da telefono.
@@ -14,6 +15,7 @@ import Lightbox from '../components/Lightbox'
 const PHONE = '3427004354'
 const WA_LINK = `https://wa.me/39${PHONE}`
 const TEL_LINK = `tel:+39${PHONE}`
+const WA_CHECKIN_LINK = `${WA_LINK}?text=${encodeURIComponent('Ciao Ania! Ho una prenotazione a Casa Ania e penso di arrivare dopo le 20:00. Possiamo organizzarci per il check-in? Grazie!')}`
 
 export type RoomMobilePhoto = { src: string; caption?: string }
 
@@ -175,6 +177,9 @@ export default function RoomPageMobile({
           Lascia una recensione su Google
         </a>
       </section>
+
+      {/* TASTO WHATSAPP (come la home), nascosto con il visore foto aperto */}
+      {lightbox === null && <WhatsAppFab href={WA_LINK} checkinHref={WA_CHECKIN_LINK} />}
     </main>
   )
 }
