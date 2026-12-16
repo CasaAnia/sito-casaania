@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { MapPin, Timer } from 'lucide-react'
 import Link from 'next/link'
 
 // Foto del carosello (una per camera + il terrazzo con vista Humanitas).
@@ -94,7 +95,16 @@ export default function BannerCarosello() {
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
         <p className="home-mobile-distance">
-          <span>2 minuti a piedi</span>{' '}da Humanitas
+          <span className="walk-icon" aria-hidden="true">
+            <svg width="29" height="34" viewBox="0 0 29 34" fill="currentColor">
+              <circle cx="16" cy="5" r="3"/>
+              <path d="M5 18l2-6 7-3 5 7 5 1M14 10l-3 10 6 5 3 6M10 24l-6 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <Timer size={15} />
+          </span>
+          <span><strong>2 minuti a piedi</strong>da Humanitas
+            <small><MapPin size={14} aria-hidden="true" />un percorso pedonale comodo e diretto</small>
+          </span>
         </p>
         <div className="text-center">
           <Link href="/prenota" className="home-mobile-booking">
