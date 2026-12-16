@@ -274,7 +274,7 @@ export default function Home() {
       </section>
 
       {/* LA CASA MOBILE (versione «D») */}
-      <section className="md:hidden home-m px-[18px]">
+      <section className="md:hidden home-m px-[18px] pb-[30px]">
         {/* FOTO CASA: qui andrà la foto dell'ingresso/facciata, formato 16:10 a tutta larghezza */}
         <p className="hm-lab hm-lab--verde">La casa</p>
         <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Non un albergo. Una casa.</h2>
@@ -542,7 +542,7 @@ export default function Home() {
         <p className="hm-lab">Dove siamo</p>
         <h2 className="hm-h2">A due passi da Humanitas.</h2>
         <p className="hm-lead">
-          Casa Ania si trova a soli <b>140 metri</b> dalla palazzina 8 di Humanitas. In circa <b>2 minuti a piedi</b> raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
+          Casa Ania si trova a soli <b>140 metri</b> dalla palazzina 8 di Humanitas. In circa <b>2 minuti a piedi</b>{' '}raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
         </p>
         <div className="h-[190px] overflow-hidden rounded-[14px]">
           <iframe
