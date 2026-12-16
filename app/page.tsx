@@ -286,62 +286,48 @@ export default function Home() {
         </p>
       </section>
 
-      {/* CAMERE (mobile: invariata) */}
-      <section className="md:hidden pt-10 pb-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="px-7 mb-10 md:mb-12">
-            <h2 className="font-medium text-center text-[26px] md:text-[34px] leading-[1.2] tracking-[-0.01em] mb-3" style={{ color: '#2b2a25' }}>
-              Le nostre camere
-            </h2>
-            <p className="text-center text-[16px] font-normal leading-[1.5] text-[#3a3a35] max-w-md md:max-w-xl mx-auto">
-              Quattro camere, ognuna diversa. Scegli quella più adatta al tuo soggiorno.
-            </p>
-          </div>
-          <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-8 md:gap-y-0">
-            {rooms.map((room, i) => (
-              <div key={i} className="overflow-hidden flex flex-col h-full md:grid md:grid-rows-subgrid md:row-span-4 md:pb-8">
-                <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 rounded-2xl mx-4 md:mx-0 ${showsFullRoomPhoto(room.name) ? 'aspect-[4/3]' : 'h-80'}`} style={showsFullRoomPhoto(room.name) ? { width: "calc(100% - 2rem)" } : undefined}>
-                  {showsFullRoomPhoto(room.name) ? (
-                    <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-contain" style={{ borderRadius: "inherit" }} />
-                  ) : (
-                    <div className="parallax-wrap relative" data-parallax>
-                      <Image src={room.img} alt={room.name} fill sizes="(min-width: 768px) 448px, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105 motion-safe:group-active:scale-105" />
-                    </div>
+      {/* LE CAMERE MOBILE (versione «D») */}
+      <section className="md:hidden home-m" style={{ padding: '6px 18px 36px' }}>
+        <p className="hm-lab">Le camere</p>
+        <h2 className="hm-h2">Le nostre camere</h2>
+        <p className="hm-lead">Quattro camere, ognuna diversa. Scegli quella più adatta al tuo soggiorno.</p>
+        <div className="grid gap-[18px] mt-3">
+          {rooms.map((room) => (
+            <div key={room.name} className="overflow-hidden rounded-2xl bg-white" style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
+              <Link href={room.href} className="relative block aspect-[4/3] bg-gray-100">
+                <Image src={room.img} alt={room.name} fill sizes="100vw" className="object-cover" />
+              </Link>
+              <div className="px-[14px] pt-[14px] pb-4">
+                <h3 className="hm-serif flex items-center justify-between" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#2d6a4f', margin: '0 0 4px' }}>
+                  {room.name}
+                  {room.badge && (
+                    <span className="ml-2 shrink-0 rounded-full px-[9px] py-[3px] text-[12px] font-bold" style={{ background: '#e4efe6', color: '#2d6a4f', fontFamily: 'var(--font-instrument), Arial, sans-serif', letterSpacing: 0 }}>
+                      {room.badge}
+                    </span>
                   )}
-                </Link>
-                <Link href={room.href} className="group/desc block px-4 pt-5 md:pt-9">
-                  <div className="flex items-start justify-between mb-3 md:mb-6">
-                    <h3 className="text-[22px] md:text-xl font-semibold leading-[1.2] tracking-[-0.01em] transition-colors group-hover/desc:text-green-700" style={{ color: '#2d6a4f' }}>{room.name}</h3>
-                    {room.badge && (
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold ml-2 shrink-0">{room.badge}</span>
-                    )}
-                  </div>
-                  <p className="text-base leading-[1.6] text-[#3a3a35] mb-0.5">{room.desc}</p>
-                </Link>
-                <Link href={room.href} className="mx-4 mb-[18px] w-fit py-0.5 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
-                  Dettagli camera <span aria-hidden="true">→</span>
-                </Link>
-                <div className="home-room-rate-box mx-4">
+                </h3>
+                <p className="hm-p" style={{ fontSize: '16px' }}>{room.desc}</p>
+                <p className="hm-p">
+                  <Link className="hm-link" href={room.href}>Dettagli camera →</Link>
+                </p>
+                <div>
                   {room.prices.map((p, j) => (
-                    <div key={j} className="flex items-center justify-between gap-2 py-2">
-                      <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
-                      <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-[#2d6a4f]">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                    <div key={j} className="flex items-baseline justify-between gap-2 py-[7px] text-[14px]" style={{ borderTop: j === 0 ? 0 : '1px solid #e7e2d6', color: '#3a3a35' }}>
+                      <span className="min-w-0">{p.label}</span>
+                      <b className="shrink-0 whitespace-nowrap text-[17px] font-bold tabular-nums" style={{ color: '#2d6a4f' }}>
+                        €{p.amount} <span className="text-[12px] font-normal" style={{ color: '#7a6a58' }}>/ notte</span>
+                      </b>
                     </div>
                   ))}
                 </div>
-                <div className="mx-4 mt-5 pb-2 flex flex-col gap-2 md:flex-row-reverse md:items-center md:justify-between md:gap-3">
-                  <Link href={`/prenota?room=${room.roomId}`} className="home-mobile-booking self-center">
+                <div className="mt-[14px] text-center">
+                  <Link href={`/prenota?room=${room.roomId}`} className="home-mobile-booking">
                     VERIFICA DISPONIBILITÀ
                   </Link>
                 </div>
               </div>
-            ))}
-          </div>
-          </Reveal>
-          <p className="font-display italic text-center mt-20 md:mt-12 px-4" style={{ fontSize: '22px', color: '#2d6a4f' }}>
-            Quando desideri stare vicino a chi ami nei momenti difficili.
-          </p>
+            </div>
+          ))}
         </div>
       </section>
 
