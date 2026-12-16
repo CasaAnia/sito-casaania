@@ -1,11 +1,13 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
-import { Calendar, User, X } from 'lucide-react'
+import { Calendar, ChevronLeft, Clock, User, X } from 'lucide-react'
 
 const VERDE = '#1f3d2f'
 const BORDO = '#bed5c6'
 const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
+
+const LUOGHI = ['Milano Centrale', 'Rogoredo', 'Linate', 'Malpensa', 'Bergamo Orio al Serio', 'Bus San Donato', 'Bus Lampugnano']
 
 function breve(iso: string) {
   if (!iso) return ''
@@ -24,6 +26,10 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
   const [arrivo, setArrivo] = useState('')
   const [partenza, setPartenza] = useState('')
   const [persone, setPersone] = useState('2')
+  const [vista, setVista] = useState<'camera' | 'navetta'>('camera')
+  const [luogo, setLuogo] = useState('')
+  const [giorno, setGiorno] = useState('')
+  const [ora, setOra] = useState('')
   const titoloId = useId()
 
   const chiudi = () => {
@@ -31,6 +37,10 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
     setArrivo('')
     setPartenza('')
     setPersone('2')
+    setVista('camera')
+    setLuogo('')
+    setGiorno('')
+    setOra('')
   }
   const apri = (url: string) => {
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -52,6 +62,11 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
   const dateOk = !!arrivo && !!partenza && partenza > arrivo
   const messaggioCamera = () =>
     `Ciao Ania! Vorrei chiedere la disponibilità per ${persone} ${persone === '1' ? 'persona' : 'persone'} dal ${arrivo} al ${partenza}. Grazie!`
+
+  const messaggioNavetta = () => {
+    const bus = luogo === 'Bus San Donato' ? "sulla navetta dall'autostazione di San Donato" : luogo === 'Bus Lampugnano' ? "sulla navetta dall'autostazione di Lampugnano" : `sulla navetta da ${luogo}`
+    return `Ciao Ania! Vorrei informazioni ${bus} per il ${giorno}, arrivo alle ${ora}. Grazie!`
+  }
 
   return (
     <div className="md:hidden">
@@ -77,15 +92,22 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
             style={{ left: '12px', right: '12px', height: '470px', maxHeight: 'calc(100dvh - 24px)', bottom: 'calc(24px + 60px + 12px + env(safe-area-inset-bottom))', background: '#f9f6f1', borderRadius: '18px', boxShadow: '0 10px 30px rgba(0,0,0,.3)', fontFamily: 'var(--font-instrument), Arial, sans-serif' }}
           >
             <div className="flex items-center gap-3" style={{ background: VERDE, color: '#fff', padding: '16px' }}>
-              <div className="flex items-center justify-center shrink-0" style={{ width: 44, height: 44, borderRadius: '50%', background: '#e4efe6', color: VERDE, font: '600 17px Georgia, serif' }}>CA</div>
+              {vista === 'camera' ? (
+                <div className="flex items-center justify-center shrink-0" style={{ width: 44, height: 44, borderRadius: '50%', background: '#e4efe6', color: VERDE, font: '600 17px Georgia, serif' }}>CA</div>
+              ) : (
+                <button type="button" onClick={() => setVista('camera')} aria-label="Indietro" className="flex items-center justify-center shrink-0" style={{ width: 44, height: 44, margin: '-8px 0 -8px -8px', color: '#fff' }}>
+                  <ChevronLeft size={26} aria-hidden="true" />
+                </button>
+              )}
               <div>
-                <div id={titoloId} style={{ fontWeight: 700, fontSize: 17 }}>Scrivi ad Ania</div>
-                <div style={{ fontSize: 14, color: '#dfe7df' }}>Ti risponde lei, su WhatsApp</div>
+                <div id={titoloId} style={{ fontWeight: 700, fontSize: 17 }}>{vista === 'camera' ? 'Scrivi ad Ania' : 'Servizio navetta'}</div>
+                <div style={{ fontSize: 14, color: '#dfe7df' }}>{vista === 'camera' ? 'Ti risponde lei, su WhatsApp' : 'Ti risponde Ania, su WhatsApp'}</div>
               </div>
               <button type="button" onClick={chiudi} aria-label="Chiudi" className="ml-auto flex items-center justify-center" style={{ width: 44, height: 44, color: '#dfe7df', margin: '-8px -8px -8px 0' }}>
                 <X size={24} aria-hidden="true" />
               </button>
             </div>
+            {vista === 'camera' ? (
             <div style={{ padding: 14 }}>
               <p style={{ margin: '0 0 10px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Quando vorresti venire da noi?</p>
               <div className="flex gap-[10px]">
@@ -107,10 +129,28 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
               {!dateOk && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
               <div style={{ borderTop: '1px solid #e7e2d6', margin: '14px 0 10px' }} />
               <div className="flex flex-wrap gap-2">
+                <Pillola onClick={() => setVista('navetta')}>Info navetta</Pillola>
                 <Pillola onClick={() => apri(checkinHref ?? href)}>Arrivo dopo le 20:00</Pillola>
                 <Pillola onClick={() => apri(`${href}?text=${encodeURIComponent('Ciao Ania! ')}`)}>Altra domanda</Pillola>
               </div>
             </div>
+            ) : (
+            <div style={{ padding: 14 }}>
+              <p style={{ margin: '0 0 10px', fontSize: 16, color: VERDE, fontWeight: 700 }}>Da dove arrivi?</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Luogo di partenza">
+                {LUOGHI.map((l) => <Pillola key={l} scelta={luogo === l} onClick={() => setLuogo(l)}>{l}</Pillola>)}
+              </div>
+              <div className="flex gap-[10px]" style={{ marginTop: 14 }}>
+                <Campo etichetta="Giorno" icona={<Calendar size={18} aria-hidden="true" />} testo={breve(giorno)}>
+                  <input type="date" value={giorno} min={oggiIso()} onChange={(e) => setGiorno(e.target.value)} aria-label="Giorno di arrivo" style={inputNascosto} />
+                </Campo>
+                <Campo etichetta="Ora di arrivo" icona={<Clock size={18} aria-hidden="true" />} testo={ora}>
+                  <input type="time" value={ora} onChange={(e) => setOra(e.target.value)} aria-label="Ora di arrivo" style={inputNascosto} />
+                </Campo>
+              </div>
+              <TastoWa attivo={!!luogo && !!giorno && !!ora} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioNavetta())}`)} />
+            </div>
+            )}
           </div>
         </>
       )}
