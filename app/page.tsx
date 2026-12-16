@@ -331,6 +331,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FASCIA VERDE MOBILE (versione «D») */}
+      <section className="md:hidden home-m" style={{ background: '#1f3d2f', padding: '36px 18px' }}>
+        <p className="hm-serif text-center text-white" style={{ fontSize: '21px', lineHeight: 1.25, letterSpacing: '-0.03em', margin: 0 }}>
+          Quando desideri stare vicino a chi ami nei momenti difficili.
+        </p>
+      </section>
+
       {/* CAMERE DESKTOP: subito dopo hero e benefit — il visitatore vede
           subito cosa può prenotare. Griglia editoriale con le 4 camere reali. */}
       <section id="camere" className="hidden md:block">
