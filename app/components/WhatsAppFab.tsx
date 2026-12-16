@@ -135,10 +135,10 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
               {!dateOk && <p style={{ margin: '4px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
               <div style={{ borderTop: '1px solid #e7e2d6', margin: '10px 0 8px' }} />
               <p className="mb-2 text-sm text-stone-600">Oppure chiedi informazioni su:</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 [&>button:last-child]:col-span-2">
                 <Pillola onClick={() => setVista('navetta')}><Bus size={15} />Info navetta</Pillola>
-                <Pillola onClick={() => apri(checkinHref ?? href)}><Clock size={15} />Arrivo dopo le 20:00</Pillola>
                 <Pillola onClick={() => apri(`${href}?text=${encodeURIComponent(MESSAGGIO_ALTRA_DOMANDA)}`)}><MessageSquare size={15} />Altra domanda</Pillola>
+                <Pillola onClick={() => apri(checkinHref ?? href)}><Clock size={15} />Arrivo dopo le 20:00</Pillola>
               </div>
             </div>
             ) : (
@@ -183,7 +183,7 @@ function Campo({ etichetta, icona, testo, children }: { etichetta: string; icona
 function Pillola({ onClick, children, scelta }: { onClick: () => void; children: React.ReactNode; scelta?: boolean }) {
   return (
     <button type="button" onClick={onClick} className="inline-flex items-center gap-1" aria-pressed={scelta}
-      style={{ minHeight: 44, background: scelta ? VERDE : '#eff5f0', color: scelta ? '#fff' : VERDE, border: `1px solid ${scelta ? VERDE : BORDO}`, borderRadius: 999, padding: '7px 9px', fontSize: 13, fontWeight: scelta ? 600 : 500 }}>
+      style={{ minHeight: 44, background: scelta ? VERDE : '#eff5f0', color: scelta ? '#fff' : VERDE, border: `1px solid ${scelta ? VERDE : BORDO}`, borderRadius: scelta === undefined ? 12 : 999, padding: scelta === undefined ? '7px 4px' : '7px 9px', justifyContent: 'center', gap: scelta === undefined ? 7 : 4, fontSize: 13, fontWeight: scelta ? 600 : 500 }}>
       {children}
     </button>
   )
