@@ -285,7 +285,7 @@ input[type='date'] {
     text-align: center;
     color: #1f3d2f;
     margin: clamp(24px, 5svh, 42px) 0;
-    font-size: 22px;
+    font-size: 26px;
     line-height: 1.3;
     font-weight: 500;
   }
