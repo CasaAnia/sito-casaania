@@ -243,26 +243,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RECENSIONI MOBILE */}
-      <section className="md:hidden pb-2 px-5 home-mobile-reviews">
-        <div className="max-w-4xl md:max-w-5xl mx-auto">
-          <div className="text-center home-mobile-reviews-heading">
-            <h2>Le parole dei nostri ospiti</h2>
-            <p>
-              <span style={{ color: '#2d6a4f' }}>★★★★★</span> <span className="font-semibold">5,0 su Google</span>
-            </p>
-          </div>
-          <Reveal>
-            <RecensioniSlider testimonials={mobileTestimonials} compact />
-          </Reveal>
-          <div className="home-mobile-review-links">
-            <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer">
+      {/* RECENSIONI MOBILE (versione «D») */}
+      <section className="md:hidden home-m" style={{ padding: '38px 0 30px' }}>
+        <div className="px-[18px]">
+          <p className="hm-lab hm-lab--verde">Le recensioni</p>
+          <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Le parole dei nostri ospiti</h2>
+          <p className="hm-p">
+            <span style={{ color: '#2d6a4f', letterSpacing: '2px' }}>★★★★★</span> <b>5,0 su Google</b>
+          </p>
+        </div>
+        <div className="scrollbar-none flex gap-[10px] overflow-x-auto snap-x snap-mandatory pt-1 pb-2 px-[18px]" style={{ scrollPaddingLeft: '18px' }}>
+          {mobileTestimonials.map((t) => (
+            <figure key={t.name} className="m-0 shrink-0 snap-start w-[82%] rounded-[14px] bg-white p-4 text-[15.5px]" style={{ color: '#3a3a35' }}>
+              <blockquote className="m-0">«{t.text}»</blockquote>
+              <figcaption className="mt-2 text-[14px] font-bold" style={{ color: '#2f2f2a' }}>{t.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="px-[18px] text-[15px]">
+          <p className="hm-p">
+            <a className="hm-link" href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer">
               Leggi tutte le recensioni su Google
             </a>
-            <Link href="/recensioni">
+            <br />
+            <Link className="hm-link" href="/recensioni">
               Recensioni anche su TripAdvisor →
             </Link>
-          </div>
+          </p>
         </div>
       </section>
 
