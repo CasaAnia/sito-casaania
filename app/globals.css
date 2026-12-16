@@ -318,3 +318,23 @@ input[type='date'] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Pulsante WhatsApp pieno della chiusura da telefono */
+.home-mobile-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 32px;
+  border-radius: 9999px;
+  background-color: #15803d;
+  border: 1px solid #15803d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.home-mobile-whatsapp:hover { background-color: #136f34; }
+.home-mobile-whatsapp:active { transform: scale(0.97); }
+.home-mobile-whatsapp:focus-visible { outline: 2px solid #15803d; outline-offset: 2px; }

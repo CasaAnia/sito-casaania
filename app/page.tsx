@@ -654,8 +654,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CHIUSURA: A 140 PASSI DA CHI AMI */}
-      <section className="py-12 px-4">
+      {/* CHIUSURA MOBILE (versione «D») */}
+      <section className="md:hidden home-m bg-white text-center" style={{ padding: '36px 18px' }}>
+        <h2 className="hm-serif" style={{ fontSize: '24px', lineHeight: 1.15, letterSpacing: '-0.03em', color: '#2d6a4f', margin: '0 0 10px' }}>
+          A 140 passi da chi ami.
+        </h2>
+        <p className="hm-p">Quattro camere, una casa tranquilla e Humanitas a due minuti a piedi.</p>
+        <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="home-mobile-whatsapp">
+          Scrivici su WhatsApp
+        </a>
+        <p className="hm-p" style={{ fontSize: '15px', marginTop: '12px' }}>
+          Oppure chiamaci al <a className="hm-link" href={TEL_LINK}>342 700 4354</a>
+        </p>
+        <hr style={{ border: 0, borderTop: '1px solid #e7e2d6', margin: '28px 0' }} />
+        <p style={{ fontWeight: 700, fontSize: '18px', color: '#2f2f2a', margin: '0 0 6px' }}>Sei già stato nostro ospite?</p>
+        <p className="hm-p">La tua recensione può essere utile a chi sta cercando un posto vicino a Humanitas.</p>
+        <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer" className="home-mobile-booking">
+          Lascia una recensione su Google
+        </a>
+      </section>
+
+      {/* CHIUSURA: A 140 PASSI DA CHI AMI (solo desktop) */}
+      <section className="hidden md:block py-12 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-display italic mb-3" style={{ fontSize: '22px', color: '#2d6a4f' }}>
             A 140 passi da chi ami.
@@ -676,8 +696,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SEI GIÀ STATO NOSTRO OSPITE? */}
-      <section className="pb-10 px-4">
+      {/* SEI GIÀ STATO NOSTRO OSPITE? (solo desktop) */}
+      <section className="hidden md:block pb-10 px-4">
         <div className="max-w-2xl mx-auto text-center border-t border-gray-200 pt-8">
           <p className="text-lg font-semibold text-[#2b2a25] mb-2">Sei già stato nostro ospite?</p>
           <p className="text-sm text-[#6f6a5e] max-w-md mx-auto mb-4">
