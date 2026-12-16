@@ -101,7 +101,7 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
               <div id={titoloId} style={{ fontWeight: 700, fontSize: 17, lineHeight: 1.3 }}>
                 {vista === 'camera' ? <>Ciao, sono Ania 😊<span style={{ display: 'block', marginTop: 3, fontSize: 14, fontWeight: 400, opacity: 0.8 }}>Scrivimi su WhatsApp</span></> : 'Servizio navetta'}
               </div>
-              <button type="button" onClick={chiudi} aria-label="Chiudi" className="ml-auto flex items-center justify-center" style={{ width: 44, height: 44, borderRadius: '50%', background: '#ffffff20', color: '#dfe7df', margin: '-8px -8px -8px 0' }}>
+              <button type="button" onClick={chiudi} aria-label="Chiudi" className="ml-auto shrink-0 flex items-center justify-center" style={{ width: 44, height: 44, borderRadius: '50%', background: '#ffffff20', color: '#dfe7df' }}>
                 <X size={24} aria-hidden="true" />
               </button>
             </div>
