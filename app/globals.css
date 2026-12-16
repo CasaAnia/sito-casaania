@@ -282,7 +282,7 @@ input[type='date'] {
     height: clamp(160px, 100svh - 390px, 430px);
   }
   .home-mobile-distance {
-    display:flex; align-items:flex-start; gap:clamp(8px,3vw,14px);
+    display:grid; grid-template-columns:auto 1fr; align-items:start; column-gap:clamp(8px,3vw,14px);
     padding:19px 0; margin:22px 0;
 
     font-size:clamp(20px,6.1vw,25px); line-height:1.25; color:#292926;
@@ -292,10 +292,10 @@ input[type='date'] {
     text-transform:uppercase; color:#223f30;
   }
   .home-mobile-distance small {
-    display:flex; align-items:center; gap:4px; margin-top:7px;
-    font-size:clamp(12px,3.5vw,15px); color:#bf231f;
+    grid-column:1 / -1; display:flex; align-items:center; gap:6px; margin-top:10px;
+    font-size:clamp(13px,4.35vw,19px); color:#df1515;
   }
-  .home-mobile-distance small svg { width:16px; height:16px; color:#849b8c; flex:none }
+  .home-mobile-distance small svg { width:19px; height:19px; margin-left:2vw; color:#849b8c; flex:none }
   .walk-icon {
     position:relative; flex:none; display:grid; place-items:center;
     width:clamp(44px,14.4vw,58px); aspect-ratio:1; border-radius:10px;

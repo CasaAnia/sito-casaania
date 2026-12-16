@@ -102,9 +102,8 @@ export default function BannerCarosello() {
             </svg>
             <Timer size={15} />
           </span>
-          <span><strong>2 minuti a piedi</strong>da Humanitas
-            <small><MapPin size={14} aria-hidden="true" />un percorso pedonale comodo e diretto</small>
-          </span>
+          <span><strong>2 minuti a piedi</strong>da Humanitas</span>
+          <small><MapPin size={14} aria-hidden="true" />un percorso pedonale comodo e diretto</small>
         </p>
         <div className="text-center">
           <Link href="/prenota" className="home-mobile-booking">
