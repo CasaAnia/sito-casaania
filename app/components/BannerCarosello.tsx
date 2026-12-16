@@ -90,7 +90,7 @@ export default function BannerCarosello() {
       </section>
       {/* Sotto la foto: frase, distanza da Humanitas e pulsante */}
       <div className="md:hidden home-m px-[18px] pt-[22px] pb-1 hero-in" style={{ backgroundColor: '#f9f6f1' }}>
-        <p className="text-[18px] font-medium leading-[1.35] text-center" style={{ margin: '0 0 8px', color: '#2f2f2a' }}>
+        <p className="text-[18px] font-normal leading-[1.35] text-center" style={{ margin: '0 0 8px', color: '#2f2f2a' }}>
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
         <p className="text-center text-[22px] min-[375px]:text-[24px] font-bold whitespace-nowrap" style={{ color: '#1f3d2f', margin: '12px 0 16px' }}>
