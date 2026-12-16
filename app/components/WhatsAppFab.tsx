@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
+import { messaggioCamera, messaggioNavetta, MESSAGGIO_ALTRA_DOMANDA } from '@/lib/whatsappMessaggi'
 import { Calendar, ChevronLeft, Clock, User, X } from 'lucide-react'
 
 const VERDE = '#1f3d2f'
@@ -60,13 +61,6 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
   }, [aperto])
 
   const dateOk = !!arrivo && !!partenza && partenza > arrivo
-  const messaggioCamera = () =>
-    `Ciao Ania! Vorrei chiedere la disponibilità per ${persone} ${persone === '1' ? 'persona' : 'persone'} dal ${arrivo} al ${partenza}. Grazie!`
-
-  const messaggioNavetta = () => {
-    const bus = luogo === 'Bus San Donato' ? "sulla navetta dall'autostazione di San Donato" : luogo === 'Bus Lampugnano' ? "sulla navetta dall'autostazione di Lampugnano" : `sulla navetta da ${luogo}`
-    return `Ciao Ania! Vorrei informazioni ${bus} per il ${giorno}, arrivo alle ${ora}. Grazie!`
-  }
 
   return (
     <div className="md:hidden">
@@ -125,13 +119,13 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
                   </select>
                 </Campo>
               </div>
-              <TastoWa attivo={dateOk} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioCamera())}`)} />
+              <TastoWa attivo={dateOk} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioCamera(persone, arrivo, partenza))}`)} />
               {!dateOk && <p style={{ margin: '6px 0 0', fontSize: 13, color: '#5a5a52', textAlign: 'center' }}>Scegli le date di arrivo e partenza</p>}
               <div style={{ borderTop: '1px solid #e7e2d6', margin: '14px 0 10px' }} />
               <div className="flex flex-wrap gap-2">
                 <Pillola onClick={() => setVista('navetta')}>Info navetta</Pillola>
                 <Pillola onClick={() => apri(checkinHref ?? href)}>Arrivo dopo le 20:00</Pillola>
-                <Pillola onClick={() => apri(`${href}?text=${encodeURIComponent('Ciao Ania! ')}`)}>Altra domanda</Pillola>
+                <Pillola onClick={() => apri(`${href}?text=${encodeURIComponent(MESSAGGIO_ALTRA_DOMANDA)}`)}>Altra domanda</Pillola>
               </div>
             </div>
             ) : (
@@ -148,7 +142,7 @@ export default function WhatsAppFab({ href, checkinHref }: { href: string; check
                   <input type="time" value={ora} onChange={(e) => setOra(e.target.value)} aria-label="Ora di arrivo" style={inputNascosto} />
                 </Campo>
               </div>
-              <TastoWa attivo={!!luogo && !!giorno && !!ora} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioNavetta())}`)} />
+              <TastoWa attivo={!!luogo && !!giorno && !!ora} onClick={() => apri(`${href}?text=${encodeURIComponent(messaggioNavetta(luogo, giorno, ora))}`)} />
             </div>
             )}
           </div>
