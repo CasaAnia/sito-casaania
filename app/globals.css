@@ -270,3 +270,51 @@ input[type='date'] {
     text-underline-offset: 3px;
   }
 }
+
+/* ── Home da telefono (versione «D», 16/12/2026) ──
+   Classi usate solo dentro contenitori md:hidden della home: caratteri
+   Aboreto (titoli) e Instrument Sans (testo). Il resto del sito non le usa. */
+.home-m {
+  font-family: var(--font-instrument), Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #3a3a35;
+}
+.hm-serif {
+  font-family: var(--font-aboreto), serif;
+  font-weight: 400;
+}
+.hm-lab {
+  font-family: var(--font-instrument), Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b07a52;
+  margin: 0 0 6px;
+}
+.hm-lab--verde { color: #2d6a4f; }
+.hm-h2 {
+  font-family: var(--font-aboreto), serif;
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #1f3d2f;
+  margin: 0 0 10px;
+}
+.hm-lead {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #2f2f2a;
+  margin: 0 0 8px;
+}
+.hm-p { margin: 0 0 8px; color: #3a3a35; }
+.hm-link {
+  color: #2d6a4f;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

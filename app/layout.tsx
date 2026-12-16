@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces, Manrope } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces, Manrope, Aboreto, Instrument_Sans } from "next/font/google";
 import ConditionalFooter from "./components/ConditionalFooter";
 import Conteggio from "./components/Conteggio";
 import "./globals.css";
@@ -25,6 +25,19 @@ const manrope = Manrope({
   variable: "--font-manrope",
   // Titoli mai oltre il 600 (morbido, non "aziendale"); il 700 serve solo agli
   // strong del corpo testo, che senza questo file diventerebbero grassetti finti.
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+});
+
+// Caratteri della sola home da telefono (classe .home-m / .hm-serif in globals.css).
+const aboreto = Aboreto({
+  variable: "--font-aboreto",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
@@ -114,7 +127,7 @@ export default function RootLayout({
   return (
     <html
       lang="it"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${manrope.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${manrope.variable} ${aboreto.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

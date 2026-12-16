@@ -3,12 +3,52 @@ export default function Logo({
   as: Title = 'p',
   compactOnMobile = false,
   header = false,
+  taglineMobileHome = false,
 }: {
   variant?: 'light' | 'dark'
   as?: 'h1' | 'p'
   compactOnMobile?: boolean
   header?: boolean
+  // Solo la barra telefono della home: nome in Aboreto e scritta «AFFITTACAMERE»
+  taglineMobileHome?: boolean
 }) {
+  if (taglineMobileHome) {
+    return (
+      <div className="inline-flex flex-col items-stretch text-center">
+        <Title
+          className="hm-serif"
+          style={{
+            fontSize: '21px',
+            lineHeight: 1,
+            letterSpacing: '-0.03em',
+            color: '#1f3d2f',
+            paddingBottom: '4px',
+            borderBottom: '0.5px solid rgba(111,106,94,0.45)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Casa Ania
+        </Title>
+        <span
+          style={{
+            fontFamily: 'var(--font-instrument), Arial, sans-serif',
+            fontSize: '10px',
+            fontWeight: 600,
+            lineHeight: 1.2,
+            letterSpacing: '0.22em',
+            marginRight: '-0.22em',
+            marginTop: '4px',
+            color: '#5f5a50',
+            whiteSpace: 'nowrap',
+            textAlign: 'center',
+          }}
+        >
+          AFFITTACAMERE
+        </span>
+      </div>
+    )
+  }
+
   const titleColor = variant === 'dark' ? '#f5efe4' : '#1f3d2f'
   const taglineColor = variant === 'dark' ? '#f5efe4' : '#6f6a5e'
   const dividerColor = variant === 'dark' ? 'rgba(245,239,228,0.4)' : 'rgba(111,106,94,0.4)'

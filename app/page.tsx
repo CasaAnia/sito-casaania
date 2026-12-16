@@ -155,7 +155,7 @@ export default function Home() {
       <header className="bg-white sticky top-0 z-50" style={{boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}}>
         {/* Header mobile: invariato */}
         <div className="md:hidden max-w-4xl mx-auto px-5 sm:px-4 py-4 flex items-center justify-between home-mobile-booking-bar">
-          <Logo header />
+          <Logo header taglineMobileHome />
           <Link href="/prenota"
             className="home-mobile-booking home-mobile-booking--header uppercase">
             Chiedi disponibilità
