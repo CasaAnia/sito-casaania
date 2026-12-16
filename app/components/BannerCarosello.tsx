@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { MapPin } from 'lucide-react'
 
 // Foto del carosello (una per camera + il terrazzo con vista Humanitas).
 // Facile da cambiare: basta modificare questa lista.
@@ -55,9 +54,9 @@ export default function BannerCarosello() {
 
   return (
     <>
-      {/* Da md in su la hero è la nuova composizione a due colonne in page.tsx:
-          il carosello resta solo su mobile, dove funziona bene così com'è. */}
-      <section className="md:hidden relative h-[340px] overflow-hidden bg-gray-100 flex items-end">
+      {/* Da md in su la hero è la composizione a due colonne in page.tsx:
+          il carosello resta solo su telefono (versione «D», 16/12/2026). */}
+      <section className="md:hidden relative h-[430px] overflow-hidden bg-gray-100">
         {fotos.map((f, idx) => (
           <Image
             key={idx}
@@ -66,61 +65,39 @@ export default function BannerCarosello() {
             fill
             sizes="100vw"
             preload={idx === 0}
-            className={`object-cover ${f.pos} ${reduce ? '' : 'kenburns'}`}
+            className={`object-cover ${reduce ? '' : 'kenburns'}`}
             style={{ opacity: idx === i ? 1 : 0, transition: 'opacity 900ms ease-in-out' }}
           />
         ))}
-        {/* Su mobile sfumatura solo in basso dietro al titolo; su desktop gradiente laterale dietro al testo */}
+        {/* Sfumatura scura dal basso, dietro al titolo */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_55%,rgba(0,0,0,0.18)_80%,rgba(0,0,0,0.38)_100%)] md:bg-[linear-gradient(90deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.32)_35%,rgba(0,0,0,0.08)_70%,rgba(0,0,0,0.02)_100%)]"
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)' }}
           aria-hidden="true"
         />
-        <div className="relative z-10 w-full hero-in">
-          <div className="px-7 pb-8 md:py-0 md:pl-[8%] md:pr-8 md:max-w-[50%]">
-            <h1
-              className="font-semibold text-white text-[30px] leading-[1.15] tracking-[-0.02em] md:text-[44px] md:leading-[1.12] max-w-[700px] [text-shadow:0_2px_8px_rgba(0,0,0,0.20)] md:[text-shadow:0_1px_3px_rgba(0,0,0,0.45),0_2px_16px_rgba(0,0,0,0.45)]">
-              {/* Lo spazio unificatore tiene "da Humanitas" sulla stessa riga:
-                  su mobile spezza in "A soli 140 metri / da Humanitas" */}
-              A soli 140 metri da&nbsp;Humanitas
-            </h1>
-            <div className="hidden md:block">
-              <p
-                className="text-white text-[20px] leading-normal max-w-[620px] mt-[18px]"
-                style={{ textShadow: '0 1px 10px rgba(0,0,0,0.4)' }}>
-                Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
-              </p>
-              <p
-                className="flex items-center gap-2 text-white font-semibold text-base mt-[18px]"
-                style={{ textShadow: '0 1px 8px rgba(0,0,0,0.4)' }}>
-                <MapPin size={18} strokeWidth={2} aria-hidden="true" />
-                Circa 2 minuti a piedi da Humanitas
-              </p>
-              <Link href="/prenota"
-                className="inline-flex items-center justify-center h-[52px] px-8 rounded-lg bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold text-base tracking-wide mt-6">
-                CHIEDI DISPONIBILITÀ
-              </Link>
-            </div>
-          </div>
+        <div className="absolute left-5 right-5 bottom-6 z-10 hero-in">
+          <p className="hm-lab" style={{ color: '#f3e3d3' }}>Casa Ania · Rozzano</p>
+          <h1 className="hm-serif text-white" style={{ fontSize: '30px', lineHeight: 1.05, letterSpacing: '-0.04em', margin: 0 }}>
+            A soli 140 metri da Humanitas
+          </h1>
         </div>
         {!reduce && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 h-[3px] w-24 rounded-full overflow-hidden"
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 h-[3px] w-24 rounded-full overflow-hidden"
             style={{ background: 'rgba(255,255,255,0.35)', boxShadow: '0 1px 2px rgba(0,0,0,0.35)' }}>
             <div key={i} className="banner-progress-fill h-full rounded-full" style={{ background: '#ffffff' }} />
           </div>
         )}
       </section>
-      {/* Su mobile il resto del testo sta sotto la foto, così la camera resta luminosa */}
-      <div className="md:hidden px-7 pt-5 pb-1 hero-in" style={{ backgroundColor: '#f9f6f1' }}>
-        <p className="max-md:text-center text-[#3a3a35] text-[18px] font-normal leading-[1.55]">
+      {/* Sotto la foto: frase, distanza da Humanitas e pulsante */}
+      <div className="md:hidden home-m px-[18px] pt-[22px] pb-1 hero-in" style={{ backgroundColor: '#f9f6f1' }}>
+        <p className="text-[18px] font-medium leading-[1.35] text-left" style={{ margin: '0 0 8px', color: '#2f2f2a' }}>
           Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
         </p>
-        <p className="mt-[28px] text-center text-[#1f3d2f] font-semibold text-[18px] min-[345px]:text-[20px] min-[360px]:text-[21px] min-[375px]:text-[22px] max-[359px]:-mx-2"
-          style={{ fontFamily: "'Avenir Next', ui-rounded, system-ui, sans-serif" }}>
-          <span className="text-[#d2251d]">2 minuti a piedi</span> da Humanitas
+        <p className="text-left text-[20px] font-bold" style={{ color: '#1f3d2f', margin: '12px 0 16px' }}>
+          <span style={{ color: '#d2251d' }}>2 minuti a piedi</span> da Humanitas
         </p>
-        <div className="max-md:text-center md:contents">
-          <Link href="/prenota"
-            className="home-mobile-booking mt-8">
+        <div className="text-center">
+          <Link href="/prenota" className="home-mobile-booking">
             CHIEDI DISPONIBILITÀ
           </Link>
         </div>
