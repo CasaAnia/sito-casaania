@@ -537,8 +537,35 @@ export default function Home() {
         <p className="hm-p">Autisti di fiducia, prezzo in base alla tratta. Scrivici su WhatsApp con data e orario: rispondiamo subito.</p>
       </section>
 
-      {/* A DUE PASSI DA HUMANITAS */}
-      <section id="dove-siamo" className="py-12 px-4">
+      {/* DOVE SIAMO MOBILE (versione «D») */}
+      <section id="dove-siamo-mobile" className="md:hidden home-m" style={{ padding: '38px 18px 0' }}>
+        <p className="hm-lab">Dove siamo</p>
+        <h2 className="hm-h2">A due passi da Humanitas.</h2>
+        <p className="hm-lead">
+          Casa Ania si trova a soli <b>140 metri</b> dalla palazzina 8 di Humanitas. In circa <b>2 minuti a piedi</b> raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
+        </p>
+        <div className="h-[190px] overflow-hidden rounded-[14px]">
+          <iframe
+            src="https://www.google.com/maps?q=Via+Liguria+26+Pieve+Emanuele+Milano&output=embed"
+            className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Mappa Casa Ania Rozzano"
+          />
+        </div>
+        <p className="hm-p" style={{ marginTop: '12px' }}>
+          <a className="hm-link" href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer">
+            Apri in Google Maps →
+          </a>
+        </p>
+        <p className="hm-p">Parcheggio gratuito a circa 150 metri.</p>
+        <p className="hm-p">
+          <Link className="hm-link" href="/dormire-vicino-humanitas">Come arrivare a Casa Ania →</Link>
+        </p>
+      </section>
+
+      {/* A DUE PASSI DA HUMANITAS (solo desktop) */}
+      <section id="dove-siamo" className="hidden md:block py-12 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-medium text-[24px] md:text-[32px] leading-[1.2] tracking-[-0.01em] mb-4" style={{ color: '#2b2a25' }}>
             A due passi da Humanitas.
