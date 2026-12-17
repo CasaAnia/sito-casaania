@@ -151,7 +151,7 @@ export default function RoomPageMobile({
       </section>
 
       {/* FASCIA VERDE */}
-      <section style={{ background: '#1f3d2f', marginTop: 40, padding: '34px 18px' }}>
+      <section style={{ background: '#1f3d2f', marginTop: 40, padding: '68px 18px' }}>
         <p className="hm-serif text-center text-white" style={{ fontSize: 21, lineHeight: 1.25, letterSpacing: '-0.03em', margin: 0 }}>
           Quando desideri stare vicino a chi ami nei momenti difficili.
         </p>
