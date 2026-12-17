@@ -716,7 +716,7 @@ export default function Home() {
       </section>
 
       {/* WHATSAPP FLOTTANTE */}
-      <WhatsAppFab href={WA_LINK} checkinHref={WA_CHECKIN_LINK} />
+      <WhatsAppFab href={WA_LINK} />
 
     </main>
   )
