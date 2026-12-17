@@ -15,7 +15,6 @@ import WhatsAppFab from '../components/WhatsAppFab'
 const PHONE = '3427004354'
 const WA_LINK = `https://wa.me/39${PHONE}`
 const TEL_LINK = `tel:+39${PHONE}`
-const WA_CHECKIN_LINK = `${WA_LINK}?text=${encodeURIComponent('Ciao Ania! Ho una prenotazione a Casa Ania e penso di arrivare dopo le 20:00. Possiamo organizzarci per il check-in? Grazie!')}`
 
 export type RoomMobilePhoto = { src: string; caption?: string }
 
@@ -179,7 +178,7 @@ export default function RoomPageMobile({
       </section>
 
       {/* TASTO WHATSAPP (come la home), nascosto con il visore foto aperto */}
-      {lightbox === null && <WhatsAppFab href={WA_LINK} checkinHref={WA_CHECKIN_LINK} />}
+      {lightbox === null && <WhatsAppFab href={WA_LINK} />}
     </main>
   )
 }
