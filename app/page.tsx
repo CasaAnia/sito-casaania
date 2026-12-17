@@ -331,7 +331,7 @@ export default function Home() {
       </section>
 
       {/* FASCIA VERDE MOBILE (versione «D») */}
-      <section className="md:hidden home-m" style={{ background: '#1f3d2f', padding: '36px 18px' }}>
+      <section className="md:hidden home-m" style={{ background: '#1f3d2f', padding: '52px 18px' }}>
         <p className="hm-serif text-center text-white" style={{ fontSize: '21px', lineHeight: 1.25, letterSpacing: '-0.03em', margin: 0 }}>
           Quando desideri stare vicino a chi ami nei momenti difficili.
         </p>
