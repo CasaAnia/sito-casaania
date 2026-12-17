@@ -247,7 +247,6 @@ export default function Home() {
       <section className="md:hidden home-m" style={{ padding: '38px 0 30px' }}>
         <div className="px-[18px]">
           <p className="hm-lab">Le recensioni</p>
-          <h2 className="hm-h2" style={{ fontSize: '26px', marginBottom: '8px' }}>Le parole dei nostri ospiti</h2>
           <p className="hm-p">
             <span style={{ color: '#2d6a4f', letterSpacing: '2px' }}>★★★★★</span> <b>5,0 su Google</b>
           </p>
