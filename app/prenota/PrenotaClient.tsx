@@ -981,7 +981,7 @@ export default function PrenotaClient() {
             )}
 
             {duplicate && (
-              <p className="text-sm text-[#3a3a35] mb-4">
+              <p className="text-sm text-[#3a3a35] mb-4 md:text-[19px] md:leading-[1.5] md:text-[#2f2f2a] md:bg-[#e1f0e8] md:border md:border-[#b4d8c5] md:rounded-2xl md:p-7 md:mb-8">
                 <strong className="text-black">Hai già inviato una richiesta con date che coincidono o si sovrappongono a queste.</strong><br />
                 Se vuoi cambiare camera, modificare le date oppure chiarire quale richiesta tenere, <strong className="text-black">scrivi ad Ania su WhatsApp</strong> usando il pulsante qui sotto. Ti aiuterà a sistemare tutto.
               </p>
