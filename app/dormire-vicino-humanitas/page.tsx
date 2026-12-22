@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Car, Plane, TrainFront, Bus, MessageCircle } from 'lucide-react'
+import Logo from '../components/Logo'
 
 const PHONE = '3427004354'
 const PHONE_DISPLAY = '342 700 4354'
@@ -63,20 +64,20 @@ const faqJsonLd = {
   })),
 }
 
-const h2 = 'text-2xl font-semibold text-[#1f3d2f] mb-3'
+const h2 = 'text-2xl font-semibold text-[#1f3d2f] mb-3 md:[font-family:var(--font-aboreto),serif] md:font-normal md:text-[32px] md:leading-[1.1] md:tracking-[-0.03em] md:mb-4'
 const h3 = 'text-lg font-semibold text-[#1f3d2f] mb-2 flex items-center gap-2'
-const p = 'text-[#3a3a35] leading-relaxed'
-const iconProps = { size: 20, strokeWidth: 1.6, className: 'text-green-700 shrink-0', 'aria-hidden': true as const }
+const p = 'text-[#3a3a35] leading-relaxed md:text-[18px]'
+const iconProps = { size: 20, strokeWidth: 1.6, className: 'text-green-700 md:text-[#007954] shrink-0', 'aria-hidden': true as const }
 
 export default function DormireVicinoHumanitas() {
   return (
-    <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
+    <main className="min-h-screen text-[#3a3a35] md:[font-family:var(--font-instrument),Arial,sans-serif]" style={{ backgroundColor: '#f9f6f1' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
+      <header className="md:hidden bg-white border-b border-gray-100 sticky top-0 z-40">
         <div className="max-w-2xl mx-auto px-4 py-4 grid grid-cols-[auto_1fr_auto] items-center gap-2">
           <Link href="/" className="justify-self-start text-green-800 font-bold hover:text-green-600 transition-colors whitespace-nowrap">
             ← Home
@@ -88,13 +89,29 @@ export default function DormireVicinoHumanitas() {
           </a>
         </div>
       </header>
+      <header className="hidden md:block bg-white border-b border-gray-100 sticky top-0 z-40">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <Link href="/" className="justify-self-start font-semibold hover:opacity-80 transition-opacity whitespace-nowrap text-[#007954]">
+            ← Home
+          </Link>
+          <Link href="/" className="justify-self-center">
+            <Logo taglineMobileHome accent />
+          </Link>
+          <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+            className="justify-self-end inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] transition-colors text-white text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap">
+            <MessageCircle size={17} strokeWidth={2} aria-hidden="true" /> Scrivi ad Ania
+          </a>
+        </div>
+      </header>
 
-      <article className="max-w-2xl mx-auto px-4 py-10">
-        <h1 className="text-3xl md:text-4xl font-semibold text-[#1f3d2f] mb-4 leading-tight">
+      <article className="max-w-2xl md:max-w-[clamp(1240px,92vw,1560px)] mx-auto px-4 md:px-8 py-10 md:py-16">
+        <h1 className="text-3xl md:text-[38px] font-semibold text-[#1f3d2f] md:text-[#007954] mb-4 leading-tight md:[font-family:var(--font-aboreto),serif] md:font-normal md:tracking-[-0.04em] md:mb-6">
           Dormire vicino a Humanitas Rozzano: una guida pratica per il tuo soggiorno
         </h1>
 
-        <p className={`${p} text-lg mb-4`}>
+        <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:mb-20">
+          <div className="md:col-start-2">
+        <p className={`${p} text-lg md:text-[22px] mb-4`}>
           Se stai cercando dove dormire vicino a Humanitas Rozzano, probabilmente hai già molte cose a cui
           pensare: una visita, un intervento, un ricovero o una persona cara da accompagnare.
         </p>
@@ -102,13 +119,18 @@ export default function DormireVicinoHumanitas() {
           Per questo ho raccolto qui le informazioni che vengono chieste più spesso: quanto dista
           l&apos;ospedale, quanto costa soggiornare, come arrivare, dove parcheggiare e cosa trovi a Casa Ania.
         </p>
-        <p className={`${p} mb-10`}>
+        <p className={`${p} mb-10 md:mb-0`}>
           L&apos;obiettivo è aiutarti a organizzarti con un po&apos; più di semplicità, anche se poi sceglierai
           di soggiornare altrove.
         </p>
+          </div>
+        </div>
 
-        <section className="mb-10">
-          <h2 className={h2}>Dove si trova Humanitas</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>La posizione</p>
+            <h2 className={h2}>Dove si trova Humanitas</h2>
+          </div>
           <p className={`${p} mb-3`}>
             Humanitas Research Hospital si trova in <strong className="font-bold">Via Manzoni 56</strong>{' '}a
             Rozzano, a sud di Milano. L&apos;ospedale è grande e suddiviso in diversi building o palazzine:
@@ -131,8 +153,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={h2}>Perché essere così vicini può fare la differenza</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>La vicinanza</p>
+            <h2 className={h2}>Perché essere così vicini può fare la differenza</h2>
+          </div>
           <p className={`${p} mb-3`}>
             Quando le giornate sono scandite dagli orari dell&apos;ospedale, poter tornare in camera in pochi
             minuti può essere davvero comodo.
@@ -148,8 +173,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={h2}>Quanto costa dormire da Casa Ania</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>I prezzi</p>
+            <h2 className={h2}>Quanto costa dormire da Casa Ania</h2>
+          </div>
           <p className={`${p} mb-3`}>
             I prezzi sono chiari e dipendono dalla camera e dal numero di persone:
           </p>
@@ -164,8 +192,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={`${h2} mb-4`}>Come arrivare</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>Arrivo</p>
+            <h2 className={`${h2} mb-4`}>Come arrivare</h2>
+          </div>
 
           <div className="mb-6">
             <h3 className={h3}><Car {...iconProps} /> In auto</h3>
@@ -249,8 +280,11 @@ export default function DormireVicinoHumanitas() {
           </div>
         </section>
 
-        <section className="mb-10">
-          <h2 className={h2}>Dove parcheggiare</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>Parcheggio</p>
+            <h2 className={h2}>Dove parcheggiare</h2>
+          </div>
           <p className={`${p} mb-3`}>
             Humanitas dispone di diversi parcheggi a pagamento per pazienti e familiari.
           </p>
@@ -277,8 +311,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={h2}>Cosa trovi a Casa Ania</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>La casa</p>
+            <h2 className={h2}>Cosa trovi a Casa Ania</h2>
+          </div>
           <p className={`${p} mb-3`}>
             Casa Ania è un affittacamere con quattro camere. L&apos;ambiente è semplice, tranquillo e pensato
             soprattutto per chi ha bisogno di avere Humanitas molto vicino.
@@ -309,8 +346,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section id="accessibilita" className="mb-10 scroll-mt-24">
-          <h2 className={h2}>Se utilizzi una carrozzina</h2>
+        <section id="accessibilita" className="mb-10 md:mb-[180px] scroll-mt-24 md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>Accessibilità</p>
+            <h2 className={h2}>Se utilizzi una carrozzina</h2>
+          </div>
           <p className={`${p} mb-3`}>
             L&apos;ingresso del palazzo presenta alcuni gradini che possono essere superati utilizzando una{' '}
             <strong className="font-bold">rampa mobile</strong>.
@@ -336,8 +376,11 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={h2}>Check-in e check-out</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>Orari</p>
+            <h2 className={h2}>Check-in e check-out</h2>
+          </div>
           <p className={`${p} mb-3`}>
             Il check-in è dalle <strong className="font-bold">15:00 alle 20:00</strong> ed è flessibile. Se
             hai bisogno di arrivare prima o dopo,
@@ -352,12 +395,15 @@ export default function DormireVicinoHumanitas() {
           </p>
         </section>
 
-        <section className="mb-10">
-          <h2 className={`${h2} mb-4`}>Domande frequenti</h2>
+        <section className="mb-10 md:mb-[180px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:[&>*:not(:first-child)]:col-start-2">
+          <div className="md:sticky md:top-28 md:self-start md:col-start-1 md:row-start-1 md:row-span-6">
+            <p className="hm-lab hidden md:block" style={{ fontSize: 19, marginBottom: 8 }}>Domande</p>
+            <h2 className={`${h2} mb-4`}>Domande frequenti</h2>
+          </div>
           <div className="space-y-5">
             {faqs.map(({ q, a }) => (
               <div key={q}>
-                <h3 className="font-semibold text-[#1f3d2f] mb-1">{q}</h3>
+                <h3 className="font-semibold text-[#1f3d2f] mb-1 md:text-[18px]">{q}</h3>
                 {a.map(par => (
                   <p key={par} className={`${p} mb-2 last:mb-0`}>{par}</p>
                 ))}
@@ -377,26 +423,26 @@ export default function DormireVicinoHumanitas() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-bold px-6 py-3 rounded-full">
+              className="inline-flex items-center justify-center gap-2 bg-green-700 md:bg-[#25D366] hover:bg-green-800 md:hover:bg-[#1ebe5a] transition active:scale-[0.97] text-white font-bold px-6 py-3 rounded-full">
               <MessageCircle size={18} strokeWidth={2} aria-hidden="true" /> Scrivimi su WhatsApp
             </a>
             <a href={TEL_LINK}
-              className="inline-flex items-center justify-center border border-gray-300 text-[#1f3d2f] font-bold px-6 py-3 rounded-full">
+              className="inline-flex items-center justify-center border border-gray-300 md:border-[#007954] text-[#1f3d2f] md:text-[#007954] font-bold px-6 py-3 rounded-full">
               {PHONE_DISPLAY}
             </a>
           </div>
           <p className="text-sm text-[#6f6a5e] mb-2">
             Scopri le camere:{' '}
-            <Link href="/camere/ambra" className="text-green-700 font-semibold underline">Ambra</Link>
+            <Link href="/camere/ambra" className="text-green-700 md:text-[#007954] font-semibold underline">Ambra</Link>
             {' · '}
-            <Link href="/camere/allegra" className="text-green-700 font-semibold underline">Allegra</Link>
+            <Link href="/camere/allegra" className="text-green-700 md:text-[#007954] font-semibold underline">Allegra</Link>
             {' · '}
-            <Link href="/camere/lena" className="text-green-700 font-semibold underline">Lena</Link>
+            <Link href="/camere/lena" className="text-green-700 md:text-[#007954] font-semibold underline">Lena</Link>
             {' · '}
-            <Link href="/camere/singola" className="text-green-700 font-semibold underline">Amelia</Link>
+            <Link href="/camere/singola" className="text-green-700 md:text-[#007954] font-semibold underline">Amelia</Link>
           </p>
           <p className="text-sm text-[#6f6a5e]">
-            <Link href="/recensioni" className="text-green-700 font-semibold underline">Leggi le recensioni</Link>
+            <Link href="/recensioni" className="text-green-700 md:text-[#007954] font-semibold underline">Leggi le recensioni</Link>
           </p>
         </section>
       </article>
