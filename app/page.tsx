@@ -6,7 +6,7 @@ import RecensioniSlider from './components/RecensioniSlider'
 import BannerCarosello from './components/BannerCarosello'
 import ParallaxController from './components/ParallaxController'
 import WhatsAppFab from './components/WhatsAppFab'
-import { MapPin, MessageCircle, Footprints, Car, Bus, Accessibility, Clock } from 'lucide-react'
+import { MapPin, MessageCircle, Footprints, Car, Bus, Accessibility, Clock, Phone } from 'lucide-react'
 
 const PHONE = '3427004354'
 const WA_LINK = `https://wa.me/39${PHONE}`
@@ -148,7 +148,7 @@ const faqJsonLd = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-[#3a3a35]" style={{backgroundColor: '#f9f6f1'}}>
+    <main className="min-h-screen text-[#3a3a35]" style={{backgroundColor: '#f9f6f1', fontFamily: 'var(--font-instrument), Arial, sans-serif'}}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -166,18 +166,18 @@ export default function Home() {
           </Link>
         </div>
         {/* Header desktop: logo · navigazione leggera · WhatsApp */}
-        <div className="hidden md:flex max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-3 items-center justify-between gap-8">
+        <div className="hidden md:flex max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-6 items-center justify-between gap-8">
           <Link href="/" aria-label="Casa Ania — torna all'inizio">
-            <Logo header />
+            <Logo taglineMobileHome accent />
           </Link>
-          <nav aria-label="Navigazione principale" className="flex items-center gap-8 text-[15px] font-medium text-[#3a3a35]">
+          <nav aria-label="Navigazione principale" className="hm-serif flex items-center gap-9 text-[17px] uppercase tracking-[0.04em] text-[#1f3d2f]">
             <a href="#camere" className="transition-colors duration-150 hover:text-green-700 py-2">Camere</a>
             <Link href="/recensioni" className="transition-colors duration-150 hover:text-green-700 py-2">Recensioni</Link>
             <a href="#dove-siamo" className="transition-colors duration-150 hover:text-green-700 py-2">Dove siamo</a>
             <Link href="/info" className="transition-colors duration-150 hover:text-green-700 py-2">Info utili</Link>
           </nav>
           <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold px-5 py-2.5 rounded-full text-sm whitespace-nowrap">
+            className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] transition active:scale-[0.97] text-white font-semibold px-5 py-2.5 rounded-full text-sm whitespace-nowrap">
             <MessageCircle size={17} strokeWidth={2} aria-hidden="true" /> Scrivi ad Ania
           </a>
         </div>
@@ -189,32 +189,32 @@ export default function Home() {
       {/* HERO DESKTOP: composizione editoriale a due colonne — testo su crema
           a sinistra, fotografia reale a destra, benefit in coda alla hero. */}
       <section className="hidden md:block">
-        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-14 pb-9 hero-in">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-24 pb-9 hero-in">
           {/* Testo ~40% · fotografia ~60%: la foto è la presenza principale */}
           <div className="grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-center">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.18em] mb-5" style={{ color: '#2d6a4f' }}>
-                A 140 metri da Humanitas
-              </p>
-              <h1 className="font-medium text-[42px] lg:text-[48px] leading-[1.12] tracking-[-0.02em]" style={{ color: '#2b2a25' }}>
-                Vicino a chi ami.
-                <span className="font-display italic block mt-2 text-[46px] lg:text-[53px] leading-[1.1]" style={{ color: '#2d6a4f', fontWeight: 500 }}>
-                  Come a casa.
-                </span>
-              </h1>
-              <p className="text-[18px] leading-[1.6] text-[#3a3a35] max-w-[46ch] mt-6">
-                Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 mt-8">
+            <div className="pt-[72px]">
+              <div className="home-m">
+                <p className="hm-lab" style={{ marginBottom: '14px', fontSize: '17px' }}>Casa Ania · Rozzano</p>
+                <h1 className="hm-serif" style={{ fontSize: '54px', lineHeight: 1.05, letterSpacing: '-0.04em', color: '#1f3d2f', margin: 0 }}>
+                  Vicino a chi ami
+                  <span className="block mt-2" style={{ color: '#007954' }}>Come a casa</span>
+                </h1>
+                <p className="mt-6 max-w-[46ch]" style={{ fontSize: '20px', lineHeight: 1.4, color: '#2f2f2a' }}>
+                  Una casa accogliente e tranquilla dove sentirti vicino a chi ami, proprio quando ne hai più bisogno.
+                </p>
+              </div>
+              <div className="mt-32">
                 <Link href="/prenota"
+                  style={{ backgroundColor: '#ffffff', borderColor: '#007954', color: '#007954' }}
                   className="home-desktop-hero-booking h-[50px]">
                   CHIEDI DISPONIBILITÀ
                 </Link>
-                <Link href="#camere"
-                  style={{ borderColor: '#2d6a4f', color: '#2d6a4f' }}
-                  className="inline-flex items-center justify-center h-[50px] px-5 rounded-lg border font-semibold text-[15px] hover:bg-green-50 transition active:scale-[0.97] whitespace-nowrap">
-                  Scopri le camere
-                </Link>
+                <p className="home-m flex items-center gap-[12px] mt-[18px]" style={{ fontSize: '16px', color: '#3a3a35' }}>
+                  oppure chiama
+                  <a href={TEL_LINK} className="hm-serif inline-flex items-center gap-[10px]" style={{ fontSize: '28px', letterSpacing: '-0.02em', color: '#007954', WebkitTextStroke: '0.7px #007954' }}>
+                    <Phone size={22} strokeWidth={2} aria-hidden="true" /> 342 700 4354
+                  </a>
+                </p>
               </div>
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
@@ -228,21 +228,28 @@ export default function Home() {
               />
             </div>
           </div>
-          {/* Benefit: parte della hero, niente card — icone verdi e testo */}
-          <div className="mt-12 pt-8 grid grid-cols-4 gap-6 border-t" style={{ borderColor: '#e7e2d6' }}>
-            {[
-              { Icon: MapPin, label: '140 metri da Humanitas' },
-              { Icon: Car, label: 'Parcheggio gratuito' },
-              { Icon: Bus, label: 'Navetta su richiesta' },
-              { Icon: Accessibility, label: 'Ascensore e accesso senza barriere' },
-            ].map(({ Icon, label }) => (
-              <div key={label} className={`flex items-center ${Icon === MapPin ? "gap-[10px] xl:gap-3" : "gap-3"}`}>
-                <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#e8f0ea' }}>
-                  <Icon size={19} strokeWidth={2} className="text-green-700" aria-hidden="true" />
-                </span>
-                <span className="text-[15px] font-semibold leading-snug" style={Icon === MapPin ? { color: '#c5221a', fontWeight: 700 } : { color: '#1f3d2f' }}>{label}</span>
-              </div>
-            ))}
+          {/* Punto forte: «140 metri» da solo, grande; sotto le tre comodità (link) */}
+          <div className="mt-12 pt-8 border-t text-center" style={{ borderColor: '#e7e2d6' }}>
+            <p className="italic text-[50px] leading-[1.1]" style={{ fontFamily: 'Georgia, serif', color: '#b3261e', fontWeight: 600 }}>
+              140 metri da Humanitas
+            </p>
+            <p className="inline-flex items-center gap-2 mt-2 text-[20px]" style={{ color: '#df1515' }}>
+              <MapPin size={20} strokeWidth={2} aria-hidden="true" /> un percorso pedonale comodo e diretto
+            </p>
+            <div className="mt-20 grid grid-cols-3 gap-6">
+              {[
+                { Icon: Car, label: 'Parcheggio gratuito', href: '#dove-siamo' },
+                { Icon: Bus, label: 'Navetta su richiesta', href: '#navetta-card' },
+                { Icon: Accessibility, label: 'Ascensore e accesso senza barriere', href: '#accessibilita-card' },
+              ].map(({ Icon, label, href }) => (
+                <a key={label} href={href} className="flex items-center justify-center gap-3 text-[#3a3a35]">
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: '#e8f0ea' }}>
+                    <Icon size={19} strokeWidth={2} style={{ color: '#007954' }} aria-hidden="true" />
+                  </span>
+                  <span className="text-[15px] font-semibold leading-snug underline underline-offset-4" style={{ textDecorationColor: 'rgba(0,121,84,0.5)' }}>{label}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -343,23 +350,42 @@ export default function Home() {
 
       {/* CAMERE DESKTOP: subito dopo hero e benefit — il visitatore vede
           subito cosa può prenotare. Griglia editoriale con le 4 camere reali. */}
-      <section id="camere" className="hidden md:block">
-        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-8 pb-12">
-          <div className="mb-9">
-            <h2 className="font-medium text-[30px] leading-[1.2] tracking-[-0.01em]" style={{ color: '#2b2a25' }}>
-              Le nostre camere
+      {/* BLOCCO EMOZIONALE (solo desktop): grafica del telefono */}
+      <section className="hidden md:block home-m">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-[134px] pb-28 grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-start">
+          <div>
+            <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>La casa</p>
+            <h2 className="font-display italic font-bold text-[40px] leading-[1.12]" style={{ color: '#007954' }}>
+              Non un albergo. Una casa.
             </h2>
-            <p className="text-[16px] leading-[1.5] text-[#3a3a35] mt-2">
+          </div>
+          <div className="max-w-[680px]">
+            <p className="hm-lead" style={{ fontSize: '22px', paddingLeft: '16px', borderLeft: '3px solid #b07a52', marginBottom: '16px' }}>
+              Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
+            </p>
+            <p className="hm-p" style={{ fontSize: '18px' }}>
+              Perché quando sei lontano da casa per stare vicino a chi ami, anche le piccole attenzioni fanno la differenza.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="camere" className="hidden md:block">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-[60px] pb-28">
+          <div className="mb-9 home-m">
+            <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Le camere</p>
+            <h2 className="hm-h2" style={{ fontSize: '42px' }}>Le nostre camere</h2>
+            <p className="hm-lead" style={{ fontSize: '22px' }}>
               Quattro camere, ognuna diversa. Scegli quella più adatta al tuo soggiorno.
             </p>
           </div>
           <Reveal>
             <div className="grid grid-cols-4 gap-x-8">
               {rooms.map((room) => (
-                <div key={room.name} className="grid min-w-0" style={{ gridRow: "span 6", gridTemplateRows: "subgrid" }}>
+                <div key={room.name} className="grid min-w-0 home-m rounded-2xl bg-white overflow-hidden pb-4" style={{ gridRow: "span 6", gridTemplateRows: "subgrid", boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
                   {/* 6/5 invece di 4/3: foto più alte e con più presenza,
                       senza appesantire le card (le foto native sono 4/3) */}
-                  <Link href={room.href} className={`group relative block rounded-xl overflow-hidden bg-gray-100 ${showsFullRoomPhoto(room.name) ? 'aspect-[4/3]' : 'aspect-[6/5]'}`}>
+                  <Link href={room.href} className={`group relative block overflow-hidden bg-gray-100 ${showsFullRoomPhoto(room.name) ? 'aspect-[4/3]' : 'aspect-[6/5]'}`}>
                     <Image
                       // La foto verticale di Amelia nel riquadro orizzontale
                       // subirebbe un crop estremo: qui si usa la sua foto
@@ -372,23 +398,23 @@ export default function Home() {
                       className={showsFullRoomPhoto(room.name) ? 'object-contain' : "object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"}
                     />
                   </Link>
-                  <div className="flex items-start justify-between gap-2 mt-4 mb-2">
-                    <h3 className="text-[19px] font-semibold tracking-[-0.01em]" style={{ color: '#2d6a4f' }}>{room.name}</h3>
+                  <div className="flex items-start justify-between gap-2 mt-4 mb-2 px-4">
+                    <h3 className="hm-serif" style={{ fontSize: '24px', letterSpacing: '-0.03em', color: '#007954' }}>{room.name}</h3>
                     {room.badge && (
-                      <span className="text-[11px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold shrink-0 mt-1">{room.badge}</span>
+                      <span className="text-[11px] bg-green-100 text-[#007954] px-2 py-0.5 rounded-full font-semibold shrink-0 mt-1">{room.badge}</span>
                     )}
                   </div>
-                  <div>
-                    <p className="text-[14.5px] leading-[1.6] text-[#3a3a35] mb-0.5">{room.desc}</p>
-                    <Link href={room.href} className="inline-block w-fit py-0.5 text-[14px] font-medium text-[#2d6a4f] underline underline-offset-2">
+                  <div className="px-4">
+                    <p className="text-[15px] leading-[1.5] text-[#3a3a35] mb-0.5">{room.desc}</p>
+                    <Link href={room.href} className="inline-block w-fit py-0.5 text-[14px] font-medium text-[#007954] underline underline-offset-2">
                       Dettagli camera <span aria-hidden="true">→</span>
                     </Link>
                   </div>
-                  <div className="home-room-rate-box mt-[18px] grid" style={{ gridRow: "span 3", gridTemplateRows: "subgrid" }}>
+                  <div className="home-room-rate-box mt-[18px] grid px-4" style={{ gridRow: "span 3", gridTemplateRows: "subgrid" }}>
                     {room.prices.map((p, j) => (
                       <div key={j} className="flex items-start justify-between gap-2 py-2">
                         <p className="min-w-0 text-[13px] leading-tight text-ink">{p.label}</p>
-                        <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-[#2d6a4f]">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
+                        <p className="shrink-0 whitespace-nowrap text-[17px] font-[650] leading-tight tabular-nums text-[#007954]">€{p.amount} <span className="text-xs font-normal text-clay">/ notte</span></p>
                       </div>
                     ))}
                   </div>
@@ -405,21 +431,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BLOCCO EMOZIONALE (solo desktop): dopo le camere, prima dei servizi */}
-      <section className="hidden md:block">
-        <div className="max-w-[720px] mx-auto px-8 pt-6 pb-14">
-          <h2 className="font-display italic font-medium text-center text-[34px] leading-[1.15] mb-7" style={{ color: '#2d6a4f' }}>
-            Non un albergo. Una casa.
-          </h2>
-          <div className="max-w-[640px] mx-auto">
-            <p className="text-[17px] leading-[1.6] text-[#3a3a35] mb-4">
-              Qui trovi la tranquillità di un ambiente curato, la libertà di sentirti a tuo agio e soprattutto una persona su cui poter contare.
-            </p>
-            <p className="text-[17px] font-medium leading-[1.6] text-[#3a3a35]">
-              Perché quando sei lontano da casa per stare vicino a chi ami, anche le piccole attenzioni fanno la differenza.
-            </p>
-          </div>
-          <p className="font-display italic text-center mt-9" style={{ fontSize: '21px', color: '#2d6a4f' }}>
+      {/* FASCIA DI STACCO (solo desktop): non fa parte della sezione «La casa» */}
+      <section className="hidden md:block home-m">
+        <div style={{ background: '#007954', padding: '68px 32px' }}>
+          <p className="hm-serif text-center text-white" style={{ fontSize: '30px', lineHeight: 1.25, letterSpacing: '-0.03em', margin: 0 }}>
             Quando desideri stare vicino a chi ami nei momenti difficili.
           </p>
         </div>
@@ -428,59 +443,60 @@ export default function Home() {
       {/* SERVIZI (solo desktop): fascia orizzontale con i servizi reali del
           sito; sotto md restano le sezioni verticali originali. Arriva dopo
           camere e blocco emozionale: prima il visitatore vede cosa prenotare. */}
-      <section className="hidden md:block bg-white">
-        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-14">
-          <h2 className="text-center text-sm font-semibold uppercase tracking-[0.14em] mb-11" style={{ color: '#2d6a4f' }}>I nostri servizi</h2>
+      <section className="hidden md:block bg-white home-m">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-28">
+          <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Tutto compreso</p>
+          <h2 className="hm-h2" style={{ fontSize: '42px', marginBottom: '44px' }}>I nostri servizi</h2>
           <div className="grid grid-cols-5 gap-10">
             <div className="flex flex-col items-start gap-3">
-              <Clock size={22} strokeWidth={1.8} className="text-green-700" aria-hidden="true" />
-              <h3 className="text-[16px] font-semibold" style={{ color: '#1f3d2f' }}>Check-in flessibile</h3>
+              <Clock size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
+              <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Check-in flessibile</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 Check-in dalle 15:00 alle 20:00. Quando possibile puoi entrare anche in anticipo, senza costi aggiuntivi.
               </p>
               <a href={WA_CHECKIN_LINK} target="_blank" rel="noopener noreferrer"
-                className="group mt-auto text-[14px] font-semibold text-green-700 inline-flex items-center gap-1">
+                className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
                 Arrivi dopo le 20:00? <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </a>
             </div>
-            <div className="flex flex-col items-start gap-3">
-              <Bus size={22} strokeWidth={1.8} className="text-green-700" aria-hidden="true" />
-              <h3 className="text-[16px] font-semibold" style={{ color: '#1f3d2f' }}>Servizio navetta</h3>
+            <div id="navetta-card" className="flex flex-col items-start gap-3 scroll-mt-24">
+              <Bus size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
+              <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Servizio navetta</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus.
               </p>
             </div>
-            <div className="flex flex-col items-start gap-3">
-              <Accessibility size={22} strokeWidth={1.8} className="text-green-700" aria-hidden="true" />
-              <h3 className="text-[16px] font-semibold" style={{ color: '#1f3d2f' }}>Accessibilità</h3>
+            <div id="accessibilita-card" className="flex flex-col items-start gap-3 scroll-mt-24">
+              <Accessibility size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
+              <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Accessibilità</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 Casa Ania dispone di rampa di accesso e ascensore.
               </p>
               <Link href="/dormire-vicino-humanitas#accessibilita"
-                className="group mt-auto text-[14px] font-semibold text-green-700 inline-flex items-center gap-1">
+                className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
                 Tutti i dettagli <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </Link>
             </div>
             <div className="flex flex-col items-start gap-3">
-              <Footprints size={22} strokeWidth={1.8} className="text-green-700" aria-hidden="true" />
-              <h3 className="text-[16px] font-semibold" style={{ color: '#1f3d2f' }}>Due passi da Humanitas</h3>
+              <Footprints size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
+              <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Due passi da Humanitas</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 A soli 140 metri dalla palazzina 8: raggiungi l&apos;ingresso in circa 2 minuti a piedi.
               </p>
               <a href="#dove-siamo"
-                className="group mt-auto text-[14px] font-semibold text-green-700 inline-flex items-center gap-1">
+                className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
                 Dove siamo <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </a>
             </div>
             <div className="flex flex-col items-start gap-3">
-              <MessageCircle size={22} strokeWidth={1.8} className="text-green-700" aria-hidden="true" />
-              <h3 className="text-[16px] font-semibold" style={{ color: '#1f3d2f' }}>Assistenza WhatsApp</h3>
+              <MessageCircle size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
+              <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Assistenza WhatsApp</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 Scrivici su WhatsApp: rispondiamo subito. Oppure chiamaci al{' '}
-                <a href={TEL_LINK} className="font-semibold text-green-700 whitespace-nowrap">342 700 4354</a>.
+                <a href={TEL_LINK} className="font-semibold text-[#007954] whitespace-nowrap">342 700 4354</a>.
               </p>
               <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-                className="group mt-auto text-[14px] font-semibold text-green-700 inline-flex items-center gap-1">
+                className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
                 Scrivi ad Ania <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </a>
             </div>
@@ -490,14 +506,15 @@ export default function Home() {
 
       {/* RECENSIONI DESKTOP: orizzontale e ariosa, separatori sottili */}
       <section className="hidden md:block">
-        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-12 pb-16">
-          <div className="text-center mb-11">
-            <p className="text-base font-medium text-[#1f3d2f] mb-3">
-              <span style={{ color: '#2d6a4f' }}>★★★★★</span> <span className="font-semibold">5,0 su Google</span>
-            </p>
-            <h2 className="font-medium text-[34px] leading-[1.2] tracking-[-0.01em]" style={{ color: '#2b2a25' }}>
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 pt-[68px] pb-28">
+          <div className="mb-11 home-m">
+            <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Le recensioni</p>
+            <h2 className="hm-h2" style={{ fontSize: '42px' }}>
               Le parole dei nostri ospiti
             </h2>
+            <p className="hm-lead">
+              <span style={{ color: '#007954', letterSpacing: '2px' }}>★★★★★</span> 5,0 su Google
+            </p>
           </div>
           <Reveal>
             <RecensioniSlider testimonials={testimonials} variant="aria" />
@@ -505,7 +522,7 @@ export default function Home() {
           <div className="text-center mt-9">
             <a href="https://maps.google.com/?cid=12687762198889638693" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border text-sm font-semibold uppercase tracking-wide bg-transparent hover:bg-green-50 transition active:scale-[0.97]"
-              style={{ borderColor: '#2d6a4f', color: '#2d6a4f' }}>
+              style={{ borderColor: '#007954', color: '#007954' }}>
               Leggi tutte le recensioni su Google
             </a>
             <p className="text-sm mt-3">
@@ -568,20 +585,24 @@ export default function Home() {
       </section>
 
       {/* A DUE PASSI DA HUMANITAS (solo desktop) */}
-      <section id="dove-siamo" className="hidden md:block py-12 px-4">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-medium text-[24px] md:text-[32px] leading-[1.2] tracking-[-0.01em] mb-4" style={{ color: '#2b2a25' }}>
-            A due passi da Humanitas.
-          </h2>
-          <p className="text-[#3a3a35] leading-relaxed max-w-md mx-auto mb-5">
-            Casa Ania si trova a soli <span className="font-bold text-[#1f3d2f]">140 metri</span> dalla palazzina 8 di Humanitas.
-            In circa <span className="font-bold text-[#1f3d2f]">2 minuti a piedi</span>{' '}raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
-          </p>
-          <div className="flex items-center justify-center gap-6 mb-6 text-sm font-semibold text-[#1f3d2f]">
-            <span className="flex items-center gap-1.5"><MapPin size={16} strokeWidth={2} className="text-green-700 shrink-0" aria-hidden="true" /> 140 metri</span>
-            <span className="flex items-center gap-1.5"><Footprints size={16} strokeWidth={2} className="text-green-700 shrink-0" aria-hidden="true" /> 2 minuti a piedi</span>
+      <section id="dove-siamo" className="hidden md:block pt-[68px] pb-0 px-4 home-m">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-start">
+          <div>
+            <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Dove siamo</p>
+            <h2 className="hm-h2" style={{ fontSize: '40px', marginBottom: '16px' }}>A due passi da Humanitas</h2>
+            <p className="text-[#3a3a35] leading-relaxed mb-4">
+              Casa Ania si trova a soli <span className="font-bold text-[#007954]">140 metri</span> dalla palazzina 8 di Humanitas.
+              In circa <span className="font-bold text-[#007954]">2 minuti a piedi</span> raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
+            </p>
+            <p className="text-sm text-[#3a3a35] mb-3">Parcheggio gratuito a circa 150 metri.</p>
+            <p className="mb-2">
+              <a href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer" style={{ textUnderlineOffset: '4px' }} className="text-sm text-[#007954] font-semibold underline">Apri in Google Maps →</a>
+            </p>
+            <p>
+              <Link href="/dormire-vicino-humanitas" style={{ textUnderlineOffset: '4px' }} className="text-sm text-[#007954] font-semibold underline">Come arrivare a Casa Ania →</Link>
+            </p>
           </div>
-          <div className="rounded-xl overflow-hidden h-52 md:h-72">
+          <div className="rounded-xl overflow-hidden h-80">
             <iframe
               src="https://www.google.com/maps?q=Via+Liguria+26+Pieve+Emanuele+Milano&output=embed"
               className="w-full h-full border-0"
@@ -590,18 +611,6 @@ export default function Home() {
               title="Mappa Casa Ania Rozzano"
             />
           </div>
-          <a href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer"
-            style={{ textUnderlineOffset: '4px' }}
-            className="inline-block mt-4 text-sm text-green-700 font-semibold underline">
-            Apri in Google Maps →
-          </a>
-          <p className="text-sm text-[#3a3a35] mt-3">Parcheggio gratuito a circa 150 metri.</p>
-          <p className="mt-2">
-            <Link href="/dormire-vicino-humanitas" style={{ textUnderlineOffset: '4px' }}
-              className="text-sm text-green-700 font-semibold underline">
-              Come arrivare a Casa Ania →
-            </Link>
-          </p>
         </div>
       </section>
 
@@ -633,20 +642,23 @@ export default function Home() {
       </section>
 
       {/* CTA INTERMEDIA (solo desktop) */}
-      <section className="hidden md:block pt-8 pb-12 px-4">
+      <section className="hidden md:block pt-[90px] pb-8 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold px-8 py-3 rounded-full text-sm">
-            <MessageCircle size={18} strokeWidth={2} aria-hidden="true" /> Scrivici su WhatsApp
+            className="inline-flex items-center justify-center gap-[10px] w-[300px] max-w-full bg-[#25D366] hover:bg-[#1ebe5a] transition active:scale-[0.97] text-white font-semibold px-6 py-[15px] rounded-full text-[17px]">
+            <MessageCircle size={20} strokeWidth={2} aria-hidden="true" /> Scrivici su WhatsApp
           </a>
         </div>
       </section>
 
       {/* FAQ (solo desktop) */}
-      <section id="faq" className="hidden md:block py-12 px-4">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-center text-[13px] md:text-sm font-semibold uppercase tracking-[0.14em] mb-8" style={{ color: '#2d6a4f' }}>Domande frequenti</h2>
-          <div className="text-left space-y-5">
+      <section id="faq" className="hidden md:block pt-[68px] pb-28 px-4 home-m">
+        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-start">
+          <div>
+            <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Domande frequenti</p>
+            <h2 className="hm-h2" style={{ fontSize: '40px' }}>Le vostre domande</h2>
+          </div>
+          <div className="text-left space-y-5 max-w-[680px]">
             {faqs.map(({ q, a }) => (
               <div key={q}>
                 <h3 className="font-semibold text-[#2b2a25] mb-1.5">{q}</h3>
@@ -678,24 +690,25 @@ export default function Home() {
       </section>
 
       {/* CHIUSURA: A 140 PASSI DA CHI AMI (solo desktop) */}
-      <section className="hidden md:block py-12 px-4">
+      <section className="hidden md:block pt-6 pb-12 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="font-display italic mb-3" style={{ fontSize: '22px', color: '#2d6a4f' }}>
-            A 140 passi da chi ami.
+          <p className="hm-serif mb-3" style={{ fontSize: '30px', lineHeight: 1.15, letterSpacing: '-0.03em', color: '#007954', WebkitTextStroke: '0.9px #007954' }}>
+            A 140 passi da chi ami
           </p>
           <p className="text-[#3a3a35] leading-relaxed max-w-md mx-auto mb-6">
             Quattro camere, una casa tranquilla e Humanitas a due minuti a piedi.
           </p>
-          <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 transition active:scale-[0.97] text-white font-semibold px-8 py-3 rounded-full text-sm">
-            <MessageCircle size={18} strokeWidth={2} aria-hidden="true" /> Scrivici su WhatsApp
-          </a>
-          <p className="text-sm text-[#6f6a5e] mt-4">
-            Oppure chiamaci al{' '}
-            <a href={TEL_LINK} style={{ textUnderlineOffset: '4px' }} className="text-green-700 font-semibold underline whitespace-nowrap">
-              342 700 4354
+          <div className="flex flex-col gap-3 w-[300px] max-w-full mx-auto mt-12">
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-[10px] bg-[#25D366] hover:bg-[#1ebe5a] transition active:scale-[0.97] text-white font-semibold px-6 py-[15px] rounded-full text-[17px]">
+              <MessageCircle size={20} strokeWidth={2} aria-hidden="true" /> Scrivici su WhatsApp
             </a>
-          </p>
+            <a href={TEL_LINK}
+              style={{ borderColor: '#007954', color: '#007954' }}
+              className="inline-flex items-center justify-center gap-[10px] border-[1.5px] transition active:scale-[0.97] font-semibold px-6 py-[14px] rounded-full text-[18px] hover:bg-green-50 whitespace-nowrap">
+              <Phone size={20} strokeWidth={2} aria-hidden="true" /> 342 700 4354
+            </a>
+          </div>
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import Logo from './Logo'
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: '#2d6a4f' }} className="py-10 px-4 text-center">
+    <footer style={{ backgroundColor: '#007954' }} className="py-10 px-4 text-center">
       <div style={{ height: '0.5px', backgroundColor: 'rgba(245,239,228,0.25)' }} className="max-w-xs mx-auto mb-6" />
       <Logo variant="dark" />
       <p style={{ color: '#e0ddd0' }} className="text-xs mt-4">

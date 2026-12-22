@@ -4,6 +4,7 @@ export default function Logo({
   compactOnMobile = false,
   header = false,
   taglineMobileHome = false,
+  accent = false,
 }: {
   variant?: 'light' | 'dark'
   as?: 'h1' | 'p'
@@ -11,6 +12,8 @@ export default function Logo({
   header?: boolean
   // Solo la barra telefono della home: nome in Aboreto e scritta «AFFITTACAMERE»
   taglineMobileHome?: boolean
+  // Testata di home desktop e pagine camera: nome nel verde nuovo
+  accent?: boolean
 }) {
   if (taglineMobileHome) {
     return (
@@ -18,11 +21,11 @@ export default function Logo({
         <Title
           className="hm-serif"
           style={{
-            fontSize: '21px',
+            fontSize: accent ? '33px' : '21px',
             lineHeight: 1,
             letterSpacing: '-0.03em',
-            color: '#1f3d2f',
-            paddingBottom: '4px',
+            color: accent ? '#007954' : '#1f3d2f',
+            paddingBottom: accent ? '6px' : '4px',
             borderBottom: '0.5px solid rgba(111,106,94,0.45)',
             whiteSpace: 'nowrap',
           }}
@@ -32,12 +35,12 @@ export default function Logo({
         <span
           style={{
             fontFamily: 'var(--font-instrument), Arial, sans-serif',
-            fontSize: '10px',
+            fontSize: accent ? '14px' : '10px',
             fontWeight: 600,
             lineHeight: 1.2,
             letterSpacing: '0.22em',
             marginRight: '-0.22em',
-            marginTop: '4px',
+            marginTop: accent ? '6px' : '4px',
             color: '#5f5a50',
             whiteSpace: 'nowrap',
             textAlign: 'center',
@@ -49,7 +52,7 @@ export default function Logo({
     )
   }
 
-  const titleColor = variant === 'dark' ? '#f5efe4' : '#1f3d2f'
+  const titleColor = variant === 'dark' ? '#f5efe4' : (header || accent) ? '#007954' : '#1f3d2f'
   const taglineColor = variant === 'dark' ? '#f5efe4' : '#6f6a5e'
   const dividerColor = variant === 'dark' ? 'rgba(245,239,228,0.4)' : 'rgba(111,106,94,0.4)'
   const detailsClassName = compactOnMobile ? 'hidden sm:block' : undefined
