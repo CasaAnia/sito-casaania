@@ -77,7 +77,7 @@ function InfoMac() {
       </section>
 
       <section>
-        <div className={`${CONTENITORE} pb-28 ${DUE_COLONNE}`}>
+        <div className={`${CONTENITORE} pt-[68px] pb-28 ${DUE_COLONNE}`}>
           <div>
             <p className="hm-lab" style={{ fontSize: 19, marginBottom: 8 }}>Arrivo</p>
             <h2 className="hm-h2" style={{ fontSize: 38, lineHeight: 1.05 }}>Come arrivare</h2>
@@ -95,7 +95,7 @@ function InfoMac() {
       </section>
 
       <section>
-        <div className={`${CONTENITORE} pb-28 ${DUE_COLONNE}`}>
+        <div className={`${CONTENITORE} pt-[68px] pb-28 ${DUE_COLONNE}`}>
           <div>
             <p className="hm-lab" style={{ fontSize: 19, marginBottom: 8 }}>Orari</p>
             <h2 className="hm-h2" style={{ fontSize: 38, lineHeight: 1.05 }}>Check-in e check-out</h2>
@@ -117,7 +117,7 @@ function InfoMac() {
       </section>
 
       <section>
-        <div className={`${CONTENITORE} pb-32 ${DUE_COLONNE}`}>
+        <div className={`${CONTENITORE} pt-[68px] pb-32 ${DUE_COLONNE}`}>
           <div>
             <p className="hm-lab" style={{ fontSize: 19, marginBottom: 8 }}>Durante il soggiorno</p>
             <h2 className="hm-h2" style={{ fontSize: 38, lineHeight: 1.05 }}>Hai bisogno di qualcosa?</h2>
