@@ -4,6 +4,7 @@ import Logo from './components/Logo'
 import Reveal from './components/Reveal'
 import RecensioniSlider from './components/RecensioniSlider'
 import BannerCarosello from './components/BannerCarosello'
+import FotoCaroselloMac from './components/FotoCaroselloMac'
 import ParallaxController from './components/ParallaxController'
 import WhatsAppFab from './components/WhatsAppFab'
 import { MapPin, MessageCircle, Footprints, Car, Bus, Accessibility, Clock, Phone } from 'lucide-react'
@@ -218,14 +219,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
-              <Image
-                src="/camere/ritocchi-20261215/ambra/foto1.jpg"
-                alt="Camera Ambra di Casa Ania"
-                fill
-                sizes="(min-width: 768px) 800px, 100vw"
-                preload
-                className="object-cover"
-              />
+              <FotoCaroselloMac />
             </div>
           </div>
           {/* Punto forte: «140 metri» da solo, grande; sotto le tre comodità (link) */}
