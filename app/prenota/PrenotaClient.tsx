@@ -437,13 +437,13 @@ export default function PrenotaClient() {
 
         {step === 'form' && (
           <div>
-            <div className="md:mb-[100px]">
+            <div className="md:mb-[64px]">
             <h1 className="text-2xl font-semibold text-[#1f3d2f] mb-1 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:mb-6 md:[font-family:var(--font-aboreto),serif]">Richiedi disponibilità</h1>
             <p className="text-[#6f6a5e] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-0">Compila la richiesta: <strong className="text-[#1f3d2f]">Ania ti risponderà su WhatsApp o per telefono in pochi minuti.</strong></p>
             <p className="hidden md:block mt-4 text-[19px] leading-[1.4] font-semibold text-[#007954]">La richiesta non è vincolante e non richiede alcun pagamento.</p>
             </div>
 
-            <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[100px]">
+            <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px]">
             <form onSubmit={handleSubmit} className="space-y-3 md:contents md:space-y-0">
 
               {/* Honeypot anti-bot: invisibile e fuori dal tab order */}
@@ -498,10 +498,10 @@ export default function PrenotaClient() {
               {/* CAMERA */}
               <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 md:contents">
                 <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Camera preferita</p>
-                <div className="space-y-1.5 md:space-y-3">
+                <div className="space-y-1.5 md:space-y-0 md:grid md:grid-cols-2 md:gap-3">
                   <button type="button"
                     onClick={() => set('preferredRoomId', '')}
-                    className={`w-full text-left px-4 py-2.5 min-h-[44px] md:min-h-[60px] md:px-5 md:rounded-2xl rounded-xl border-2 text-[15px] md:text-[17px] font-medium transition-colors ${form.preferredRoomId === '' ? 'border-green-600 bg-green-50 text-green-800 md:border-[#007954] md:bg-[#eef6f2] md:text-[#007954]' : 'border-gray-200 text-[#3a3a35] md:bg-white md:border-[#d8d2c4] md:hover:border-[#007954]'}`}>
+                    className={`w-full md:col-span-2 text-left px-4 py-2.5 min-h-[44px] md:min-h-[60px] md:px-5 md:rounded-2xl rounded-xl border-2 text-[15px] md:text-[17px] font-medium transition-colors ${form.preferredRoomId === '' ? 'border-green-600 bg-green-50 text-green-800 md:border-[#007954] md:bg-[#eef6f2] md:text-[#007954]' : 'border-gray-200 text-[#3a3a35] md:bg-white md:border-[#d8d2c4] md:hover:border-[#007954]'}`}>
                     Nessuna preferenza
                   </button>
                   {roomOptions.map(room => (
@@ -552,7 +552,7 @@ export default function PrenotaClient() {
                 </div>
               </div>
 
-              <div className="md:col-start-2 md:-mt-[56px] space-y-3 md:space-y-5">
+              <div className="md:col-start-2 md:-mt-[20px] space-y-3 md:space-y-5">
               {/* Totale del soggiorno: il conto lo fa il sito, non l'ospite */}
               {selectedRoom && nights > 0 && (
                 <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100">
@@ -600,7 +600,7 @@ export default function PrenotaClient() {
               </div>
             </form>
 
-            <div className="text-center mt-8 md:col-start-2 md:-mt-[72px]">
+            <div className="text-center mt-8 md:col-start-2 md:-mt-[36px]">
               <p className="text-base text-[#6f6a5e] mb-2">Preferisci scriverci direttamente?</p>
               <a href={waLink(`Ciao Ania! Vorrei chiedere la disponibilità per ${requestSummary}.`)}
                 target="_blank" rel="noopener noreferrer"
