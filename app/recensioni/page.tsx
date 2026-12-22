@@ -1,8 +1,12 @@
 import Link from 'next/link'
+import { MessageCircle } from 'lucide-react'
 import Logo from '../components/Logo'
 
 const PHONE = '3427004354'
 const WA_LINK = `https://wa.me/39${PHONE}`
+const GOOGLE_LINK = 'https://maps.google.com/?cid=12687762198889638693'
+const VERDE = '#007954'
+const CONTENITORE = 'max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8'
 
 export const metadata = {
   title: 'Recensioni – Casa Ania | Affittacamere a 140 m da Humanitas Rozzano',
@@ -135,7 +139,113 @@ function ReviewCard({ name, rating, text }: { name: string; rating: number; text
   )
 }
 
+function ReviewCardMac({ name, rating, text }: { name: string; rating: number; text: string }) {
+  return (
+    <div className="bg-white rounded-2xl p-6" style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
+      <p style={{ color: VERDE }} className="text-sm mb-2 tracking-[0.1em]">
+        {'★'.repeat(rating)}
+        {'☆'.repeat(5 - rating)}
+      </p>
+      <p className="text-[#3a3a35] text-[17px] leading-relaxed mb-3">&quot;{text}&quot;</p>
+      <p className="text-sm font-semibold" style={{ color: '#1f3d2f' }}>{name}</p>
+    </div>
+  )
+}
+
+function SezioneMac({ etichetta, titolo, reviews, extra }: { etichetta: string; titolo: string; reviews: { name: string; rating: number; text: string }[]; extra?: React.ReactNode }) {
+  return (
+    <section>
+      <div className={`${CONTENITORE} pt-[68px] pb-28 grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-start`}>
+        <div className="sticky top-28">
+          <p className="hm-lab" style={{ fontSize: 19, marginBottom: 8 }}>{etichetta}</p>
+          <h2 className="hm-h2" style={{ fontSize: 38, lineHeight: 1.05 }}>{titolo}</h2>
+          {extra}
+        </div>
+        <div className="grid grid-cols-2 gap-4 items-start">
+          {reviews.map((r, i) => (
+            <ReviewCardMac key={i} {...r} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Recensioni() {
+  return (
+    <>
+    <div className="md:hidden">
+      <RecensioniTelefono />
+    </div>
+    <div className="hidden md:block">
+      <RecensioniMac />
+    </div>
+    </>
+  )
+}
+
+function RecensioniMac() {
+  return (
+    <main className="home-m min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1', fontFamily: 'var(--font-instrument), Arial, sans-serif' }}>
+      <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
+        <div className={`${CONTENITORE} py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2`}>
+          <Link href="/" className="justify-self-start font-semibold hover:opacity-80 transition-opacity whitespace-nowrap" style={{ color: VERDE }}>
+            ← Indietro
+          </Link>
+          <Link href="/" className="justify-self-center">
+            <Logo taglineMobileHome accent />
+          </Link>
+          <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+            className="justify-self-end inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] transition-colors text-white text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap">
+            <MessageCircle size={17} strokeWidth={2} aria-hidden="true" /> Scrivi ad Ania
+          </a>
+        </div>
+      </header>
+
+      {/* TITOLO */}
+      <section>
+        <div className={`${CONTENITORE} pt-16 pb-24`}>
+          <p className="hm-lab" style={{ fontSize: 19, marginBottom: 8 }}>Le recensioni</p>
+          <h1 className="hm-serif" style={{ fontSize: 54, lineHeight: 1.05, letterSpacing: '-0.04em', color: VERDE, margin: 0 }}>
+            Cosa dicono di noi
+          </h1>
+          <p className="mt-4" style={{ fontSize: 20, color: '#2f2f2a' }}>
+            <span style={{ color: VERDE }}>★★★★★</span> <strong>5,0 su Google</strong>
+          </p>
+        </div>
+      </section>
+
+      <SezioneMac etichetta="Su Google" titolo="Le parole dei nostri ospiti" reviews={googleReviews}
+        extra={
+          <a href={GOOGLE_LINK} target="_blank" rel="noopener noreferrer"
+            className="inline-block mt-5 font-semibold underline underline-offset-4" style={{ color: VERDE, fontSize: 15 }}>
+            Vedi tutte le recensioni su Google Maps →
+          </a>
+        } />
+
+      <SezioneMac etichetta="Su TripAdvisor" titolo="Anche su TripAdvisor" reviews={tripadvisorReviews} />
+
+      {/* LASCIA RECENSIONE */}
+      <section className="px-4" style={{ paddingBottom: 96 }}>
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="hm-serif" style={{ fontSize: 30, lineHeight: 1.15, letterSpacing: '-0.03em', color: VERDE, WebkitTextStroke: `0.9px ${VERDE}`, margin: '0 0 10px' }}>
+            Sei già stato nostro ospite?
+          </h2>
+          <p className="hm-p" style={{ fontSize: 18 }}>
+            Se ti sei trovato bene, racconta la tua esperienza su Google: aiuterai altre famiglie a trovare un posto accogliente a due passi dall&apos;ospedale.
+          </p>
+          <a href={GOOGLE_LINK} target="_blank" rel="noopener noreferrer"
+            style={{ backgroundColor: '#ffffff', borderColor: VERDE, color: VERDE }}
+            className="inline-flex items-center border hover:bg-green-50 transition-colors font-bold px-8 h-[50px] rounded-full text-sm mt-6">
+            Lascia una recensione su Google
+          </a>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function RecensioniTelefono() {
   return (
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
       {/* HEADER */}
