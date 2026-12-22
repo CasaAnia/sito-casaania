@@ -903,7 +903,7 @@ export default function PrenotaClient() {
             {duplicate ? (
               <>
                 <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-0 md:mb-5">
-                  Richiesta ricevuta!
+                  Richiesta già ricevuta!
                 </h2>
                 <p className="text-[#3a3a35] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-[64px]">
                   È già arrivata sul telefono di Ania. <strong className="text-black">A breve ti risponderà direttamente su WhatsApp</strong> per confermare la richiesta.
