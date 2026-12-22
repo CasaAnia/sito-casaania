@@ -1,15 +1,7 @@
 'use client'
-import Link from 'next/link'
-import Image from 'next/image'
-import Logo from '../../components/Logo'
-import Lightbox from '../../components/Lightbox'
 import RoomPageMobile from '../RoomPageMobile'
-import { useState } from 'react'
+import RoomPageMac from '../RoomPageMac'
 
-const PHONE = '3427004354'
-const PHONE_DISPLAY = '342 700 4354'
-const WA_LINK = `https://wa.me/39${PHONE}`
-const TEL_LINK = `tel:+39${PHONE}`
 const PHOTOS = [1, 4, 2, 3, 7, 8]
 
 const photoSrc = (n: number) => `/camere/ritocchi-20261215/allegra/foto${n}.jpg`
@@ -39,8 +31,6 @@ const INCLUDES = [
 const photoCaption = (n: number): string | undefined => (n < 0 ? '' : undefined)
 
 export default function CameraAllegra() {
-  const [lightbox, setLightbox] = useState<number | null>(null)
-
   return (
     <>
     <div className="md:hidden">
@@ -49,100 +39,12 @@ export default function CameraAllegra() {
         photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
         description={DESCRIPTION} includes={INCLUDES} />
     </div>
-    <main className="hidden md:block min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
-
-      {/* LIGHTBOX */}
-      <Lightbox photos={PHOTOS} current={lightbox} src={photoSrc}
-        onClose={() => setLightbox(null)} onChange={setLightbox} />
-
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
-        <div className="max-w-4xl mx-auto px-4 py-4 grid grid-cols-[auto_1fr_auto] items-center gap-2">
-          <Link href="/" className="justify-self-start text-green-800 font-bold hover:text-green-600 transition-colors whitespace-nowrap">
-            ← Indietro
-          </Link>
-          <Link href="/" className="justify-self-center">
-            <Logo compactOnMobile />
-          </Link>
-          <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-            className="justify-self-end bg-green-700 hover:bg-green-800 transition-colors text-white text-xs font-semibold px-4 py-3 rounded-full tracking-widest uppercase whitespace-nowrap">
-            WhatsApp
-          </a>
-        </div>
-      </header>
-
-      <div className="max-w-4xl mx-auto px-4 py-8">
-
-        <h1 className="text-3xl font-semibold text-[#3a3a35] mb-2 tracking-[-0.01em]">Allegra</h1>
-        <div className="flex gap-2 mb-3">
-          {BADGES.map(b => (
-            <span key={b.text} className="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full">{b.icon} {b.text}</span>
-          ))}
-        </div>
-        <p className="text-[#3a3a35] text-lg mb-5">{SHORT}</p>
-        <div className="border-t border-gray-200 pt-4 mb-8 grid grid-cols-2 gap-x-4">
-          {PRICES.map(p => (
-            <p key={p.label} className="text-sm text-[#3a3a35]">{p.label}</p>
-          ))}
-          {PRICES.map(p => (
-            <p key={p.label + p.price} className="text-2xl font-semibold text-[#1f3d2f] mt-1">{p.price} <span className="text-xs font-normal text-[#6f6a5e]">/ notte</span></p>
-          ))}
-        </div>
-
-        <div className="relative h-80 md:h-[500px] overflow-hidden mb-4 cursor-pointer -mx-4"
-          onClick={() => setLightbox(PHOTOS[0])}>
-          <Image src={photoSrc(PHOTOS[0])} alt="Camera Allegra" fill preload sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
-        </div>
-
-        <div className="grid grid-cols-3 mb-8 -mx-4">
-          {PHOTOS.slice(1).map(n => (
-            <div key={n} className="relative overflow-hidden cursor-pointer" style={{ aspectRatio: '1/1' }}
-              onClick={() => setLightbox(n)}>
-              <Image src={photoSrc(n)} alt={`Camera Allegra ${n}`} fill sizes="(min-width: 896px) 300px, 33vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mb-8">
-          <Link href={`/prenota?room=${ROOM_ID}`}
-            className="inline-block bg-green-700 hover:bg-green-800 transition-colors text-white font-bold px-8 py-3 rounded-full text-sm uppercase">
-            Chiedi disponibilità
-          </Link>
-        </div>
-
-        <div className="border-t border-gray-200 pt-8 mb-8">
-          <h2 className="text-xl font-semibold mb-3 text-[#3a3a35]">Descrizione</h2>
-          {DESCRIPTION.map((t, i) => (
-            <p key={i} className={`text-[#3a3a35] leading-relaxed text-lg${i < DESCRIPTION.length - 1 ? ' mb-3' : ''}`}>{t}</p>
-          ))}
-        </div>
-
-        <div className="border-t border-gray-200 pt-8 mb-8">
-          <h2 className="text-xl font-semibold mb-3 text-[#3a3a35]">Ogni soggiorno include</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#3a3a35] text-lg">
-            {INCLUDES.map(s => (
-              <li key={s}>{'✓ ' + s}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-2xl p-6 text-center">
-          <p style={{ color: '#2d6a4f' }} className="text-lg font-semibold uppercase tracking-wider mb-2">Verifica la disponibilità</p>
-          <p className="text-sm text-[#3a3a35] mb-5">Contattaci su WhatsApp o per telefono</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
-              className="bg-green-700 hover:bg-green-800 transition-colors text-white font-bold px-6 py-3 rounded-full text-lg">
-              💬 WhatsApp
-            </a>
-            <a href={TEL_LINK}
-              className="border border-gray-300 text-[#1f3d2f] font-bold px-6 py-3 rounded-full text-lg">
-              📞 {PHONE_DISPLAY}
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-    </main>
+    <div className="hidden md:block">
+      <RoomPageMac name="Allegra" type="Camera matrimoniale" roomId={ROOM_ID} short={SHORT}
+        badges={BADGES.map(b => b.text)} prices={PRICES}
+        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
+        description={DESCRIPTION} includes={INCLUDES} />
+    </div>
     </>
   )
 }
