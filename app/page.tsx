@@ -453,14 +453,14 @@ export default function Home() {
                 Arrivi dopo le 20:00? <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </a>
             </div>
-            <div id="navetta-card" className="flex flex-col items-start gap-3 scroll-mt-24">
+            <div id="navetta-card" className="flex flex-col items-start gap-3 scroll-mt-[140px]">
               <Bus size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Servizio navetta</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
                 Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus.
               </p>
             </div>
-            <div id="accessibilita-card" className="flex flex-col items-start gap-3 scroll-mt-24">
+            <div id="accessibilita-card" className="flex flex-col items-start gap-3 scroll-mt-[140px]">
               <Accessibility size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Accessibilità</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
@@ -579,7 +579,7 @@ export default function Home() {
       </section>
 
       {/* A DUE PASSI DA HUMANITAS (solo desktop) */}
-      <section id="dove-siamo" className="hidden md:block pt-[68px] pb-0 px-4 home-m">
+      <section id="dove-siamo" className="hidden md:block scroll-mt-[72px] pt-[68px] pb-0 px-4 home-m">
         <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 grid grid-cols-[2fr_3fr] gap-12 lg:gap-14 items-start">
           <div>
             <p className="hm-lab" style={{ fontSize: '19px', marginBottom: '8px' }}>Dove siamo</p>
