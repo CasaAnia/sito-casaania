@@ -588,7 +588,7 @@ export default function Home() {
               Casa Ania si trova a soli <span className="font-bold text-[#007954]">140 metri</span> dalla palazzina 8 di Humanitas.
               In circa <span className="font-bold text-[#007954]">2 minuti a piedi</span> raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
             </p>
-            <p className="text-sm text-[#3a3a35] mb-3">Parcheggio gratuito a circa 150 metri.</p>
+            <p className="text-[#3a3a35] leading-relaxed mb-4">Parcheggio gratuito a circa 150 metri.</p>
             <p className="mb-2">
               <a href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer" style={{ textUnderlineOffset: '4px' }} className="text-sm text-[#007954] font-semibold underline">Apri in Google Maps →</a>
             </p>
