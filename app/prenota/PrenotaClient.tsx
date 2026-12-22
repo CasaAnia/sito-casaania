@@ -936,17 +936,17 @@ export default function PrenotaClient() {
               <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
                 {!dupIdentical && (
                   <>
-                    <p className="font-semibold text-[#3a3a35] mb-3">La tua nuova richiesta</p>
-                    <p className="text-sm text-[#3a3a35] mb-1">
+                    <p className="font-semibold text-[#3a3a35] mb-3 md:text-[20px]">La tua nuova richiesta</p>
+                    <p className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
                       <strong>{selectedRoom ? selectedRoom.name : 'Nessuna preferenza'}</strong><br />
                       {formatDate(form.checkIn)} → {formatDate(form.checkOut)}
                     </p>
                     <div className="border-t border-gray-100 mt-3 pt-3" />
                   </>
                 )}
-                <p className="font-semibold text-[#3a3a35] mb-3">{dupIdentical ? 'In lavorazione' : 'La richiesta precedente'}</p>
+                <p className="font-semibold text-[#3a3a35] mb-3 md:text-[20px]">{dupIdentical ? 'In lavorazione' : 'La richiesta precedente'}</p>
                 {solution.map((seg, i) => (
-                  <p key={i} className="text-sm text-[#3a3a35] mb-1">
+                  <p key={i} className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
                     <strong>{seg.roomName}</strong><br />
                     {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
                   </p>
@@ -956,7 +956,7 @@ export default function PrenotaClient() {
             <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6 md:bg-transparent md:shadow-none md:border-0 md:p-0 md:rounded-none md:mb-[48px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:max-w-[1100px]">
               <p className="font-semibold text-[#1f3d2f] mb-3 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Riepilogo</p>
               <div className="md:text-[17px]">
-              <p className="text-sm text-[#3a3a35] mb-1">{form.firstName} {form.lastName} · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
+              <p className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">{form.firstName} {form.lastName} · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
               <p className="text-sm text-[#3a3a35] mb-3 capitalize">{periodSummary}</p>
               {form.selectedNights && <p className="text-sm mb-3">Solo queste {nights} {nights === 1 ? 'notte' : 'notti'}. Le altre notti sono escluse dalla richiesta.</p>}
               {multiRoom || (form.selectedNights && solution.length > 1) ? (
@@ -968,7 +968,7 @@ export default function PrenotaClient() {
                     </p>
                   </div>
                   {solution.map((seg, i) => (
-                    <div key={i} className="text-sm text-[#3a3a35] mb-1">
+                    <div key={i} className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
                       <strong>{seg.roomName}</strong>: {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
                     </div>
                   ))}
