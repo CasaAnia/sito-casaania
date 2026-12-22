@@ -446,25 +446,29 @@ export default function Home() {
               <Clock size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Check-in flessibile</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
-                Check-in dalle 15:00 alle 20:00. Quando possibile puoi entrare anche in anticipo, senza costi aggiuntivi.
+                <strong style={{ fontWeight: 700 }}>Check-in dalle 15:00 alle 20:00.</strong>{' '}L&apos;orario di check-in è dalle 15:00 e quello di check-out è alle 10:00. Entrambi gli orari sono flessibili, su richiesta e in base alla disponibilità.
               </p>
               <a href={WA_CHECKIN_LINK} target="_blank" rel="noopener noreferrer"
                 className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
-                Arrivi dopo le 20:00? <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
+                Arrivo dopo le 20:00? <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
               </a>
             </div>
             <div id="navetta-card" className="flex flex-col items-start gap-3 scroll-mt-[140px]">
               <Bus size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Servizio navetta</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
-                Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus.
+                Veniamo a prenderti noi — da tutti gli aeroporti di Milano, da Centrale, Rogoredo e dai terminal bus. Autisti di fiducia, prezzo in base alla tratta. Scrivici su WhatsApp con data e orario: rispondiamo subito.
               </p>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer"
+                className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
+                Scrivici su WhatsApp <span className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-hover:translate-x-1">→</span>
+              </a>
             </div>
             <div id="accessibilita-card" className="flex flex-col items-start gap-3 scroll-mt-[140px]">
               <Accessibility size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Accessibilità</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
-                Casa Ania dispone di rampa di accesso e ascensore.
+                Casa Ania dispone di <strong style={{ fontWeight: 700 }}>rampa di accesso</strong>{' '}e <strong style={{ fontWeight: 700 }}>ascensore</strong>. La carrozzina può accedere alle camere e ai relativi bagni, <strong style={{ fontWeight: 700 }}>ad eccezione del bagno privato della camera Amelia</strong>. Se hai esigenze specifiche di mobilità, scrivici prima del soggiorno: ti aiutiamo a scegliere la camera più adatta.
               </p>
               <Link href="/dormire-vicino-humanitas#accessibilita"
                 className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
@@ -475,7 +479,7 @@ export default function Home() {
               <Footprints size={22} strokeWidth={1.8} className="text-[#007954]" aria-hidden="true" />
               <h3 className="hm-serif" style={{ fontSize: '21px', letterSpacing: '-0.03em', color: '#007954' }}>Due passi da Humanitas</h3>
               <p className="text-[14px] leading-[1.6] text-[#3a3a35]">
-                A soli 140 metri dalla palazzina 8: raggiungi l&apos;ingresso in circa 2 minuti a piedi.
+                Casa Ania si trova a soli <strong style={{ fontWeight: 700 }}>140 metri</strong>{' '}dalla palazzina 8 di Humanitas. In circa <strong style={{ fontWeight: 700 }}>2 minuti a piedi</strong>{' '}raggiungi l&apos;ingresso, senza bisogno di auto, taxi o mezzi pubblici.
               </p>
               <a href="#dove-siamo"
                 className="group mt-auto text-[14px] font-semibold text-[#007954] inline-flex items-center gap-1">
@@ -590,10 +594,10 @@ export default function Home() {
             </p>
             <p className="text-[#3a3a35] leading-relaxed mb-4">Parcheggio gratuito a circa 150 metri.</p>
             <p className="mb-2">
-              <a href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer" style={{ textUnderlineOffset: '4px' }} className="text-sm text-[#007954] font-semibold underline">Apri in Google Maps →</a>
+              <a href="https://maps.google.com/?q=Via+Liguria+26+Pieve+Emanuele+Milano" target="_blank" rel="noopener noreferrer" style={{ textUnderlineOffset: '4px' }} className="text-[#007954] font-semibold underline">Apri in Google Maps →</a>
             </p>
             <p>
-              <Link href="/dormire-vicino-humanitas" style={{ textUnderlineOffset: '4px' }} className="text-sm text-[#007954] font-semibold underline">Come arrivare a Casa Ania →</Link>
+              <Link href="/dormire-vicino-humanitas" style={{ textUnderlineOffset: '4px' }} className="text-[#007954] font-semibold underline">Come arrivare a Casa Ania →</Link>
             </p>
           </div>
           <div className="rounded-xl overflow-hidden h-80">
