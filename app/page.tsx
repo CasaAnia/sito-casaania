@@ -104,6 +104,10 @@ const mobileTestimonials = [
 
 const faqs = [
   {
+    q: 'Cerchi un B&B vicino a Humanitas?',
+    a: "Casa Ania è un affittacamere a 140 metri dall'ospedale Humanitas di Rozzano, a circa 2 minuti a piedi. Offriamo solo il pernottamento.",
+  },
+  {
     q: "Quanto dista Casa Ania dall'ospedale Humanitas?",
     a: "Casa Ania si trova a 140 metri dall'ingresso della palazzina 8 dell'ospedale Humanitas di Rozzano: circa 2 minuti a piedi.",
   },
