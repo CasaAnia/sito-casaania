@@ -433,7 +433,7 @@ export default function PrenotaClient() {
         </div>
       </header>
 
-      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'form' || step === 'done' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
+      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'form' || step === 'done' || step === 'confirm' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
 
         {step === 'form' && (
           <div>
@@ -702,14 +702,14 @@ export default function PrenotaClient() {
             const totale = p ? p.totalPerNight * nights : 0
             return (
               <div>
-                <section className="text-center" aria-labelledby="titolo-alternativa">
-                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full">
+                <section className="text-center md:text-left md:mb-[64px]" aria-labelledby="titolo-alternativa">
+                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full md:bg-[#e1f0e8] md:text-[#007954]">
                     Disponibilità verificata
                   </span>
-                  <h2 id="titolo-alternativa" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5">
+                  <h2 id="titolo-alternativa" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-6 md:mb-5">
                     Abbiamo trovato un&rsquo;alternativa per&nbsp;te
                   </h2>
-                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto">
+                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto md:mx-0 md:max-w-none md:text-[19px] md:leading-[1.4]">
                     {/* {' '} esplicito: questo compilatore scarta lo spazio
                         dopo un tag inline a fine parola */}
                     La camera <strong className="text-[#1f3d2f]">{preferred}</strong>{' '}non è più disponibile per le tue date,
@@ -717,7 +717,9 @@ export default function PrenotaClient() {
                   </p>
                 </section>
 
-                <article className="bg-white rounded-[22px] overflow-hidden shadow-[0_14px_40px_rgba(31,61,47,0.10)] mt-7 mb-[26px] text-left" aria-labelledby="nome-camera">
+                <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
+                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">La camera libera</p>
+                <article className="bg-white rounded-[22px] overflow-hidden shadow-[0_14px_40px_rgba(31,61,47,0.10)] mt-7 mb-[26px] text-left md:mt-0 md:mb-0" aria-labelledby="nome-camera">
                   <div className="flex items-center gap-3.5 p-4 sm:gap-[18px] sm:p-5">
                     {ROOM_FOTO[alt?.roomId || ''] && (
                       <Image src={ROOM_FOTO[alt.roomId]} alt={`Camera ${alt.roomName}`} width={130} height={130}
@@ -740,29 +742,32 @@ export default function PrenotaClient() {
                       </p>
                       <p className="flex justify-between items-baseline border-t border-[#e9e4d8] pt-3 mt-1">
                         <strong className="text-[#1f3d2f]">Totale</strong>
-                        <strong className="text-[1.25rem] text-[#1f3d2f]">€{totale}</strong>
+                        <strong className="text-[1.25rem] text-[#1f3d2f] md:text-[#007954]">€{totale}</strong>
                       </p>
                     </div>
                   )}
                 </article>
 
-                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px]">
+                <div className="md:col-start-2">
+                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px] md:text-left md:text-[19px] md:text-[#2f2f2a]">
                   Ti piace questa soluzione? Invia la richiesta per bloccare la
                   disponibilità, oppure modifica le date per verificare anche le altre camere.
                 </p>
 
-                <div className="sm:max-w-[480px] sm:mx-auto">
+                <div className="sm:max-w-[480px] sm:mx-auto md:max-w-none md:mx-0 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-3">
                   <button onClick={handleConfirm} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-colors text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60">
+                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-colors text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60 md:w-auto md:px-8 md:bg-[#007954] md:hover:bg-[#006b4a] md:shadow-none">
                     {loading ? 'Invio...' : `Invia la richiesta per la camera ${altShort}`}
                   </button>
                   <button onClick={() => setStep('form')} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-colors text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3">
+                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-colors text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3 md:w-auto md:mt-0 md:px-0 md:bg-transparent md:hover:bg-transparent md:border-0 md:shadow-none md:underline md:text-[#007954]">
                     ← Cambia le date del soggiorno
                   </button>
-                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px]">
+                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px] md:basis-full md:text-left md:text-[15px] md:mt-2">
                     La richiesta non è vincolante: ti confermiamo noi su WhatsApp.
                   </p>
+                </div>
+                </div>
                 </div>
               </div>
             )
@@ -779,14 +784,14 @@ export default function PrenotaClient() {
             const quante = QUANTE[proposalFreeRooms.length - 2] || String(proposalFreeRooms.length)
             return (
               <div>
-                <section className="text-center" aria-labelledby="titolo-alternative">
-                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full">
+                <section className="text-center md:text-left md:mb-[64px]" aria-labelledby="titolo-alternative">
+                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full md:bg-[#e1f0e8] md:text-[#007954]">
                     Disponibilità verificata
                   </span>
-                  <h2 id="titolo-alternative" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5">
+                  <h2 id="titolo-alternative" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-6 md:mb-5">
                     Abbiamo trovato {quante}{' '}alternative per&nbsp;te
                   </h2>
-                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto">
+                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto md:mx-0 md:max-w-none md:text-[19px] md:leading-[1.4]">
                     {preferred
                       ? <>La camera <strong className="text-[#1f3d2f]">{preferred}</strong>{' '}non è più disponibile per le tue date,
                           ma c&rsquo;è una buona notizia: queste camere sono libere. Scegli quella che preferisci.</>
@@ -794,7 +799,9 @@ export default function PrenotaClient() {
                   </p>
                 </section>
 
-                <div className="mt-7 mb-[26px] space-y-3" role="radiogroup" aria-label="Camere disponibili">
+                <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
+                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camere libere</p>
+                <div className="mt-7 mb-[26px] space-y-3 md:mt-0 md:mb-0" role="radiogroup" aria-label="Camere disponibili">
                   {proposalFreeRooms.map(room => {
                     const rp = roomPricing(room.id, Number(form.numGuests))
                     if (!rp) return null
@@ -802,7 +809,7 @@ export default function PrenotaClient() {
                     return (
                       <button key={room.id} type="button" role="radio" aria-checked={selected}
                         onClick={() => setConfirmRoomId(room.id)}
-                        className={`w-full flex items-center gap-3.5 p-4 text-left rounded-[22px] bg-white border-2 transition-[border-color,transform] duration-200 active:scale-[0.98] ${selected ? 'border-[#2d6a4f] shadow-[0_14px_40px_rgba(31,61,47,0.10)]' : 'border-transparent shadow-[0_2px_10px_rgba(31,61,47,0.06)]'}`}>
+                        className={`w-full flex items-center gap-3.5 p-4 text-left rounded-[22px] bg-white border-2 transition-[border-color,transform] duration-200 active:scale-[0.98] ${selected ? 'border-[#2d6a4f] md:border-[#007954] shadow-[0_14px_40px_rgba(31,61,47,0.10)]' : 'border-transparent shadow-[0_2px_10px_rgba(31,61,47,0.06)]'}`}>
                         {ROOM_FOTO[room.id] && (
                           <Image src={ROOM_FOTO[room.id]} alt={`Camera ${room.name}`} width={88} height={88}
                             className="w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] object-cover rounded-[14px] flex-none" />
@@ -812,10 +819,10 @@ export default function PrenotaClient() {
                           {ROOM_DETTAGLI[room.id] && (
                             <span className="block text-[0.85rem] text-[#4a5248] mt-0.5">{ROOM_DETTAGLI[room.id]}</span>
                           )}
-                          <span className="block text-[0.97rem] text-[#1f3d2f] font-semibold mt-1">€{rp.totalPerNight} <span className="font-normal text-[#8a8f86]">a notte</span></span>
+                          <span className="block text-[0.97rem] text-[#1f3d2f] font-semibold mt-1 md:font-bold md:text-[#007954]">€{rp.totalPerNight} <span className="font-normal text-[#8a8f86]">a notte</span></span>
                         </span>
                         <span aria-hidden="true"
-                          className={`flex-none w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 ${selected ? 'bg-[#2d6a4f]' : 'border-[1.5px] border-[#e9e4d8]'}`}>
+                          className={`flex-none w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 ${selected ? 'bg-[#2d6a4f] md:bg-[#007954]' : 'border-[1.5px] border-[#e9e4d8]'}`}>
                           {selected && (
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
                           )}
@@ -826,8 +833,10 @@ export default function PrenotaClient() {
                 </div>
 
                 {cp && nights > 0 && (
-                  <div className="bg-white rounded-[22px] shadow-[0_14px_40px_rgba(31,61,47,0.10)] px-5 py-[18px] mb-[26px] text-left">
-                    <p className="font-extrabold text-[0.68rem] tracking-[0.11em] uppercase text-[#8a8f86] mb-3">Il tuo soggiorno</p>
+                  <>
+                  <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Il tuo soggiorno</p>
+                  <div className="bg-white rounded-[22px] shadow-[0_14px_40px_rgba(31,61,47,0.10)] px-5 py-[18px] mb-[26px] text-left md:bg-transparent md:shadow-none md:p-0 md:mb-0 md:rounded-none md:text-[17px]">
+                    <p className="md:hidden font-extrabold text-[0.68rem] tracking-[0.11em] uppercase text-[#8a8f86] mb-3">Il tuo soggiorno</p>
                     <p className="flex justify-between text-[0.97rem] text-[#4a5248] mb-2">
                       <span>Camera {chosenShort}</span>
                       <span>€{cp.totalPerNight} / notte</span>
@@ -838,28 +847,32 @@ export default function PrenotaClient() {
                     </p>
                     <p className="flex justify-between items-baseline border-t border-[#e9e4d8] pt-3 mt-1">
                       <strong className="text-[#1f3d2f]">Totale</strong>
-                      <strong className="text-[1.25rem] text-[#1f3d2f]">€{cp.totalPerNight * nights}</strong>
+                      <strong className="text-[1.25rem] text-[#1f3d2f] md:text-[#007954]">€{cp.totalPerNight * nights}</strong>
                     </p>
                   </div>
+                  </>
                 )}
 
-                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px]">
+                <div className="md:col-start-2">
+                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px] md:text-left md:text-[19px] md:text-[#2f2f2a]">
                   Hai scelto? Invia la richiesta per bloccare la disponibilità,
                   oppure modifica le date del soggiorno.
                 </p>
 
-                <div className="sm:max-w-[480px] sm:mx-auto">
+                <div className="sm:max-w-[480px] sm:mx-auto md:max-w-none md:mx-0 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-3">
                   <button onClick={handleConfirm} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-[background-color,transform] duration-200 active:scale-[0.98] text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60">
+                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-[background-color,transform] duration-200 active:scale-[0.98] text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60 md:w-auto md:px-8 md:bg-[#007954] md:hover:bg-[#006b4a] md:shadow-none">
                     {loading ? 'Invio...' : `Invia la richiesta per la camera ${chosenShort}`}
                   </button>
                   <button onClick={() => setStep('form')} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-[background-color,transform] duration-200 active:scale-[0.98] text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3">
+                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-[background-color,transform] duration-200 active:scale-[0.98] text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3 md:w-auto md:mt-0 md:px-0 md:bg-transparent md:hover:bg-transparent md:border-0 md:shadow-none md:underline md:text-[#007954]">
                     ← Cambia le date del soggiorno
                   </button>
-                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px]">
+                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px] md:basis-full md:text-left md:text-[15px] md:mt-2">
                     La richiesta non è vincolante: ti confermiamo noi su WhatsApp.
                   </p>
+                </div>
+                </div>
                 </div>
               </div>
             )
