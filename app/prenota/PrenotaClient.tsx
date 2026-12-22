@@ -992,7 +992,8 @@ export default function PrenotaClient() {
                   : waLink(`Ciao Ania! Ho già una richiesta per ${dupPrevSummary}, e ora ho inviato una nuova richiesta per ${selectedRoom ? `la ${selectedRoom.name}` : 'una camera'}, dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}. Mi aiuti a sistemare le due richieste? Grazie!`))
               : waLink(`Ciao Ania! Ho appena inviato una richiesta dal sito a nome di ${form.firstName} ${form.lastName}, per ${requestSummary}${!multiRoom && solution[0]?.roomName ? `, per la ${solution[0].roomName}` : ''}. Rimango in attesa della tua conferma. Grazie!`)}
               target="_blank" rel="noopener noreferrer"
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3 md:inline-block md:w-auto md:px-10 md:text-base md:mb-0 md:bg-[#007954] md:hover:bg-[#006b4a]">
+              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3 md:inline-flex md:items-center md:gap-2 md:w-auto md:px-8 md:rounded-full md:text-base md:mb-0 md:bg-[#25D366] md:hover:bg-[#1ebe5a]">
+              <MessageCircle size={19} strokeWidth={2} aria-hidden="true" className="hidden md:block" />
               {duplicate ? 'Scrivi ad Ania su WhatsApp' : 'Scrivi su WhatsApp'}
             </a>
             <Link href="/" className="inline-block text-sm font-semibold text-[#23231e] underline py-2 md:ml-8 md:text-base md:text-[#007954]">Torna alla home</Link>
