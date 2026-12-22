@@ -718,7 +718,7 @@ export default function PrenotaClient() {
                 </section>
 
                 <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
-                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">La camera libera</p>
+                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camera libera</p>
                 <article className="bg-white rounded-[22px] overflow-hidden shadow-[0_14px_40px_rgba(31,61,47,0.10)] mt-7 mb-[26px] text-left md:mt-0 md:mb-0" aria-labelledby="nome-camera">
                   <div className="flex items-center gap-3.5 p-4 sm:gap-[18px] sm:p-5">
                     {ROOM_FOTO[alt?.roomId || ''] && (
@@ -800,7 +800,7 @@ export default function PrenotaClient() {
                 </section>
 
                 <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
-                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camere libere</p>
+                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camera libera</p>
                 <div className="mt-7 mb-[26px] space-y-3 md:mt-0 md:mb-0" role="radiogroup" aria-label="Camere disponibili">
                   {proposalFreeRooms.map(room => {
                     const rp = roomPricing(room.id, Number(form.numGuests))
