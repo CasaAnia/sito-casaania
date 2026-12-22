@@ -382,16 +382,13 @@ export default function DormireVicinoHumanitas() {
             <h2 className={h2}>Check-in e check-out</h2>
           </div>
           <p className={`${p} mb-3`}>
-            Il check-in è dalle <strong className="font-bold">15:00 alle 20:00</strong> ed è flessibile. Se
-            hai bisogno di arrivare prima o dopo,
-            <strong className="font-bold"> scrivimi su WhatsApp</strong> e ci organizziamo insieme.
+            <strong className="font-bold">Check-in dalle 15:00 alle 20:00.</strong>{' '}L&apos;orario di check-in è dalle 15:00 e quello di check-out è alle 10:00. Entrambi gli orari sono flessibili, su richiesta e in base alla disponibilità.
           </p>
-          <p className={`${p} mb-3`}>
-            <strong className="font-bold">Il giorno prima del tuo arrivo</strong>, comunicami anche
-            l&apos;orario indicativo in cui pensi di arrivare, così posso organizzarmi al meglio per accoglierti.
+          <p className={`${p} mb-1`}>
+            <strong className="font-bold">Arrivo dopo le 20:00?</strong>
           </p>
           <p className={p}>
-            Il check-out è entro le <strong className="font-bold">10:00</strong>.
+            Nessun problema, avvisaci in anticipo e ci organizziamo per accoglierti.
           </p>
         </section>
 
