@@ -433,7 +433,7 @@ export default function PrenotaClient() {
         </div>
       </header>
 
-      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'form' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
+      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'form' || step === 'done' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
 
         {step === 'form' && (
           <div>
@@ -899,13 +899,13 @@ export default function PrenotaClient() {
         })()}
 
         {step === 'done' && (
-          <div className="text-center">
+          <div className="text-center md:text-left">
             {duplicate ? (
               <>
-                <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance">
+                <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-0 md:mb-5">
                   Richiesta ricevuta!
                 </h2>
-                <p className="text-[#3a3a35] text-base mb-6">
+                <p className="text-[#3a3a35] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-[64px]">
                   È già arrivata sul telefono di Ania. <strong className="text-black">A breve ti risponderà direttamente su WhatsApp</strong> per confermare la richiesta.
                 </p>
               </>
@@ -913,13 +913,13 @@ export default function PrenotaClient() {
               <>
                 {/* Spunta disegnata nei colori Casa Ania, come le icone della
                     home: mai emoji (cambiano aspetto da telefono a telefono) */}
-                <div className="mx-auto mt-2 mb-5 w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: '#e7f0ea' }}>
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <div className="mx-auto mt-2 mb-5 w-20 h-20 rounded-full flex items-center justify-center md:mx-0 md:mt-0 md:mb-8 md:!bg-[#e1f0e8]" style={{ backgroundColor: '#e7f0ea' }}>
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="md:stroke-[#007954]">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                 </div>
-                <h2 className="text-3xl font-semibold text-[#1f3d2f] mb-3 text-balance">Richiesta inviata!</h2>
-                <p className="text-[#3a3a35] text-base mb-6">
+                <h2 className="text-3xl font-semibold text-[#1f3d2f] mb-3 text-balance md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mb-5">Richiesta inviata!</h2>
+                <p className="text-[#3a3a35] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-[64px]">
                   {/* A capo prima del numero solo su mobile; il numero non si
                       spezza mai su due righe */}
                   Ania ti contatterà su WhatsApp al numero <br className="sm:hidden" />
@@ -953,8 +953,9 @@ export default function PrenotaClient() {
                 ))}
               </div>
             ) : (
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
-              <p className="font-semibold text-[#1f3d2f] mb-3">Riepilogo</p>
+            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6 md:bg-transparent md:shadow-none md:border-0 md:p-0 md:rounded-none md:mb-[48px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:max-w-[1100px]">
+              <p className="font-semibold text-[#1f3d2f] mb-3 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Riepilogo</p>
+              <div className="md:text-[17px]">
               <p className="text-sm text-[#3a3a35] mb-1">{form.firstName} {form.lastName} · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
               <p className="text-sm text-[#3a3a35] mb-3 capitalize">{periodSummary}</p>
               {form.selectedNights && <p className="text-sm mb-3">Solo queste {nights} {nights === 1 ? 'notte' : 'notti'}. Le altre notti sono escluse dalla richiesta.</p>}
@@ -975,6 +976,7 @@ export default function PrenotaClient() {
               ) : (
                 <p className="text-sm text-[#3a3a35]"><strong>{solution[0]?.roomName}</strong></p>
               )}
+              </div>
             </div>
             )}
 
@@ -990,10 +992,10 @@ export default function PrenotaClient() {
                   : waLink(`Ciao Ania! Ho già una richiesta per ${dupPrevSummary}, e ora ho inviato una nuova richiesta per ${selectedRoom ? `la ${selectedRoom.name}` : 'una camera'}, dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}. Mi aiuti a sistemare le due richieste? Grazie!`))
               : waLink(`Ciao Ania! Ho appena inviato una richiesta dal sito a nome di ${form.firstName} ${form.lastName}, per ${requestSummary}${!multiRoom && solution[0]?.roomName ? `, per la ${solution[0].roomName}` : ''}. Rimango in attesa della tua conferma. Grazie!`)}
               target="_blank" rel="noopener noreferrer"
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3">
+              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3 md:inline-block md:w-auto md:px-10 md:text-base md:mb-0 md:bg-[#007954] md:hover:bg-[#006b4a]">
               {duplicate ? 'Scrivi ad Ania su WhatsApp' : 'Scrivi su WhatsApp'}
             </a>
-            <Link href="/" className="inline-block text-sm font-semibold text-[#23231e] underline py-2">Torna alla home</Link>
+            <Link href="/" className="inline-block text-sm font-semibold text-[#23231e] underline py-2 md:ml-8 md:text-base md:text-[#007954]">Torna alla home</Link>
           </div>
         )}
 
