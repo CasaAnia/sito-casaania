@@ -1,7 +1,8 @@
 @media (width >= 48rem) {
 .ambraPage .roomMobile {
-.roomBack {align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--g);border-radius:8px;font-weight:600;white-space:nowrap}
-.roomBack:hover,.roomBack:focus-visible {background:var(--g);color:white}
+.roomBack {align-items:center;justify-content:center;min-height:44px;padding:8px 18px;background:#f1f6ef;border-radius:999px;font-size:16px;font-weight:500;white-space:nowrap;transition:background-color .18s ease}
+.roomBack:hover,.roomBack:focus-visible {background:#e2ece4;color:#005c41}
+.roomBack:focus-visible {outline:2px solid var(--g);outline-offset:3px}
 main,header,footer{width:min(93%,1480px)}
 .hero{grid-template-columns:1.75fr 1fr;gap:4%;padding:32px 0}
 .thumbs{gap:14px;margin:17px 3px 0}
