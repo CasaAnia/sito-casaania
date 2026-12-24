@@ -60,7 +60,15 @@ export default function RoomPageMobile({
       <Link className="logo" href="/#camere">Casa Ania<small>AFFITTACAMERE</small></Link>
       <nav>{rooms.map(([label, slug])=><a key={slug} href={'/camere/'+slug}
         className={label===name?'active':''} aria-current={label===name?'page':undefined}>{label}</a>)}</nav>
-      <Link href="/#camere">← Tutte le camere</Link>
+      <Link className="md:hidden" href="/#camere">← Tutte le camere</Link>
+      <Link className="roomBack hidden md:inline-flex" href="/#camere"
+        onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+          if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+            event.preventDefault()
+            history.back()
+          }
+        }}>← Indietro</Link>
     </header>
     <main>
       <section className="hero">
