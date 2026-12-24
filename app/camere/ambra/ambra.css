@@ -1,0 +1,29 @@
+@media (width >= 48rem) {
+.ambraPage .roomMobile {
+main,header,footer{width:min(93%,1480px)}
+.hero{grid-template-columns:1.75fr 1fr;gap:4%;padding:32px 0}
+.thumbs{gap:14px;margin:17px 3px 0}
+.thumbs button{opacity:.68;transition:opacity .2s}
+.thumbs button:hover,.thumbs [aria-pressed=true]{opacity:1}
+.thumbs [aria-pressed=true]{outline:1.5px solid var(--g);outline-offset:4px}
+
+.rates{background:#f5f9f5;border:1px solid #e4eee6;padding:23px 24px 12px}
+.rates div{padding:12px 0}
+.rates div+div{border-top:1px solid #dfe9e1}
+.rates strong{font:29px var(--font-aboreto);color:#175d46}
+.rates .label{display:block;margin-bottom:6px}
+
+.amenity{display:flex;align-items:center;gap:16px;padding:12px 0}
+.amenity:before{display:none}
+.others{border-top:1px solid #dfe8e2;padding:44px 0 62px}
+.others div{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.others a{text-decoration:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.others img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f1f6ef;border-radius:13px}
+.others span{font:25px A}
+.others small{font-size:16px;color:#243b32}
+.others a:hover span{text-decoration:underline}
+
+ul{margin:1em 0}
+@media (max-width:1050px){nav{gap:12px}.hero{grid-template-columns:1.35fr 1fr}.others a{grid-template-columns:1fr}}
+}
+}

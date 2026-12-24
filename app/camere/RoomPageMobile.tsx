@@ -16,6 +16,8 @@ export type RoomMobileProps = {
   photos: RoomMobilePhoto[]
   description: string[]
   includes: string[]
+  serviceIcons?: string[]
+  related?: React.ReactNode
 }
 
 const rooms = [
@@ -24,7 +26,7 @@ const rooms = [
 ] as const
 
 export default function RoomPageMobile({
-  name, type, roomId, badges, prices, photos, description, includes,
+  name, type, roomId, badges, prices, photos, description, includes, serviceIcons, related,
 }: RoomMobileProps) {
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -65,7 +67,7 @@ export default function RoomPageMobile({
         <div>
           <div className="stage" {...gestures}>
             <button aria-label="Ingrandisci la foto" onClick={()=>dialog.current?.showModal()}>
-              <Image src={photo.src} alt={alt} width={1200} height={900} sizes="(max-width:767px) 91vw, 1px"/>
+              <Image src={photo.src} alt={alt} width={1200} height={900} sizes={related ? "(max-width:767px) 91vw, 57vw" : "(max-width:767px) 91vw, 1px"}/>
             </button>
             <span>⤢ &nbsp; Ingrandisci</span>
           </div>
@@ -90,8 +92,11 @@ export default function RoomPageMobile({
       </section>
       <section className="details">
         <div><h2>La camera</h2>{description.map(d=><p key={d}>{d}</p>)}</div>
-        <div><h2>Cosa trovi in camera</h2><ul>{includes.map(d=><li key={d}>{d}</li>)}</ul></div>
+        <div><h2>Cosa trovi in camera</h2><ul>{includes.map((d,i)=><li className={serviceIcons?'amenity':undefined} key={d}>
+          {serviceIcons && <svg className="hidden md:block" aria-hidden="true" viewBox="0 0 24 24"><path strokeLinejoin="round" d={serviceIcons[i]}/></svg>}{d}
+        </li>)}</ul></div>
       </section>
+      {related}
     </main>
     <footer><Link href="/#camere">← Tutte le camere</Link>Via Liguria 26 · Fizzonasco, Pieve Emanuele<a href="/info">Info utili →</a>
       <div className="legal"><a href="/privacy">Privacy</a><a href="/cookie">Cookie</a><a href="/dormire-vicino-humanitas">Guida</a></div>

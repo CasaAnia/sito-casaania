@@ -1,7 +1,11 @@
-@media (width < 48rem) {
+body:has(.ambraPage .roomMobile) {background:white}
+body:has(.ambraPage .roomMobile dialog[open]) {overflow:hidden}
+body:has(.ambraPage .roomMobile)>footer {display:none}
+@media(width < 48rem) {
 body:has(.roomMobile) {background:white}
 body:has(.roomMobile dialog[open]) {overflow:hidden}
 body:has(.roomMobile)>footer {display:none}
+}
 .roomMobile {
 background:white;
 p {margin:1em 0}
@@ -55,7 +59,7 @@ dialog .tools{justify-content:center;text-align:center}
 #closePic{justify-self:end}
 &:has(dialog[open]){overflow:hidden}
 
-@media(max-width:850px){&{font-size:16px;padding-bottom:72px}
+@media(width < 48rem){&{font-size:16px;padding-bottom:72px}
 header{flex-wrap:wrap;padding:13px 0}
 .logo{font-size:23px}
 .logo small{font-size:8px}
@@ -76,5 +80,4 @@ footer{font-size:14px}
 }
 
 
-}
 }
