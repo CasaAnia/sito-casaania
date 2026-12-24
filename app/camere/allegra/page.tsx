@@ -1,6 +1,4 @@
-'use client'
-import RoomPageMobile from '../RoomPageMobile'
-import RoomPageMac from '../RoomPageMac'
+import RoomPage from '../RoomPage'
 
 const PHOTOS = [1, 4, 2, 3, 7, 8]
 
@@ -32,19 +30,9 @@ const photoCaption = (n: number): string | undefined => (n < 0 ? '' : undefined)
 
 export default function CameraAllegra() {
   return (
-    <>
-    <div className="md:hidden">
-      <RoomPageMobile name="Allegra" type="Camera matrimoniale" roomId={ROOM_ID} short={SHORT}
+    <RoomPage name="Allegra" type="Camera matrimoniale" roomId={ROOM_ID} short={SHORT}
         badges={BADGES.map(b => b.text)} prices={PRICES}
         photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
         description={DESCRIPTION} includes={INCLUDES} />
-    </div>
-    <div className="hidden md:block">
-      <RoomPageMac name="Allegra" type="Camera matrimoniale" roomId={ROOM_ID} short={SHORT}
-        badges={BADGES.map(b => b.text)} prices={PRICES}
-        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
-        description={DESCRIPTION} includes={INCLUDES} />
-    </div>
-    </>
   )
 }

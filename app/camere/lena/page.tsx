@@ -1,6 +1,4 @@
-'use client'
-import RoomPageMobile from '../RoomPageMobile'
-import RoomPageMac from '../RoomPageMac'
+import RoomPage from '../RoomPage'
 
 const PHOTOS = [13, 1, 4, 14, 9, 3]
 
@@ -34,19 +32,9 @@ const photoCaption = (n: number) => (n === 3 ? 'Balcone in comune con la camera 
 
 export default function CameraLena() {
   return (
-    <>
-    <div className="md:hidden">
-      <RoomPageMobile name="Lena" type="Camera tripla" roomId={ROOM_ID} short={SHORT}
+    <RoomPage name="Lena" type="Camera tripla" roomId={ROOM_ID} short={SHORT}
         badges={BADGES.map(b => b.text)} prices={PRICES}
         photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
         description={DESCRIPTION} includes={INCLUDES} />
-    </div>
-    <div className="hidden md:block">
-      <RoomPageMac name="Lena" type="Camera tripla" roomId={ROOM_ID} short={SHORT}
-        badges={BADGES.map(b => b.text)} prices={PRICES}
-        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
-        description={DESCRIPTION} includes={INCLUDES} />
-    </div>
-    </>
   )
 }
