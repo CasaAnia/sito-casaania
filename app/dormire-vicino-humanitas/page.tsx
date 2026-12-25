@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
 }
 
-// Le 4 FAQ visibili in pagina: lo stesso array alimenta il FAQ structured data,
+// Le FAQ visibili in pagina: lo stesso array alimenta il FAQ structured data,
 // così schema e contenuto reale non possono divergere.
 const faqs: { q: string; a: string[] }[] = [
   {
@@ -50,6 +50,13 @@ const faqs: { q: string; a: string[] }[] = [
       "L'ingresso è superabile con una rampa mobile e l'appartamento è raggiungibile con ascensore.",
       "Le camere sono accessibili; il bagno privato della camera Amelia è l'unica eccezione e non è accessibile in carrozzina.",
       'Se utilizzi una carrozzina, scrivimi prima della prenotazione così possiamo scegliere insieme la sistemazione più adatta.',
+    ],
+  },
+  {
+    q: 'Cerchi un B&B vicino a Humanitas Rozzano?',
+    a: [
+      'Casa Ania è un affittacamere senza colazione, in via Liguria 26 a Fizzonasco di Pieve Emanuele, proprio al confine con Rozzano.',
+      'L’ingresso della palazzina 8 di Humanitas è a circa 140 metri, due minuti a piedi.',
     ],
   },
 ]
