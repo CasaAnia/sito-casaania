@@ -15,6 +15,7 @@ main,header,footer{width:min(93%,1480px)}
 .rates div+div{border-top:1px solid #dfe9e1}
 .rates strong{font:29px var(--font-aboreto);color:#175d46}
 .rates .label{display:block;margin-bottom:6px}
+.contact{margin-top:32px}
 
 .amenity{display:flex;align-items:center;gap:16px;padding:12px 0}
 .amenity:before{display:none}
