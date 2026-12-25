@@ -1,5 +1,6 @@
 'use client'
 
+import './availability.css'
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -102,18 +103,17 @@ type PartialAvailability = {
 }
 type Step = 'form' | 'secondStay' | 'confirm' | 'done' | 'error'
 
-const inputClass =
-  'w-full min-w-0 border border-gray-200 rounded-xl px-3 py-2.5 text-base min-h-[44px] bg-white'
-
-// Campi di testo libero: avorio appena percettibile al posto del bianco pieno
-// (dentro le card bianche staccava troppo); al focus tornano bianchi col bordo
-// verde, così si vede subito dove si sta scrivendo
-const textInputClass =
-  'w-full min-w-0 border border-[#e0d9cb] rounded-xl px-3 py-2.5 text-base min-h-[44px] bg-[#faf7f0] transition-colors focus:outline-none focus:bg-white focus:border-green-700 focus:ring-2 focus:ring-green-700/15 md:bg-white md:border-[#d8d2c4] md:border-2 md:rounded-2xl md:px-5 md:min-h-[56px] md:text-[17px] md:focus:border-[#007954] md:focus:ring-[#007954]/15 md:placeholder:text-[#bdb8ab]'
+const roomCards: Record<string,{photo:string;desc:string}> = {
+  'fed43a69-5e19-4cf9-b1b3-64affa46f9b1':{photo:'/camere/ritocchi-20261215/singola/amelia-banner.jpg',desc:'Singola · Bagno in camera'},
+  '6a8870ce-be2b-41d9-971e-5c833a85eb4a':{photo:'/camere/ritocchi-20261215/ambra/foto1.jpg',desc:'Matrimoniale · Bagno in camera'},
+  'bfe8414c-97de-4aae-96c0-c6b0225d1a05':{photo:'/camere/ritocchi-20261215/allegra/foto1.jpg',desc:'Matrimoniale · Bagno in camera e balconcino'},
+  '19ae4611-c0a4-42ae-8530-210f9a948e9e':{photo:'/camere/ritocchi-20261215/lena/foto13.jpg',desc:'Tripla · Bagno privato esterno'},
+}
 
 export default function PrenotaClient() {
   const searchParams = useSearchParams()
-  const preselectedRoomId = searchParams.get('room') || ''
+  const [roomNotice,setRoomNotice] = useState('')
+  const preselectedRoomId = ROOMS.find(r=>r.id===searchParams.get('room'))?.id || ''
 
   // Anteprime locali delle schermate (?demo=confirm | done): solo in
   // sviluppo, il build di produzione le elimina.
@@ -383,7 +383,7 @@ export default function PrenotaClient() {
     return `${Number(day)} ${months[Number(m) - 1]}`
   }
 
-  const roomOptions = getRoomOptions(Number(form.numGuests))
+  const roomOptions = getRoomOptions(Number(form.numGuests)).sort((a,b)=>Object.keys(roomCards).indexOf(a.id)-Object.keys(roomCards).indexOf(b.id))
   const selectedRoom = roomOptions.find(r => r.id === form.preferredRoomId)
   const nights = form.selectedNights?.length ?? countNights(form.checkIn, form.checkOut)
   const periodSummary = form.selectedNights ? `notti del ${elencoNotti(form.selectedNights)}` : `dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}`
@@ -407,6 +407,126 @@ export default function PrenotaClient() {
     .join(' e ')
 
   const requestSummary = `${form.numGuests} ${Number(form.numGuests) === 1 ? 'persona' : 'persone'}, ${periodSummary}`
+
+  if (step === 'form') {
+    const valid = form.checkIn >= getTodayStr() && form.checkOut > form.checkIn
+    const stay = valid ? nights + (nights === 1 ? ' notte' : ' notti') : 'Scegli le date'
+    const guests = form.numGuests + (form.numGuests === '1' ? ' persona' : ' persone')
+    const total = valid && selectedRoom ? nights * selectedRoom.totalPerNight + ' €' : 'Da definire'
+    const chat = waLink('Ciao Ania, vorrei chiedere la disponibilità per ' + (valid ? requestSummary : guests) +
+      (selectedRoom ? ', camera ' + selectedRoom.name.split(' ').at(-1) : '') + '. Grazie!')
+    const choice = selectedRoom?.id || ''
+    return <div className="availability">
+      <header>
+        <Link href="/" onClick={e=>{
+          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && document.referrer && new URL(document.referrer).origin === location.origin && history.length>1) {
+            e.preventDefault()
+            history.back()
+          }
+        }}>← Indietro</Link>
+        <strong>Casa Ania<small>AFFITTACAMERE</small></strong>
+        <a href={chat} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </header>
+      <main>
+        <h1>Richiedi <em>disponibilità</em></h1>
+        <p>Scegli le date e la camera che preferisci. Ti risponderò personalmente su WhatsApp o per telefono.</p>
+        <form className="layout" onSubmit={handleSubmit}>
+          <section>
+
+              {/* Honeypot anti-bot: invisibile e fuori dal tab order */}
+              <div style={{ display: 'none' }} aria-hidden="true">
+                <label htmlFor="hp-check">Lascia vuoto</label>
+                <input type="hidden" name="utm_source" value={form.utm_source} readOnly />
+                <input type="hidden" name="utm_campaign" value={form.utm_campaign} readOnly />
+                <input id="hp-check" type="text" name="hp_check" tabIndex={-1} autoComplete="off"
+                  value={form.hp_check} onChange={e => set('hp_check', e.target.value)} />
+              </div>
+            <div className="line"><h2>Il soggiorno</h2><span className="tag">{stay}</span></div>
+            <div className="pair">
+              <label>Arrivo<input id="check-in" type="date" min={getTodayStr()} required value={form.checkIn}
+                onChange={e=>{
+                  const day=e.target.value
+                  set('checkIn',day)
+                  if(day && day>=form.checkOut) set('checkOut',giornoDopo(day))
+                }}/></label>
+              <label>Partenza<input id="check-out" type="date" required min={giornoDopo(form.checkIn || getTodayStr())}
+                value={form.checkOut} onChange={e=>set('checkOut',e.target.value)}/></label>
+            </div>
+            <h2 className="block">Ospiti</h2>
+            <div className="people">{['1','2','3','4'].map(n=>
+              <button type="button" key={n} aria-pressed={form.numGuests===n} onClick={()=>{
+                set('numGuests',n)
+                const incompatible = selectedRoom && !getRoomOptions(Number(n)).some(r=>r.id===choice)
+                if(incompatible) set('preferredRoomId','')
+                setRoomNotice(incompatible ? selectedRoom.name+' non ospita '+n+' persone. Scegli un’altra camera.' : '')
+              }}>{n} pers.</button>)}</div>
+            <h2 className="block">Camera preferita</h2>
+            <p id="note" role="status">{roomNotice}</p>
+            <div id="cards">
+              {roomOptions.map(room=>{
+                const info=roomCards[room.id]
+                return <button type="button" className="room" key={room.id} aria-pressed={choice===room.id}
+                  onClick={()=>{set('preferredRoomId',room.id);setRoomNotice('')}}>
+                  <Image alt="" width={196} height={148} sizes="98px" src={info.photo}/>
+                  <span><b>{room.name.split(' ').at(-1)}</b><small>{info.desc}</small>
+                  {roomPricing(room.id,Number(form.numGuests))?.extraBed && <small>Con letto aggiuntivo</small>}</span>
+                  <strong className="price">{room.totalPerNight} €<small>a notte</small></strong>
+                </button>
+              })}
+              <button type="button" className="room" aria-pressed={!choice} onClick={()=>{set('preferredRoomId','');setRoomNotice('')}}>Nessuna preferenza</button>
+            </div>
+            <div id="contacts">
+              <h2 className="block">I tuoi dati</h2>
+              <div className="pair"><label>Nome                      <input id="first-name" type="text" value={form.firstName} onChange={e => set('firstName', e.target.value)}
+                        placeholder="Mario" required autoComplete="given-name"
+                         /></label><label>Cognome                      <input id="last-name" type="text" value={form.lastName} onChange={e => set('lastName', e.target.value)}
+                        placeholder="Rossi" required autoComplete="family-name"
+                         /></label></div><label>Telefono                    <input id="phone" type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
+                      placeholder="333 123 4567" required autoComplete="tel" inputMode="tel"
+                      pattern="[0-9+ \(\)\-]{8,20}" title="Inserisci un numero di telefono valido (almeno 8 cifre)"
+                       /></label><label>Note (facoltative)                    <textarea id="notes" value={form.notes} onChange={e => set('notes', e.target.value)}
+                      placeholder="Scrivi qui…"
+                      rows={3} maxLength={500}
+                       /></label>
+              <p className="hint">I tuoi dati servono soltanto a gestire la richiesta. <Link href="/privacy">Privacy</Link></p>
+            </div>
+          </section>
+          <aside id="summary">
+            <h3>Il tuo soggiorno</h3>
+            {selectedRoom && <Image alt="" src={roomCards[choice].photo} width={840} height={400} sizes="430px"/>}
+            <div className="line"><strong>{selectedRoom?.name.split(' ').at(-1) || 'Nessuna preferenza'}</strong>{guests}</div>
+            {valid ? formatDate(form.checkIn)+' → '+formatDate(form.checkOut) : 'Date da completare'}
+            <div className="line">{stay}{valid && selectedRoom && <span>{nights} × {selectedRoom.totalPerNight} €</span>}</div>
+            <div className="line total" aria-live="polite">Totale soggiorno<b>{total}</b></div>
+            <button type="submit" className="primary" disabled={loading}>{loading?'Verifica disponibilità…':'Invia richiesta ad Ania'}</button>
+            <div className="hint">La richiesta non è una prenotazione.<br/>Non serve alcun pagamento.</div>
+            <a className="wa" href={chat} target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp ↗</a>
+          </aside>
+          <div id="bar"><div><small>{stay} · {guests}</small><strong>{total}</strong></div>
+            <button type="button" className="primary" onClick={()=>document.getElementById('contacts')?.scrollIntoView({behavior:'smooth'})}>Continua ↓</button>
+          </div>
+        </form>
+        <section className="transfer">
+                        <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
+                Arrivi in aereo o in treno? <strong className="text-[#1f3d2f]">Pensiamo noi al tuo trasferimento.</strong>
+              </p>
+              <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
+                Organizziamo il servizio con <strong className="text-[#1f3d2f]">autisti di fiducia</strong> da Malpensa, Linate e Orio al Serio, dalle stazioni di Milano Centrale e Rogoredo e dai terminal bus di San Donato e Lampugnano.
+              </p>
+              <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
+                Scrivici su WhatsApp indicando <strong className="text-[#1f3d2f]">data, orario e punto di arrivo</strong>: ti comunicheremo subito il prezzo.
+              </p>
+              <p className="text-sm leading-relaxed text-[#3a3a35] mb-2">
+                <strong className="text-[#1f3d2f]">Ti consigliamo di prenotare il trasferimento con qualche giorno di anticipo</strong>, così possiamo garantirti la disponibilità.
+              </p>
+              <a href={waLink('💬 Ciao Ania! Vorrei informazioni sul trasferimento per Casa Ania.')} target="_blank" rel="noopener noreferrer"
+                className="inline-block mt-1 border-2 border-green-700 text-green-700 md:border-[#007954] md:text-[#007954] hover:bg-green-50 transition-colors font-semibold px-6 py-2.5 rounded-full text-sm">
+                Chiedi informazioni sul trasferimento
+              </a>
+        </section>
+      </main>
+    </div>
+  }
 
   return (
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
@@ -433,207 +553,7 @@ export default function PrenotaClient() {
         </div>
       </header>
 
-      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'form' || step === 'done' || step === 'confirm' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
-
-        {step === 'form' && (
-          <div>
-            <div className="md:mb-[64px]">
-            <h1 className="text-2xl font-semibold text-[#1f3d2f] mb-1 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:mb-6 md:[font-family:var(--font-aboreto),serif]">Richiedi disponibilità</h1>
-            <p className="text-[#6f6a5e] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-0">Compila la richiesta: <strong className="text-[#1f3d2f]">Ania ti risponderà su WhatsApp o per telefono in pochi minuti.</strong></p>
-            <p className="hidden md:block mt-4 text-[19px] leading-[1.4] font-semibold text-[#007954]">La richiesta non è vincolante e non richiede alcun pagamento.</p>
-            </div>
-
-            <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px]">
-            <form onSubmit={handleSubmit} className="space-y-3 md:contents md:space-y-0">
-
-              {/* Honeypot anti-bot: invisibile e fuori dal tab order */}
-              <div style={{ display: 'none' }} aria-hidden="true">
-                <label htmlFor="hp-check">Lascia vuoto</label>
-                <input type="hidden" name="utm_source" value={form.utm_source} readOnly />
-                <input type="hidden" name="utm_campaign" value={form.utm_campaign} readOnly />
-                <input id="hp-check" type="text" name="hp_check" tabIndex={-1} autoComplete="off"
-                  value={form.hp_check} onChange={e => set('hp_check', e.target.value)} />
-              </div>
-
-              {/* DATE */}
-              <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 md:contents">
-                <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Date del soggiorno</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:grid-cols-[190px_190px] md:gap-5">
-                  <div className="min-w-0">
-                    <label htmlFor="check-in" className="text-sm text-[#6f6a5e] mb-1 block">Check-in</label>
-                    <input id="check-in" type="date" value={form.checkIn} min={getTodayStr()}
-                      onChange={e => {
-                        set('checkIn', e.target.value)
-                        if (e.target.value >= form.checkOut) {
-                          const d = new Date(e.target.value)
-                          d.setDate(d.getDate() + 1)
-                          set('checkOut', toDateStr(d))
-                        }
-                      }}
-                      className={inputClass + ' md:!max-w-[190px]'} required />
-                  </div>
-                  <div className="min-w-0">
-                    <label htmlFor="check-out" className="text-sm text-[#6f6a5e] mb-1 block">Check-out</label>
-                    <input id="check-out" type="date" value={form.checkOut} min={form.checkIn}
-                      onChange={e => set('checkOut', e.target.value)}
-                      className={inputClass + ' md:!max-w-[190px]'} required />
-                  </div>
-                </div>
-              </div>
-
-              {/* OSPITI */}
-              <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 md:contents">
-                <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Numero di persone</p>
-                <div className="grid grid-cols-4 gap-2">
-                  {['1', '2', '3', '4'].map(n => (
-                    <button key={n} type="button"
-                      onClick={() => { set('numGuests', n); set('preferredRoomId', '') }}
-                      className={`py-3 min-h-[44px] rounded-xl text-sm font-semibold border-2 transition-colors ${form.numGuests === n ? 'bg-green-700 text-white border-green-700 md:bg-[#007954] md:border-[#007954]' : 'bg-white text-[#3a3a35] border-gray-200'}`}>
-                      {n} pers.
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* CAMERA */}
-              <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 md:contents">
-                <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Camera preferita</p>
-                <div className="space-y-1.5 md:space-y-3">
-                  <button type="button"
-                    onClick={() => set('preferredRoomId', '')}
-                    className={`w-full text-left px-4 py-2.5 min-h-[44px] md:min-h-[60px] md:px-5 md:rounded-2xl rounded-xl border-2 text-[15px] md:text-[17px] font-medium transition-colors ${form.preferredRoomId === '' ? 'border-green-600 bg-green-50 text-green-800 md:border-[#007954] md:bg-[#eef6f2] md:text-[#007954]' : 'border-gray-200 text-[#3a3a35] md:bg-white md:border-[#d8d2c4] md:hover:border-[#007954]'}`}>
-                    Nessuna preferenza
-                  </button>
-                  {roomOptions.map(room => (
-                    <button key={room.id} type="button"
-                      onClick={() => set('preferredRoomId', room.id)}
-                      className={`w-full text-left px-4 py-2.5 min-h-[44px] md:min-h-[60px] md:px-5 md:rounded-2xl rounded-xl border-2 text-sm transition-colors ${form.preferredRoomId === room.id ? 'border-green-600 bg-green-50 text-green-800 md:border-[#007954] md:bg-[#eef6f2] md:text-[#007954]' : 'border-gray-200 text-[#3a3a35] md:bg-white md:border-[#d8d2c4] md:hover:border-[#007954]'}`}>
-                      <span className="text-[15px] font-medium text-[#1f3d2f] md:text-[17px] md:font-semibold">{room.name}</span>
-                      <span className="text-sm font-normal text-[#6f6a5e] ml-2 md:text-[16px] md:ml-3"><strong className="font-normal md:font-bold md:text-[#007954]">{room.priceLabel}</strong> / notte</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* DATI */}
-              <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 md:contents">
-                <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">I tuoi dati</p>
-                <div className="space-y-3 md:space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">
-                    <div>
-                      <label htmlFor="first-name" className="text-sm text-[#6f6a5e] mb-1 block md:text-[15px] md:font-medium md:text-[#3a3a35] md:mb-2">Nome</label>
-                      <input id="first-name" type="text" value={form.firstName} onChange={e => set('firstName', e.target.value)}
-                        placeholder="Mario" required autoComplete="given-name"
-                        className={textInputClass} />
-                    </div>
-                    <div>
-                      <label htmlFor="last-name" className="text-sm text-[#6f6a5e] mb-1 block md:text-[15px] md:font-medium md:text-[#3a3a35] md:mb-2">Cognome</label>
-                      <input id="last-name" type="text" value={form.lastName} onChange={e => set('lastName', e.target.value)}
-                        placeholder="Rossi" required autoComplete="family-name"
-                        className={textInputClass} />
-                    </div>
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="text-sm text-[#6f6a5e] mb-1 block md:text-[15px] md:font-medium md:text-[#3a3a35] md:mb-2">Numero di telefono</label>
-                    <input id="phone" type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
-                      placeholder="333 123 4567" required autoComplete="tel" inputMode="tel"
-                      pattern="[0-9+ \(\)\-]{8,20}" title="Inserisci un numero di telefono valido (almeno 8 cifre)"
-                      className={textInputClass} />
-                    <p className="mt-1.5 text-[13px] leading-5 text-[#8a857a] md:hidden">Serve solo ad Ania per risponderti su WhatsApp o chiamarti.</p>
-                  </div>
-                  <div>
-                    <label htmlFor="notes" className="text-sm text-[#6f6a5e] mb-1 block md:text-[15px] md:font-medium md:text-[#3a3a35] md:mb-2">Vuoi aggiungere qualcosa? (facoltativo)</label>
-                    <textarea id="notes" value={form.notes} onChange={e => set('notes', e.target.value)}
-                      placeholder="Scrivi qui…"
-                      rows={3} maxLength={500} aria-describedby="notes-hint"
-                      className={textInputClass + ' resize-none'} />
-                    <p id="notes-hint" className="mt-1.5 text-[13px] leading-5 text-[#8a857a]">Per esempio: esigenze particolari oppure chi ti ha consigliato Casa Ania.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-start-2 md:-mt-[20px] space-y-3 md:space-y-5">
-              {/* Totale del soggiorno: il conto lo fa il sito, non l'ospite */}
-              {selectedRoom && nights > 0 && (
-                <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100">
-                  <p className="font-semibold text-[#1f3d2f] mb-2">Il tuo soggiorno</p>
-                  <div className="flex justify-between text-base font-semibold text-[#1f3d2f] mb-1.5">
-                    <span>{selectedRoom.name}</span>
-                    <span>€{selectedRoom.totalPerNight} / notte</span>
-                  </div>
-                  <div className="flex justify-between text-sm text-[#6f6a5e] mb-3">
-                    <span>{nights} {nights === 1 ? 'notte' : 'notti'} · {formatDateShort(form.checkIn)} → {formatDateShort(form.checkOut)}</span>
-                    <span>{nights} × €{selectedRoom.totalPerNight}</span>
-                  </div>
-                  <div className="flex justify-between items-baseline border-t border-gray-100 pt-3">
-                    <span className="text-base font-semibold text-[#1f3d2f]">Totale</span>
-                    <span className="text-2xl font-semibold text-[#1f3d2f]">€{nights * selectedRoom.totalPerNight}</span>
-                  </div>
-                </div>
-              )}
-
-              <div className="!mt-5 rounded-2xl border border-[#dce8dc] bg-[#f3f7f1] p-4 text-center md:p-7 md:bg-[#e1f0e8] md:border-[#b4d8c5]">
-                <p className="text-sm leading-relaxed text-[#3a3a35] md:text-[19px] md:leading-[1.5] md:text-[#2f2f2a] md:font-medium">
-                  La richiesta <strong className="text-[#1f3d2f] md:font-bold">non è vincolante</strong> e non richiede alcun
-                  pagamento. Prima di qualsiasi conferma, Ania ti contatterà personalmente per verificare insieme
-                  disponibilità e camera.
-                </p>
-                <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-bold text-green-800 md:text-[#007954]">
-                  <span>✓ Nessuna carta richiesta</span>
-                  <span>✓ Nessun pagamento adesso</span>
-                  <span>✓ Risposta personale di Ania</span>
-                </div>
-                <p className="mt-3 text-[11px] text-[#8a857a]">
-                  I tuoi dati servono soltanto a gestire la richiesta.{' '}
-                  <Link href="/privacy" className="underline underline-offset-2">Privacy</Link>
-                </p>
-              </div>
-
-              <button type="submit" disabled={loading}
-                className="w-full !mt-6 bg-green-700 hover:bg-green-800 md:bg-[#007954] md:hover:bg-[#006b4a] transition-colors text-white font-semibold py-4 rounded-2xl text-base disabled:opacity-60">
-                {loading ? 'Verifica disponibilità...' : 'Chiedi disponibilità ad Ania'}
-              </button>
-
-              <p className="text-center text-sm leading-relaxed !mt-4 text-[#6f6a5e]">
-                Ti risponderemo <strong className="text-[#1f3d2f]">su WhatsApp o per telefono entro pochi minuti</strong> per confermare la disponibilità.
-              </p>
-              </div>
-            </form>
-
-            <div className="text-center mt-8 md:col-start-2 md:-mt-[36px]">
-              <p className="text-base text-[#6f6a5e] mb-2">Preferisci scriverci direttamente?</p>
-              <a href={waLink(`Ciao Ania! Vorrei chiedere la disponibilità per ${requestSummary}.`)}
-                target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border-2 border-green-700 text-green-700 md:border-[#007954] md:text-[#007954] hover:bg-green-50 transition-colors font-semibold px-6 py-2.5 rounded-full text-sm">
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5s0-.4 0-.5-.5-1.3-.7-1.8-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.1 11.1 0 0 0 4.3 3.8 14.5 14.5 0 0 0 1.4.5 3.4 3.4 0 0 0 1.6.1 2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
-                Scrivici su WhatsApp
-              </a>
-            </div>
-
-            <div className="bg-white rounded-2xl p-3.5 shadow-sm border border-gray-100 mt-8 text-center md:contents md:text-left">
-              <p className="font-semibold text-[#1f3d2f] mb-2 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Ti serve un passaggio?</p>
-              <div className="md:text-[16px]">
-              <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
-                Arrivi in aereo o in treno? <strong className="text-[#1f3d2f]">Pensiamo noi al tuo trasferimento.</strong>
-              </p>
-              <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
-                Organizziamo il servizio con <strong className="text-[#1f3d2f]">autisti di fiducia</strong> da Malpensa, Linate e Orio al Serio, dalle stazioni di Milano Centrale e Rogoredo e dai terminal bus di San Donato e Lampugnano.
-              </p>
-              <p className="text-sm leading-relaxed text-[#3a3a35] mb-1.5">
-                Scrivici su WhatsApp indicando <strong className="text-[#1f3d2f]">data, orario e punto di arrivo</strong>: ti comunicheremo subito il prezzo.
-              </p>
-              <p className="text-sm leading-relaxed text-[#3a3a35] mb-2">
-                <strong className="text-[#1f3d2f]">Ti consigliamo di prenotare il trasferimento con qualche giorno di anticipo</strong>, così possiamo garantirti la disponibilità.
-              </p>
-              <a href={waLink('💬 Ciao Ania! Vorrei informazioni sul trasferimento per Casa Ania.')} target="_blank" rel="noopener noreferrer"
-                className="inline-block mt-1 border-2 border-green-700 text-green-700 md:border-[#007954] md:text-[#007954] hover:bg-green-50 transition-colors font-semibold px-6 py-2.5 rounded-full text-sm">
-                Chiedi informazioni sul trasferimento
-              </a>
-              </div>
-            </div>
-            </div>
-          </div>
-        )}
+      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'done' || step === 'confirm' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
 
         {step === 'secondStay' && (() => {
           const recentIn = recentPending.reduce((a, s) => (a === '' || s.checkIn < a ? s.checkIn : a), '')
