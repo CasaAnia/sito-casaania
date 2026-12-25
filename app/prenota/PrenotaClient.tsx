@@ -87,10 +87,10 @@ type PartialAvailability = {
 type Step = 'form' | 'secondStay' | 'confirm' | 'done' | 'error'
 
 const roomCards: Record<string,{photo:string;desc:string}> = {
-  'fed43a69-5e19-4cf9-b1b3-64affa46f9b1':{photo:'/camere/ritocchi-20261215/singola/amelia-banner.jpg',desc:'Singola · Bagno in camera'},
-  '6a8870ce-be2b-41d9-971e-5c833a85eb4a':{photo:'/camere/ritocchi-20261215/ambra/foto1.jpg',desc:'Matrimoniale · Bagno in camera'},
-  'bfe8414c-97de-4aae-96c0-c6b0225d1a05':{photo:'/camere/ritocchi-20261215/allegra/foto1.jpg',desc:'Matrimoniale · Bagno in camera e balconcino'},
-  '19ae4611-c0a4-42ae-8530-210f9a948e9e':{photo:'/camere/ritocchi-20261215/lena/foto13.jpg',desc:'Tripla · Bagno privato esterno'},
+  'fed43a69-5e19-4cf9-b1b3-64affa46f9b1':{photo:'/camere/ritocchi-20261215/singola/camera-amelia-singola-scrittoio.jpg',desc:'Singola · Bagno in camera'},
+  '6a8870ce-be2b-41d9-971e-5c833a85eb4a':{photo:'/camere/ritocchi-20261215/ambra/camera-ambra-matrimoniale-finestra.jpg',desc:'Matrimoniale · Bagno in camera'},
+  'bfe8414c-97de-4aae-96c0-c6b0225d1a05':{photo:'/camere/ritocchi-20261215/allegra/camera-allegra-matrimoniale-tavolino.jpg',desc:'Matrimoniale · Bagno in camera e balconcino'},
+  '19ae4611-c0a4-42ae-8530-210f9a948e9e':{photo:'/camere/ritocchi-20261215/lena/camera-lena-tripla-balcone.jpg',desc:'Tripla · Bagno privato esterno'},
 }
 
 export default function PrenotaClient() {

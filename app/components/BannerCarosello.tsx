@@ -13,10 +13,10 @@ import Link from 'next/link'
 // `soloMobile`: la foto resta nel giro solo sotto i 768px (le voci con questo
 // flag devono stare in fondo alla lista, il giro desktop si ferma prima).
 const fotos = [
-  { src: '/camere/ritocchi-20261215/ambra/foto1.jpg', alt: 'Camera Ambra di Casa Ania', pos: 'md:object-[50%_58%]' },
-  { src: '/camere/ritocchi-20261215/lena/foto13.jpg', alt: 'Camera Lena di Casa Ania', pos: 'md:object-[50%_30%]' },
-  { src: '/camere/ritocchi-20261215/allegra/foto1.jpg', alt: 'Camera Allegra di Casa Ania', pos: '' },
-  { src: '/camere/ritocchi-20261215/singola/amelia-banner.jpg', alt: 'Camera Amelia di Casa Ania', pos: '' },
+  { src: '/camere/ritocchi-20261215/ambra/camera-ambra-matrimoniale-finestra.jpg', alt: 'Camera Ambra di Casa Ania', pos: 'md:object-[50%_58%]' },
+  { src: '/camere/ritocchi-20261215/lena/camera-lena-tripla-balcone.jpg', alt: 'Camera Lena di Casa Ania', pos: 'md:object-[50%_30%]' },
+  { src: '/camere/ritocchi-20261215/allegra/camera-allegra-matrimoniale-tavolino.jpg', alt: 'Camera Allegra di Casa Ania', pos: '' },
+  { src: '/camere/ritocchi-20261215/singola/camera-amelia-singola-scrittoio.jpg', alt: 'Camera Amelia di Casa Ania', pos: '' },
   { src: '/camere/ritocchi-20261215/spazi-comuni/balcone-5.jpg', alt: 'Balcone con vista su Humanitas', pos: 'md:object-[50%_40%]' },
   // Dettaglio ravvicinato che a tutta larghezza regge poco: esclusa dal
   // desktop, resta nel giro mobile. Candidata a futura sostituzione.

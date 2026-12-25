@@ -22,10 +22,10 @@ export default function RoomPage(props: RoomMobileProps) {
 }
 
 const alternatives = [
-  ['Ambra','ambra','foto1.jpg',80],
-  ['Allegra','allegra','foto1.jpg',80],
-  ['Lena','lena','foto13.jpg',80],
-  ['Amelia','singola','amelia-banner.jpg',70],
+  ['Ambra','ambra','camera-ambra-matrimoniale-finestra.jpg',80],
+  ['Allegra','allegra','camera-allegra-matrimoniale-tavolino.jpg',80],
+  ['Lena','lena','camera-lena-tripla-balcone.jpg',80],
+  ['Amelia','singola','camera-amelia-singola-scrittoio.jpg',70],
 ] as const
 const icons = [
   'M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3',

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import './room-mobile.css'
 
-export type RoomMobilePhoto = { src: string; caption?: string }
+export type RoomMobilePhoto = { src: string; alt?: string; caption?: string }
 
 export type RoomMobileProps = {
   name: string
@@ -51,7 +51,7 @@ export default function RoomPageMobile({
     <span aria-live="polite">{photo.caption || (index+1)+' / '+photos.length}</span>
     <button aria-label="Successiva" onClick={()=>step(1)}>→</button>
   </div>
-  const alt = photo.caption || name + ', foto ' + (index+1)
+  const alt = photo.alt || photo.caption || name + ', foto ' + (index+1)
   return <div className="roomMobile" onKeyDown={e=>{
     if(e.key==='ArrowRight') step(1)
     if(e.key==='ArrowLeft') step(-1)

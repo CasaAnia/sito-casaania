@@ -1,8 +1,32 @@
 import RoomPage from '../RoomPage'
 
-const PHOTOS = [13, 1, 4, 14, 9, 3]
-
-const photoSrc = (n: number) => `/camere/ritocchi-20261215/lena/foto${n === 1 ? '1b' : n}.jpg`
+const PHOTOS = [
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-tripla-balcone.jpg",
+    "alt": "Lena: camera tripla con letto matrimoniale e singolo vicino al balcone"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-matrimoniale-testiera.jpg",
+    "alt": "Lena: letto matrimoniale con testiera nera e comodini"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-matrimoniale-singolo.jpg",
+    "alt": "Lena: letto matrimoniale in primo piano e letto singolo in fondo"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-tv-scrittoio.jpg",
+    "alt": "Lena: televisore e scrittoio di fronte al letto"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-bagno-privato-esterno.jpg",
+    "alt": "Lena: bagno privato esterno alla camera con lavabo e specchio"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/lena/camera-lena-balcone-condiviso.jpg",
+    "alt": "Lena: balcone condiviso con Amelia, con sedie e tavolino",
+    "caption": "Balcone in comune con la camera Amelia"
+  }
+]
 
 const ROOM_ID = '19ae4611-c0a4-42ae-8530-210f9a948e9e'
 const BADGES = [{ icon: '🚿', text: 'Bagno privato esterno' }, { icon: '🌿', text: 'Balcone condiviso' }]
@@ -28,13 +52,12 @@ const INCLUDES = [
   'Bagno schiuma, sapone mani e carta igienica',
   'Cambio lenzuola e asciugamani ogni 4 notti con pulizia completa della camera',
 ]
-const photoCaption = (n: number) => (n === 3 ? 'Balcone in comune con la camera Amelia' : undefined)
 
 export default function CameraLena() {
   return (
     <RoomPage name="Lena" type="Camera tripla" roomId={ROOM_ID} short={SHORT}
         badges={BADGES.map(b => b.text)} prices={PRICES}
-        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
+        photos={PHOTOS}
         description={DESCRIPTION} includes={INCLUDES} />
   )
 }

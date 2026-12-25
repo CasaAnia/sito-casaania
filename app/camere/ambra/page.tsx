@@ -1,8 +1,31 @@
 import RoomPage from '../RoomPage'
 
-const PHOTOS = [1, 3, 2, 5, 8, 10]
-
-const photoSrc = (n: number) => `/camere/ritocchi-20261215/ambra/foto${n}.jpg`
+const PHOTOS = [
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-matrimoniale-finestra.jpg",
+    "alt": "Ambra: letto matrimoniale tra due comodini, accanto alla finestra"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-tv-scrittoio.jpg",
+    "alt": "Ambra: televisore a parete, scrittoio e armadio"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-letto-asciugamani.jpg",
+    "alt": "Ambra: letto con asciugamani piegati e lampade accese"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-bagno-lavabo.jpg",
+    "alt": "Ambra: bagno in camera con lavabo, specchio e finestra"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-bagno-doccia.jpg",
+    "alt": "Ambra: doccia con tenda e scaldasalviette"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/ambra/camera-ambra-vista-finestra.jpg",
+    "alt": "Ambra: vista dalla finestra sugli edifici e sul verde circostante"
+  }
+]
 
 const ROOM_ID = '6a8870ce-be2b-41d9-971e-5c833a85eb4a'
 const BADGES = [{ icon: '🚿', text: "Bagno in camera" }]
@@ -26,13 +49,12 @@ const INCLUDES = [
   "Bagno schiuma, sapone mani e carta igienica",
   "Cambio lenzuola e asciugamani ogni 4 notti con pulizia completa della camera",
 ]
-const photoCaption = (n: number): string | undefined => (n < 0 ? '' : undefined)
 
 export default function CameraAmbra() {
   return (
     <RoomPage name="Ambra" type="Camera matrimoniale" roomId={ROOM_ID} short={SHORT}
         badges={BADGES.map(b => b.text)} prices={PRICES}
-        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
+        photos={PHOTOS}
         description={DESCRIPTION} includes={INCLUDES} />
   )
 }

@@ -90,9 +90,10 @@ const lodgingJsonLd = {
   numberOfRooms: 4,
   image: [
     "https://www.casaaniarozzano.it/og-image.jpg",
-    "https://www.casaaniarozzano.it/camere/ambra/foto1.jpg",
-    "https://www.casaaniarozzano.it/camere/allegra/foto1.jpg",
-    "https://www.casaaniarozzano.it/camere/lena/foto1b.jpg",
+    "https://www.casaaniarozzano.it/camere/ritocchi-20261215/ambra/camera-ambra-matrimoniale-finestra.jpg",
+    "https://www.casaaniarozzano.it/camere/ritocchi-20261215/allegra/camera-allegra-matrimoniale-tavolino.jpg",
+    "https://www.casaaniarozzano.it/camere/ritocchi-20261215/lena/camera-lena-tripla-balcone.jpg",
+    "https://www.casaaniarozzano.it/camere/ritocchi-20261215/singola/camera-amelia-singola-scrittoio.jpg",
   ],
   hasMap: GOOGLE_MAPS_URL,
   sameAs: [GOOGLE_MAPS_URL],

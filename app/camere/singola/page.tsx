@@ -1,8 +1,32 @@
 import RoomPage from '../RoomPage'
 
-const PHOTOS = [1, 2, 5, 7, 10, 12]
-
-const photoSrc = (n: number) => `/camere/ritocchi-20261215/singola/${n === 1 ? 'amelia-banner.jpg' : `foto${n}.jpg`}`
+const PHOTOS = [
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-singola-scrittoio.jpg",
+    "alt": "Amelia: letto singolo con comodino e scrittoio"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-letto-comodino.jpg",
+    "alt": "Amelia: letto singolo e comodino bianco con lampada"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-due-letti-singoli.jpg",
+    "alt": "Amelia: camera preparata con due letti singoli"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-armadio-tv.jpg",
+    "alt": "Amelia: armadio e televisore tra i due letti"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-bagno-doccia.jpg",
+    "alt": "Amelia: bagno in camera con lavabo e box doccia"
+  },
+  {
+    "src": "/camere/ritocchi-20261215/singola/camera-amelia-balcone-condiviso.jpg",
+    "alt": "Amelia: balcone condiviso con Lena, con sedie e tavolino",
+    "caption": "Balcone in comune con la camera Lena"
+  }
+]
 
 const ROOM_ID = 'fed43a69-5e19-4cf9-b1b3-64affa46f9b1'
 const BADGES = [{ icon: '🚿', text: "Bagno in camera" }, { icon: '🌿', text: "Balcone condiviso" }]
@@ -27,13 +51,12 @@ const INCLUDES = [
   "Bagno schiuma, sapone mani e carta igienica",
   "Cambio lenzuola e asciugamani ogni 4 notti con pulizia completa della camera",
 ]
-const photoCaption = (n: number) => (n === 12 ? "Balcone in comune con la camera Lena" : undefined)
 
 export default function CameraSingola() {
   return (
     <RoomPage name="Amelia" type="Camera singola" roomId={ROOM_ID} short={SHORT}
         badges={BADGES.map(b => b.text)} prices={PRICES}
-        photos={PHOTOS.map(n => ({ src: photoSrc(n), caption: photoCaption(n) }))}
+        photos={PHOTOS}
         description={DESCRIPTION} includes={INCLUDES} />
   )
 }

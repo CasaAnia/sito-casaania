@@ -6,10 +6,10 @@ import Image from 'next/image'
 // Foto che scorrono nel riquadro grande della home sul Mac.
 // Sono le stesse del carosello del telefono (senza il dettaglio del caffè).
 const fotos = [
-  { src: '/camere/ritocchi-20261215/ambra/foto1.jpg', alt: 'Camera Ambra di Casa Ania' },
-  { src: '/camere/ritocchi-20261215/lena/foto13.jpg', alt: 'Camera Lena di Casa Ania' },
-  { src: '/camere/ritocchi-20261215/allegra/foto1.jpg', alt: 'Camera Allegra di Casa Ania' },
-  { src: '/camere/ritocchi-20261215/singola/amelia-banner.jpg', alt: 'Camera Amelia di Casa Ania' },
+  { src: '/camere/ritocchi-20261215/ambra/camera-ambra-matrimoniale-finestra.jpg', alt: 'Camera Ambra di Casa Ania' },
+  { src: '/camere/ritocchi-20261215/lena/camera-lena-tripla-balcone.jpg', alt: 'Camera Lena di Casa Ania' },
+  { src: '/camere/ritocchi-20261215/allegra/camera-allegra-matrimoniale-tavolino.jpg', alt: 'Camera Allegra di Casa Ania' },
+  { src: '/camere/ritocchi-20261215/singola/camera-amelia-singola-scrittoio.jpg', alt: 'Camera Amelia di Casa Ania' },
   { src: '/camere/ritocchi-20261215/spazi-comuni/balcone-5.jpg', alt: 'Balcone con vista su Humanitas' },
 ]
 
