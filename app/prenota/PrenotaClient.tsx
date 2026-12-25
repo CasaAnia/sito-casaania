@@ -1,35 +1,17 @@
 'use client'
 
 import './availability.css'
-import './full.css'
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import Logo from '../components/Logo'
+import './result.css'
+import './full.css'
 import Image from 'next/image'
-import { MessageCircle } from 'lucide-react'
+import { Info, Users, CalendarDays } from 'lucide-react'
 import { ROOMS, roomPricing } from '@/lib/rooms'
 import { sendSiteEvent } from '@/lib/siteEvents'
 import NottiDisponibili from './NottiDisponibili'
 import { nottiDelPeriodo, periodiDelleNotti, giornoDopo, elencoNotti } from '@/lib/nottiRichieste'
-
-// Foto di copertina delle camere: nella proposta alternativa la camera si
-// presenta con la sua foto, non solo col nome
-const ROOM_FOTO: Record<string, string> = {
-  'fed43a69-5e19-4cf9-b1b3-64affa46f9b1': '/camere/singola/foto1.jpg',
-  'bfe8414c-97de-4aae-96c0-c6b0225d1a05': '/camere/allegra/foto1.jpg',
-  '6a8870ce-be2b-41d9-971e-5c833a85eb4a': '/camere/ambra/foto1.jpg',
-  '19ae4611-c0a4-42ae-8530-210f9a948e9e': '/camere/lena/foto1b.jpg',
-}
-
-// Riga descrittiva sotto il nome nella card dell'alternativa: letti e bagno,
-// come nelle pagine delle camere
-const ROOM_DETTAGLI: Record<string, string> = {
-  'fed43a69-5e19-4cf9-b1b3-64affa46f9b1': 'Letto singolo · bagno in camera',
-  'bfe8414c-97de-4aae-96c0-c6b0225d1a05': 'Letto matrimoniale · bagno in camera',
-  '6a8870ce-be2b-41d9-971e-5c833a85eb4a': 'Letto matrimoniale · bagno in camera',
-  '19ae4611-c0a4-42ae-8530-210f9a948e9e': 'Tre posti letto · bagno privato esterno',
-}
 
 const PHONE = '3427004354'
 const WA_LINK = `https://wa.me/39${PHONE}`
@@ -216,7 +198,7 @@ export default function PrenotaClient() {
   const [recentPending, setRecentPending] = useState<Segment[]>([])
   const [allowSecondStay, setAllowSecondStay] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [errorMsg, setErrorMsg] = useState(demoErrore ? 'Errore di connessione. Riprova.' : '')
+  const [errorMsg, setErrorMsg] = useState(demoErrore ? 'Errore di connessione.' : '')
   // 'full' = davvero nessuna disponibilità, 'partial' = esiste un tratto
   // continuo più breve, 'tech' = qualsiasi altro problema. Prima ogni 409
   // diventava "tutto esaurito" anche quando qualche notte era libera.
@@ -315,10 +297,10 @@ export default function PrenotaClient() {
       const book = await callApi({ secondStayOk }, dateOverride)
       if (!book.res.ok) { showError(book.res, book.data, { ...form, ...dateOverride }) }
       else if (book.data.needsIntent) { setRecentPending(book.data.recentPending); setStep('secondStay') }
-      else if (book.data.needsConfirmation) { setProposal(book.data.solution); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata: controlli la sistemazione aggiornata prima di inviare.'); setStep('confirm') }
+      else if (book.data.needsConfirmation) { setProposalFreeRooms([]); setProposal(book.data.solution); setConfirmRoomId(book.data.solution[0]?.roomId || ""); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata.'); setStep('confirm') }
       else { showDone(book.data) }
     } catch {
-      setErrorMsg('Errore di connessione. Riprova.')
+      setErrorMsg('Errore di connessione.')
       setErrorKind('tech')
       setStep('error')
     } finally {
@@ -347,10 +329,10 @@ export default function PrenotaClient() {
       })
       if (!book.res.ok) { showError(book.res, book.data) }
       else if (book.data.needsIntent) { setRecentPending(book.data.recentPending); setStep('secondStay') }
-      else if (book.data.needsConfirmation) { setProposal(book.data.solution); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata: controlli la sistemazione aggiornata prima di inviare.'); setStep('confirm') }
+      else if (book.data.needsConfirmation) { setProposalFreeRooms([]); setProposal(book.data.solution); setConfirmRoomId(book.data.solution[0]?.roomId || ""); setProposalMultiRoom(book.data.multiRoom); setErrorMsg('La disponibilità è cambiata.'); setStep('confirm') }
       else { showDone(book.data) }
     } catch {
-      setErrorMsg('Errore di connessione. Riprova.')
+      setErrorMsg('Errore di connessione.')
       setErrorKind('tech')
       setStep('error')
     } finally {
@@ -375,13 +357,6 @@ export default function PrenotaClient() {
     const anno2 = y2 !== annoCorrente ? ` ${y2}` : ''
     if (m1 === m2 && y1 === y2) return `dal ${d1} al ${d2} ${MESI[m1 - 1]}${anno1}`
     return `dal ${d1} ${MESI[m1 - 1]}${anno1} al ${d2} ${MESI[m2 - 1]}${anno2}`
-  }
-
-  // "2026-08-21" → "21 ago": nel riepilogo l'anno è rumore
-  function formatDateShort(d: string) {
-    const months = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
-    const [, m, day] = d.split('-')
-    return `${Number(day)} ${months[Number(m) - 1]}`
   }
 
   const roomOptions = getRoomOptions(Number(form.numGuests)).sort((a,b)=>Object.keys(roomCards).indexOf(a.id)-Object.keys(roomCards).indexOf(b.id))
@@ -553,465 +528,106 @@ export default function PrenotaClient() {
     </main>
   }
 
-  return (
-    <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
-      <header className="hidden md:block bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div className="max-w-[clamp(1240px,92vw,1560px)] mx-auto px-8 py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-          <Link href="/" className="justify-self-start font-semibold hover:opacity-80 transition-opacity whitespace-nowrap text-[#007954]">← Indietro</Link>
-          <Link href="/" className="justify-self-center">
-            <Logo taglineMobileHome accent />
-          </Link>
-          <a href={waLink('Ciao Ania! Vorrei chiedere la disponibilità per un soggiorno a Casa Ania.')} target="_blank" rel="noopener noreferrer"
-            className="justify-self-end inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] transition-colors text-white text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap">
-            <MessageCircle size={17} strokeWidth={2} aria-hidden="true" /> Scrivi ad Ania
-          </a>
-        </div>
-      </header>
-      <header className="md:hidden bg-white border-b border-gray-100 sticky top-0 z-50">
-        <div className="max-w-2xl mx-auto px-4 py-4 grid grid-cols-[auto_1fr_auto] items-center gap-2">
-          <Link href="/" className="justify-self-start text-green-800 font-semibold hover:text-green-600 transition-colors whitespace-nowrap py-2">← Indietro</Link>
-          <Link href="/" className="justify-self-center">
-            <Logo compactOnMobile />
-          </Link>
-          <a href={waLink('Ciao Ania! Vorrei chiedere la disponibilità per un soggiorno a Casa Ania.')} target="_blank" rel="noopener noreferrer"
-            className="justify-self-end text-green-700 text-sm font-semibold whitespace-nowrap py-2">WhatsApp</a>
-        </div>
-      </header>
 
-      <div className={`max-w-2xl mx-auto px-4 pt-4 pb-8 ${step === 'done' || step === 'confirm' ? 'md:max-w-[clamp(1240px,92vw,1560px)] md:px-8 md:pt-16 md:pb-28' : 'md:pt-12 md:pb-28'}`}>
+  const guests = form.numGuests + (form.numGuests === '1' ? ' ospite' : ' ospiti')
+  const nameOf = (name?:string) => name?.split(' ').at(-1) || 'Camera'
+  const range = (s:{checkIn:string;checkOut:string}) => formatDate(s.checkIn)+' → '+formatDate(s.checkOut)
+  const requested = selectedRoom ? nameOf(selectedRoom.name) : 'Nessuna preferenza'
+  const separated = form.selectedNights && periodiDelleNotti(form.selectedNights).length>1
+  const gap = separated ? 'Le notti tra i periodi indicati sono escluse. Tra un periodo e l’altro dovrai lasciare la camera. ' : ''
+  const pending = 'La richiesta non è vincolante e non riserva la camera.'
+  const who = (form.firstName+' '+form.lastName).trim()
+  const chat = (text:string) => waLink('Ciao Ania! '+(who?'Sono '+who+'. ':'')+text)
+  const contact = (text:string,label='Scrivimi su WhatsApp ↗',style='primary') => <a className={style} href={chat(text)} target="_blank" rel="noopener noreferrer">{label}</a>
+  const action=(label:string,fn:()=>void,style='primary',disabled=false)=><button type="button" className={style} disabled={loading||disabled} onClick={fn}>{loading&&style==='primary'?'Attendi…':label}</button>
+  const edit = () => {
+    if(form.selectedNights || (step==='error' && errorKind==='partial')) setForm(f=>({...f,...(partialRequestedDates.checkIn?partialRequestedDates:{}),selectedNights:null}))
+    setStep('form')
+  }
+  const change = action('Cambia le date',edit,'link')
+  const home=<Link className="link" href="/">Torna alla home</Link>
 
-        {step === 'secondStay' && (() => {
-          const recentIn = recentPending.reduce((a, s) => (a === '' || s.checkIn < a ? s.checkIn : a), '')
-          const recentOut = recentPending.reduce((a, s) => (s.checkOut > a ? s.checkOut : a), '')
-          return (
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance">Abbiamo già una tua richiesta</h2>
-            <p className="text-[#3a3a35] text-base mb-6">
-              Abbiamo già una tua richiesta per il <strong>{formatDateShort(recentIn)} → {formatDateShort(recentOut)}</strong>. Vuoi <strong>aggiungere un altro soggiorno</strong>, o <strong>sostituire le date</strong> di quella di prima?
-            </p>
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
-              <p className="font-semibold text-[#1f3d2f] mb-3">La richiesta precedente</p>
-              {recentPending.map((seg, i) => (
-                <p key={i} className="text-sm text-[#3a3a35] mb-1">
-                  <strong>{seg.roomName}</strong>: {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
-                </p>
-              ))}
-              <div className="border-t border-gray-100 mt-3 pt-3">
-                <p className="font-semibold text-[#1f3d2f] mb-1">La nuova richiesta</p>
-                <p className="text-sm text-[#1f3d2f]">
-                  <strong>{selectedRoom ? selectedRoom.name : 'Nessuna preferenza'}</strong>: {' '}
-                  <strong>{formatDate(form.checkIn)} → {formatDate(form.checkOut)}</strong>
-                </p>
-              </div>
-            </div>
-            <button onClick={() => { setAllowSecondStay(true); submitRequest(true) }} disabled={loading}
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3 disabled:opacity-60">
-              {loading ? 'Invio...' : 'Aggiungi un altro soggiorno'}
-            </button>
-            <button onClick={() => { setSolution(recentPending); setDuplicate(true); setStep('done') }} disabled={loading}
-              className="block w-full border-2 border-gray-300 text-[#3a3a35] font-semibold py-3.5 rounded-2xl text-sm bg-white">
-              Sostituisci le date di quella di prima
-            </button>
-          </div>
-          )
-        })()}
-
-        {step === 'confirm' && (() => {
-          if (form.selectedNights) return (
-            <div className="text-center">
-              <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6">Le notti della sua richiesta</h2>
-              {errorMsg && <p role="alert" className="mb-4">{errorMsg}</p>}
-              <div className="bg-white rounded-2xl p-5 text-left border border-gray-100 mb-6">
-                <p className="font-semibold">Notti del {elencoNotti(form.selectedNights)}</p>
-                <p className="text-sm mt-2 mb-4">{nights} {nights === 1 ? 'notte' : 'notti'} in totale · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
-                {proposal.map((s, i) => <p key={i} className="text-sm mb-3"><strong>{s.roomName}</strong><br />Arrivo {formatDate(s.checkIn)} · Partenza {formatDate(s.checkOut)}</p>)}
-                {periodiDelleNotti(form.selectedNights).length > 1 && <p className="text-sm font-medium">Le altre notti sono escluse: tra questi periodi dovrà lasciare la camera.</p>}
-                {proposalMultiRoom && <p className="text-sm mt-3">Le notti selezionate prevedono camere diverse.</p>}
-              </div>
-              <button onClick={handleConfirm} disabled={loading} className="w-full min-h-12 bg-green-700 text-white font-semibold py-4 px-4 rounded-2xl disabled:opacity-60">{loading ? 'Invio...' : 'Invia un’unica richiesta per queste notti'}</button>
-              <button disabled={loading} onClick={() => { setStep('error'); setErrorKind('partial') }} className="w-full min-h-12 mt-3 underline">Modifica le notti selezionate</button>
-              <p className="text-sm text-[#6f6a5e] mt-5">La richiesta non riserva le camere. Ania ricontrollerà la disponibilità e le risponderà personalmente.</p>
-            </div>
-          )
-          // "Matrimoniale Allegra" → "Allegra": nella conversazione si dice
-          // "la camera Allegra", il tipo è già noto dal form
-          const shortName = (n?: string) => (n || '').split(' ').pop()
-          const preferred = shortName(ROOMS.find(r => r.id === form.preferredRoomId)?.name)
-          const p = proposal.length === 1 ? roomPricing(proposal[0].roomId, Number(form.numGuests)) : null
-
-          // Una sola camera alternativa: schermata "alternativa disponibile"
-          // col design approvato — annuncio, card con foto e conto, azioni
-          if (!proposalMultiRoom && proposalFreeRooms.length <= 1 && preferred) {
-            const alt = proposal[0]
-            const altShort = shortName(alt?.roomName)
-            const totale = p ? p.totalPerNight * nights : 0
-            return (
-              <div>
-                <section className="text-center md:text-left md:mb-[64px]" aria-labelledby="titolo-alternativa">
-                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full md:bg-[#e1f0e8] md:text-[#007954]">
-                    Disponibilità verificata
-                  </span>
-                  <h2 id="titolo-alternativa" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-6 md:mb-5">
-                    Abbiamo trovato un&rsquo;alternativa per&nbsp;te
-                  </h2>
-                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto md:mx-0 md:max-w-none md:text-[19px] md:leading-[1.4]">
-                    {/* {' '} esplicito: questo compilatore scarta lo spazio
-                        dopo un tag inline a fine parola */}
-                    La camera <strong className="text-[#1f3d2f]">{preferred}</strong>{' '}non è più disponibile per le tue date,
-                    ma c&rsquo;è una buona notizia: abbiamo ancora una soluzione pronta ad accoglierti.
-                  </p>
-                </section>
-
-                <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
-                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camera libera</p>
-                <article className="bg-white rounded-[22px] overflow-hidden shadow-[0_14px_40px_rgba(31,61,47,0.10)] mt-7 mb-[26px] text-left md:mt-0 md:mb-0" aria-labelledby="nome-camera">
-                  <div className="flex items-center gap-3.5 p-4 sm:gap-[18px] sm:p-5">
-                    {ROOM_FOTO[alt?.roomId || ''] && (
-                      <Image src={ROOM_FOTO[alt.roomId]} alt={`Camera ${alt.roomName}`} width={130} height={130}
-                        className="w-[104px] h-[104px] sm:w-[130px] sm:h-[130px] object-cover rounded-[14px] flex-none" />
-                    )}
-                    <div>
-                      <p className="font-extrabold text-[0.68rem] tracking-[0.11em] uppercase text-[#2d6a4f]">Disponibile</p>
-                      <h3 id="nome-camera" className="font-semibold text-[1.3rem] sm:text-[1.45rem] text-[#1f3d2f] mt-1 mb-0.5">{alt?.roomName}</h3>
-                      {ROOM_DETTAGLI[alt?.roomId || ''] && (
-                        <p className="text-[0.92rem] text-[#4a5248]">{ROOM_DETTAGLI[alt.roomId]}</p>
-                      )}
-                    </div>
-                  </div>
-                  {p && nights > 0 && (
-                    <div className="border-t border-dashed border-[#e9e4d8] px-5 py-[18px]">
-                      <p className="font-extrabold text-[0.68rem] tracking-[0.11em] uppercase text-[#8a8f86] mb-3">Il tuo soggiorno</p>
-                      <p className="flex justify-between text-[0.97rem] text-[#4a5248] mb-2">
-                        <span>€{p.totalPerNight} × {nights} {nights === 1 ? 'notte' : 'notti'}</span>
-                        <span>€{totale}</span>
-                      </p>
-                      <p className="flex justify-between items-baseline border-t border-[#e9e4d8] pt-3 mt-1">
-                        <strong className="text-[#1f3d2f]">Totale</strong>
-                        <strong className="text-[1.25rem] text-[#1f3d2f] md:text-[#007954]">€{totale}</strong>
-                      </p>
-                    </div>
-                  )}
-                </article>
-
-                <div className="md:col-start-2">
-                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px] md:text-left md:text-[19px] md:text-[#2f2f2a]">
-                  Ti piace questa soluzione? Invia la richiesta per bloccare la
-                  disponibilità, oppure modifica le date per verificare anche le altre camere.
-                </p>
-
-                <div className="sm:max-w-[480px] sm:mx-auto md:max-w-none md:mx-0 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-3">
-                  <button onClick={handleConfirm} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-colors text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60 md:w-auto md:px-8 md:bg-[#007954] md:hover:bg-[#006b4a] md:shadow-none">
-                    {loading ? 'Invio...' : `Invia la richiesta per la camera ${altShort}`}
-                  </button>
-                  <button onClick={() => setStep('form')} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-colors text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3 md:w-auto md:mt-0 md:px-0 md:bg-transparent md:hover:bg-transparent md:border-0 md:shadow-none md:underline md:text-[#007954]">
-                    ← Cambia le date del soggiorno
-                  </button>
-                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px] md:basis-full md:text-left md:text-[15px] md:mt-2">
-                    La richiesta non è vincolante: ti confermiamo noi su WhatsApp.
-                  </p>
-                </div>
-                </div>
-                </div>
-              </div>
-            )
-          }
-
-          // Più camere libere: stesse card del design "alternativa
-          // disponibile", ma selezionabili — il conto segue la scelta
-          if (!proposalMultiRoom && proposalFreeRooms.length > 1) {
-            const chosenId = confirmRoomId || proposal[0]?.roomId || proposalFreeRooms[0].id
-            const chosen = proposalFreeRooms.find(r => r.id === chosenId)
-            const cp = roomPricing(chosenId, Number(form.numGuests))
-            const chosenShort = shortName(chosen?.name)
-            const QUANTE = ['due', 'tre', 'quattro']
-            const quante = QUANTE[proposalFreeRooms.length - 2] || String(proposalFreeRooms.length)
-            return (
-              <div>
-                <section className="text-center md:text-left md:mb-[64px]" aria-labelledby="titolo-alternative">
-                  <span className="inline-block bg-[#eaf2ed] text-[#2d6a4f] font-extrabold text-[0.72rem] tracking-[0.12em] uppercase px-3.5 py-[7px] rounded-full md:bg-[#e1f0e8] md:text-[#007954]">
-                    Disponibilità verificata
-                  </span>
-                  <h2 id="titolo-alternative" className="font-semibold text-[#1f3d2f] text-[clamp(2.05rem,6vw,2.5rem)] leading-[1.15] mt-[18px] mb-3.5 md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-6 md:mb-5">
-                    Abbiamo trovato {quante}{' '}alternative per&nbsp;te
-                  </h2>
-                  <p className="text-[#4a5248] text-base leading-[1.65] max-w-[34rem] mx-auto md:mx-0 md:max-w-none md:text-[19px] md:leading-[1.4]">
-                    {preferred
-                      ? <>La camera <strong className="text-[#1f3d2f]">{preferred}</strong>{' '}non è più disponibile per le tue date,
-                          ma c&rsquo;è una buona notizia: queste camere sono libere. Scegli quella che preferisci.</>
-                      : <>Per le tue date queste camere sono libere. Scegli quella che preferisci.</>}
-                  </p>
-                </section>
-
-                <div className="md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:gap-y-[64px] md:max-w-[1100px] md:items-start">
-                <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Camera libera</p>
-                <div className="mt-7 mb-[26px] space-y-3 md:mt-0 md:mb-0" role="radiogroup" aria-label="Camere disponibili">
-                  {proposalFreeRooms.map(room => {
-                    const rp = roomPricing(room.id, Number(form.numGuests))
-                    if (!rp) return null
-                    const selected = room.id === chosenId
-                    return (
-                      <button key={room.id} type="button" role="radio" aria-checked={selected}
-                        onClick={() => setConfirmRoomId(room.id)}
-                        className={`w-full flex items-center gap-3.5 p-4 text-left rounded-[22px] bg-white border-2 transition-[border-color,transform] duration-200 active:scale-[0.98] ${selected ? 'border-[#2d6a4f] md:border-[#007954] shadow-[0_14px_40px_rgba(31,61,47,0.10)]' : 'border-transparent shadow-[0_2px_10px_rgba(31,61,47,0.06)]'}`}>
-                        {ROOM_FOTO[room.id] && (
-                          <Image src={ROOM_FOTO[room.id]} alt={`Camera ${room.name}`} width={88} height={88}
-                            className="w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] object-cover rounded-[14px] flex-none" />
-                        )}
-                        <span className="block min-w-0 flex-1">
-                          <span className="block font-semibold text-[1.15rem] sm:text-[1.3rem] text-[#1f3d2f]">{room.name}</span>
-                          {ROOM_DETTAGLI[room.id] && (
-                            <span className="block text-[0.85rem] text-[#4a5248] mt-0.5">{ROOM_DETTAGLI[room.id]}</span>
-                          )}
-                          <span className="block text-[0.97rem] text-[#1f3d2f] font-semibold mt-1 md:font-bold md:text-[#007954]">€{rp.totalPerNight} <span className="font-normal text-[#8a8f86]">a notte</span></span>
-                        </span>
-                        <span aria-hidden="true"
-                          className={`flex-none w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 ${selected ? 'bg-[#2d6a4f] md:bg-[#007954]' : 'border-[1.5px] border-[#e9e4d8]'}`}>
-                          {selected && (
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                          )}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-
-                {cp && nights > 0 && (
-                  <>
-                  <p className="hidden md:block md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:text-[#1f3d2f] md:[font-family:var(--font-aboreto),serif]">Il tuo soggiorno</p>
-                  <div className="bg-white rounded-[22px] shadow-[0_14px_40px_rgba(31,61,47,0.10)] px-5 py-[18px] mb-[26px] text-left md:bg-transparent md:shadow-none md:p-0 md:mb-0 md:rounded-none md:text-[17px]">
-                    <p className="md:hidden font-extrabold text-[0.68rem] tracking-[0.11em] uppercase text-[#8a8f86] mb-3">Il tuo soggiorno</p>
-                    <p className="flex justify-between text-[0.97rem] text-[#4a5248] mb-2">
-                      <span>Camera {chosenShort}</span>
-                      <span>€{cp.totalPerNight} / notte</span>
-                    </p>
-                    <p className="flex justify-between text-[0.97rem] text-[#4a5248] mb-2">
-                      <span>€{cp.totalPerNight} × {nights} {nights === 1 ? 'notte' : 'notti'}</span>
-                      <span>€{cp.totalPerNight * nights}</span>
-                    </p>
-                    <p className="flex justify-between items-baseline border-t border-[#e9e4d8] pt-3 mt-1">
-                      <strong className="text-[#1f3d2f]">Totale</strong>
-                      <strong className="text-[1.25rem] text-[#1f3d2f] md:text-[#007954]">€{cp.totalPerNight * nights}</strong>
-                    </p>
-                  </div>
-                  </>
-                )}
-
-                <div className="md:col-start-2">
-                <p className="text-center text-[#4a5248] text-base leading-[1.6] mb-[22px] md:text-left md:text-[19px] md:text-[#2f2f2a]">
-                  Hai scelto? Invia la richiesta per bloccare la disponibilità,
-                  oppure modifica le date del soggiorno.
-                </p>
-
-                <div className="sm:max-w-[480px] sm:mx-auto md:max-w-none md:mx-0 md:flex md:flex-wrap md:items-center md:gap-x-6 md:gap-y-3">
-                  <button onClick={handleConfirm} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-[#2d6a4f] hover:bg-[#275e46] transition-[background-color,transform] duration-200 active:scale-[0.98] text-white font-semibold text-[1.05rem] shadow-[0_10px_24px_rgba(45,106,79,0.28)] disabled:opacity-60 md:w-auto md:px-8 md:bg-[#007954] md:hover:bg-[#006b4a] md:shadow-none">
-                    {loading ? 'Invio...' : `Invia la richiesta per la camera ${chosenShort}`}
-                  </button>
-                  <button onClick={() => setStep('form')} disabled={loading}
-                    className="block w-full text-center rounded-full py-[17px] px-6 bg-white hover:bg-[#fbf9f4] transition-[background-color,transform] duration-200 active:scale-[0.98] text-[#1f3d2f] font-semibold text-[1.05rem] border-[1.5px] border-[#e9e4d8] shadow-[0_2px_8px_rgba(31,61,47,0.05)] mt-3 md:w-auto md:mt-0 md:px-0 md:bg-transparent md:hover:bg-transparent md:border-0 md:shadow-none md:underline md:text-[#007954]">
-                    ← Cambia le date del soggiorno
-                  </button>
-                  <p className="text-center text-[0.85rem] text-[#8a8f86] mt-[18px] md:basis-full md:text-left md:text-[15px] md:mt-2">
-                    La richiesta non è vincolante: ti confermiamo noi su WhatsApp.
-                  </p>
-                </div>
-                </div>
-                </div>
-              </div>
-            )
-          }
-
-          // Cambio camera a metà soggiorno
-          return (
-            <div className="text-center">
-              <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance">
-                {preferred ? 'La camera che hai scelto non è disponibile' : 'Abbiamo controllato la disponibilità'}
-              </h2>
-              <p className="text-[#3a3a35] text-base mb-4">
-                {preferred ? <>Per le date che hai scelto la camera <strong>{preferred}</strong> non è più disponibile per l&apos;intero soggiorno.</> : <>Per le date che hai scelto nessuna camera è libera per l&apos;intero soggiorno.</>}{' '}
-                Possiamo ospitarti con un <strong>cambio camera</strong>:
-              </p>
-              <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-left mb-4">
-                {proposal.map((seg, i) => (
-                  <p key={i} className="text-sm text-[#3a3a35] mb-1">
-                    <strong>{seg.roomName}</strong>: {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
-                  </p>
-                ))}
-              </div>
-              <p className="text-[#6f6a5e] text-xs mb-6">Al cambio pensiamo noi: ti aiutiamo a spostare le tue cose.</p>
-              <p className="text-[#3a3a35] text-base font-semibold mb-4">
-                Vuoi procedere con questa soluzione o preferisci modificare le date del soggiorno?
-              </p>
-              <button onClick={handleConfirm} disabled={loading}
-                className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-base disabled:opacity-60 mb-3">
-                {loading ? 'Invio...' : 'Invia la richiesta'}
-              </button>
-              <button onClick={() => setStep('form')} disabled={loading}
-                className="block w-full border-2 border-gray-300 text-[#3a3a35] font-semibold py-3.5 rounded-2xl text-sm bg-white">
-                ← Cambia le date del soggiorno
-              </button>
-            </div>
-          )
-        })()}
-
-        {step === 'done' && (
-          <div className="text-center md:text-left">
-            {duplicate ? (
-              <>
-                <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mt-0 md:mb-5">
-                  Richiesta già ricevuta!
-                </h2>
-                <p className="text-[#3a3a35] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-[64px]">
-                  È già arrivata sul telefono di Ania. <strong className="text-black">A breve ti risponderà direttamente su WhatsApp</strong> per confermare la richiesta.
-                </p>
-              </>
-            ) : (
-              <>
-                {/* Spunta disegnata nei colori Casa Ania, come le icone della
-                    home: mai emoji (cambiano aspetto da telefono a telefono) */}
-                <div className="mx-auto mt-2 mb-5 w-20 h-20 rounded-full flex items-center justify-center md:mx-0 md:mt-0 md:mb-8 md:!bg-[#e1f0e8]" style={{ backgroundColor: '#e7f0ea' }}>
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="md:stroke-[#007954]">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </div>
-                <h2 className="text-3xl font-semibold text-[#1f3d2f] mb-3 text-balance md:font-normal md:text-[54px] md:leading-[1.05] md:tracking-[-0.04em] md:text-[#007954] md:[font-family:var(--font-aboreto),serif] md:mb-5">Richiesta inviata!</h2>
-                <p className="text-[#3a3a35] text-base mb-6 md:text-[19px] md:leading-[1.4] md:mb-[64px]">
-                  {/* A capo prima del numero solo su mobile; il numero non si
-                      spezza mai su due righe */}
-                  Ania ti contatterà su WhatsApp al numero <br className="sm:hidden" />
-                  <strong className="whitespace-nowrap">{formatPhoneDisplay(form.phone)}</strong> entro pochi minuti.
-                </p>
-              </>
-            )}
-
-            {duplicate ? (
-              /* Stesse date: si mostra solo la richiesta in lavorazione.
-                 Date sovrapposte ma diverse: prima la richiesta appena
-                 digitata, sotto quella precedente, così l'ospite ha subito
-                 il quadro di tutte e due (voluto da Ania, ago 2026) */
-              <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
-                {!dupIdentical && (
-                  <>
-                    <p className="font-semibold text-[#3a3a35] mb-3 md:text-[20px]">La tua nuova richiesta</p>
-                    <p className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
-                      <strong>{selectedRoom ? selectedRoom.name : 'Nessuna preferenza'}</strong><br />
-                      {formatDate(form.checkIn)} → {formatDate(form.checkOut)}
-                    </p>
-                    <div className="border-t border-gray-100 mt-3 pt-3" />
-                  </>
-                )}
-                <p className="font-semibold text-[#3a3a35] mb-3 md:text-[20px]">{dupIdentical ? 'In lavorazione' : 'La richiesta precedente'}</p>
-                {solution.map((seg, i) => (
-                  <p key={i} className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
-                    <strong>{seg.roomName}</strong><br />
-                    {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
-                  </p>
-                ))}
-              </div>
-            ) : (
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6 md:bg-transparent md:shadow-none md:border-0 md:p-0 md:rounded-none md:mb-[48px] md:grid md:grid-cols-[2fr_3fr] md:gap-x-14 md:max-w-[1100px]">
-              <p className="font-semibold text-[#1f3d2f] mb-3 md:font-normal md:text-[27px] md:leading-[1.08] md:tracking-[-0.04em] md:mb-0 md:[font-family:var(--font-aboreto),serif]">Riepilogo</p>
-              <div className="md:text-[17px]">
-              <p className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">{form.firstName} {form.lastName} · {form.numGuests} {Number(form.numGuests) === 1 ? 'persona' : 'persone'}</p>
-              <p className="text-sm text-[#3a3a35] mb-3 capitalize">{periodSummary}</p>
-              {form.selectedNights && <p className="text-sm mb-3">Solo queste {nights} {nights === 1 ? 'notte' : 'notti'}. Le altre notti sono escluse dalla richiesta.</p>}
-              {multiRoom || (form.selectedNights && solution.length > 1) ? (
-                <>
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3">
-                    <p className="text-amber-800 text-sm font-semibold mb-1">{multiRoom ? 'Soggiorno con cambio camera' : 'Periodi richiesti'}</p>
-                    <p className="text-amber-700 text-xs">
-                      {multiRoom ? 'Le notti richieste prevedono più camere.' : 'Le notti tra un periodo e l’altro sono escluse.'} Ania ricontrollerà personalmente la sistemazione.
-                    </p>
-                  </div>
-                  {solution.map((seg, i) => (
-                    <div key={i} className="text-sm text-[#3a3a35] mb-1 md:text-[18px] md:leading-[1.45] md:mb-2">
-                      <strong>{seg.roomName}</strong>: {formatDate(seg.checkIn)} → {formatDate(seg.checkOut)}
-                    </div>
-                  ))}
-                </>
-              ) : (
-                <p className="text-sm text-[#3a3a35]"><strong>{solution[0]?.roomName}</strong></p>
-              )}
-              </div>
-            </div>
-            )}
-
-            {duplicate && (
-              <p className="text-sm text-[#3a3a35] mb-4 md:text-[19px] md:leading-[1.5] md:text-[#2f2f2a] md:bg-[#e1f0e8] md:border md:border-[#b4d8c5] md:rounded-2xl md:p-7 md:mb-8">
-                <strong className="text-black">Hai già inviato una richiesta con date che coincidono o si sovrappongono a queste.</strong><br />
-                Se vuoi cambiare camera, modificare le date oppure chiarire quale richiesta tenere, <strong className="text-black">scrivi ad Ania su WhatsApp</strong> usando il pulsante qui sotto. Ti aiuterà a sistemare tutto.
-              </p>
-            )}
-            <a href={duplicate
-              ? (dupIdentical
-                  ? waLink(`Ciao Ania! Ho appena inviato nuovamente la mia richiesta per ${dupPrevSummary}. Vedo che ne avevo già inviata una uguale. Puoi considerare valida una sola richiesta. Grazie!`)
-                  : waLink(`Ciao Ania! Ho già una richiesta per ${dupPrevSummary}, e ora ho inviato una nuova richiesta per ${selectedRoom ? `la ${selectedRoom.name}` : 'una camera'}, dal ${formatDate(form.checkIn)} al ${formatDate(form.checkOut)}. Mi aiuti a sistemare le due richieste? Grazie!`))
-              : waLink(`Ciao Ania! Ho appena inviato una richiesta dal sito a nome di ${form.firstName} ${form.lastName}, per ${requestSummary}${!multiRoom && solution[0]?.roomName ? `, per la ${solution[0].roomName}` : ''}. Rimango in attesa della tua conferma. Grazie!`)}
-              target="_blank" rel="noopener noreferrer"
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3 md:inline-flex md:items-center md:gap-2 md:w-auto md:px-8 md:rounded-full md:text-base md:mb-0 md:bg-[#25D366] md:hover:bg-[#1ebe5a]">
-              <MessageCircle size={19} strokeWidth={2} aria-hidden="true" className="hidden md:block" />
-              {duplicate ? 'Scrivi ad Ania su WhatsApp' : 'Scrivi su WhatsApp'}
-            </a>
-            <Link href="/" className="inline-block text-sm font-semibold text-[#23231e] underline py-2 md:ml-8 md:text-base md:text-[#007954]">Torna alla home</Link>
-          </div>
-        )}
-
-        {step === 'error' && errorKind === 'partial' && partialAvailability && (
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-6 text-balance">
-              Purtroppo sono disponibili solo alcune notti
-            </h2>
-            <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-left mb-6">
-              <p className="text-[#3a3a35] text-base leading-relaxed">
-                Non possiamo ospitarla per tutto il periodo richiesto, <strong>{formatPeriodo(partialRequestedDates.checkIn, partialRequestedDates.checkOut)}</strong>.{' '}
-                Al momento possiamo proporle soltanto queste notti:
-              </p>
-              <NottiDisponibili checkIn={partialRequestedDates.checkIn} checkOut={partialRequestedDates.checkOut} periodi={partialAlternatives}
-                selezionate={partialSelection} onChange={setPartialSelection} disabled={loading} />
-              <div className="mt-5 rounded-xl bg-[#f5f3eb] p-4" aria-live="polite">
-                <p className="font-semibold text-[#1f3d2f]">{partialSelection.length ? `${partialSelection.length} ${partialSelection.length === 1 ? 'notte selezionata' : 'notti selezionate'}` : 'Selezioni almeno una notte'}</p>
-                {partialSelection.length > 0 && <p className="text-sm mt-1">Notti del {elencoNotti(partialSelection)}</p>}
-                {periodiDelleNotti(partialSelection).map(p => <p key={p.arrivo} className="text-sm text-[#6f6a5e] mt-2">Arrivo {formatDate(p.arrivo)} · Partenza {formatDate(p.partenza)}</p>)}
-                {periodiDelleNotti(partialSelection).length > 1 && <p className="text-sm mt-3 font-medium">Sono periodi separati: le notti tra un periodo e l’altro non sono incluse.</p>}
-              </div>
-            </div>
-            <p className="text-[#3a3a35] text-base leading-relaxed mb-8">
-              Vuole comunque inviare la richiesta per queste notti?
-            </p>
-            <button onClick={handlePartialAccept} disabled={loading || partialSelection.length === 0}
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-base mb-3 disabled:opacity-60">
-              {loading ? 'Verifica disponibilità...' : 'Prosegui con le notti selezionate'}
-            </button>
-            <button onClick={() => { setPartialAvailability(null); setForm(f => ({ ...f, ...partialRequestedDates, selectedNights: null })); setStep('form') }} disabled={loading}
-              className="block w-full border-2 border-gray-300 text-[#3a3a35] font-semibold py-3.5 rounded-2xl text-sm bg-white">
-              ← Preferisco cambiare le date
-            </button>
-            <p className="text-sm text-[#6f6a5e] leading-relaxed mt-5">
-              La richiesta non è vincolante e non riserva la camera. Ania verificherà personalmente la disponibilità e le risponderà su WhatsApp o per telefono.
-            </p>
-          </div>
-        )}
-
-        {step === 'error' && errorKind === 'tech' && (
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-4 text-balance">Qualcosa non ha funzionato</h2>
-            <p className="text-[#3a3a35] text-base mb-2">La tua richiesta non è stata inviata.</p>
-            {errorMsg && <p className="text-[#3a3a35] text-base mb-6">{errorMsg}</p>}
-            <button onClick={() => setStep('form')}
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-sm mb-3">
-              ← Riprova
-            </button>
-            <a href={waLink(`Ciao Ania! Ho provato a prenotare dal sito ma c'è stato un problema tecnico. Vorrei ${requestSummary}.`)}
-              target="_blank" rel="noopener noreferrer"
-              className="inline-block text-sm text-green-700 font-semibold underline py-2">
-              Oppure scrivici su WhatsApp: ti rispondiamo subito
-            </a>
-          </div>
-        )}
-
-      </div>
-    </main>
-  )
+  const part=(label:string,id:string|undefined,dates:string,key:string)=>{
+    const info=id?roomCards[id]:undefined
+    const room=ROOMS.find(r=>r.id===id)
+    return <div key={key} className="part">{info&&<Image src={info.photo} width={240} height={156} alt=""/>}<span><small>{label}</small><br/><b>{room?'Camera '+nameOf(room.name):'Nessuna preferenza'}</b></span><i>{dates}</i></div>
+  }
+  const compare=(items:Segment[]) => <>{items.map((r,i)=>part('Già ricevuta',r.roomId,range(r),String(i)))}{part('Nuova richiesta',selectedRoom?.id,periodSummary,'new')}</>
+  function card(id:string,dates:React.ReactNode,count:number){
+    const room=ROOMS.find(r=>r.id===id)
+    const info=roomCards[id]
+    const price=roomPricing(id,Number(form.numGuests))
+    const duration=count+(count===1?' notte':' notti')
+    if(!room||!info)return <div className="simple">{dates} · {duration} · {guests}</div>
+    return <div className="card">
+      <Image src={info.photo} width={960} height={600} alt={room.name} sizes="(max-width:800px) 90vw,340px"/>
+      <section><h2>Camera {nameOf(room.name)}</h2><small>{info.desc}{price?.extraBed?' · Letto aggiuntivo incluso':''}</small>
+      <div className="line"><CalendarDays/>{dates}</div><div className="line"><Users/>{guests} · {duration}</div></section>
+      {price&&<div className="amount"><small>Totale soggiorno</small><b>{price.totalPerNight*count} €</b><small>{duration} × {price.totalPerNight} €</small></div>}
+    </div>
+  }
+  const segments=(items:Segment[])=>{
+    if(!items.length)return <div className="simple">{periodSummary} · {guests}</div>
+    if(items.every(r=>r.roomId===items[0].roomId)){
+      const days=[...new Set(items.flatMap(r=>nottiDelPeriodo(r.checkIn,r.checkOut)))].sort()
+      return card(items[0].roomId,<span>{periodiDelleNotti(days).map(r=><span style={{display:'block'}} key={r.arrivo}>{formatPeriodo(r.arrivo,r.partenza).replace(/^dal/,'Dal')}</span>)}</span>,days.length)
+    }
+    return items.map((r,i)=>part('Periodo '+(i+1),r.roomId,range(r),String(i)))
+  }
+  function screen(title:React.ReactNode,description:React.ReactNode,rows:React.ReactNode,buttons:React.ReactNode,note:React.ReactNode,options?:React.ReactNode){
+    return <div className="requestResult">
+      <header>{step==='done'?<Link href="/">← Indietro</Link>:action('← Indietro',edit,'link')}<strong>Casa Ania<small>AFFITTACAMERE</small></strong><a href={chat('Vorrei informazioni per '+requestSummary+'.')} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></header>
+      <main aria-busy={loading}>
+        <h1>{title}</h1><p>{description}</p>{options&&<div className="pair">{options}</div>}
+        <article aria-live="polite">{rows}{note&&<div className="status"><Info/>{note}</div>}</article>
+        <footer>{buttons}</footer>
+      </main>
+    </div>
+  }
+  if(step==='secondStay'){
+    const old=recentPending.map(s=>s.roomName+' '+range(s)).join(', ')
+    return screen(<>Un altro <em>soggiorno?</em></>,'Ho già ricevuto una tua richiesta. Vuoi aggiungere un secondo soggiorno o cambiare le date del primo?',compare(recentPending),
+    <><button className="primary" disabled={loading} onClick={()=>{setAllowSecondStay(true);submitRequest(true)}}>{loading?"Attendi…":"Aggiungi un soggiorno"}</button>{contact('Vorrei modificare la richiesta per '+old+'. Le nuove date sono '+periodSummary+' ('+requested+', '+guests+').','Modifica le date su WhatsApp','link')}</>,
+    'Per sostituire le date, scrivimi quali vuoi tenere.')
+  }
+  if(step==='done'){
+    if(duplicate){
+      const message=dupIdentical?'Ho già inviato la richiesta per '+dupPrevSummary+'. Puoi considerare valida una sola richiesta.':'Ho già una richiesta per '+dupPrevSummary+'. Ora vorrei '+requested+', '+requestSummary+'. Mi aiuti a sistemare le due richieste?'
+      return screen(<>Richiesta <em>già ricevuta</em></>,dupIdentical?`${form.firstName ? form.firstName + ', ho' : 'Ho'} già ricevuto la tua richiesta. Ti risponderò al più presto su WhatsApp.`:dupSameDates?'Per queste date ho già ricevuto una richiesta per un’altra camera. Scrivimi per dirmi quale preferisci.':'Le nuove date si sovrappongono a quelle che mi hai già inviato. Scrivimi su WhatsApp per dirmi quale periodo preferisci.',
+      dupIdentical?segments(solution):compare(solution),<>{contact(message)}{home}</>,'La richiesta precedente resta invariata. Attendi la mia conferma.')
+    }
+    return screen(<>Richiesta <em>ricevuta</em></>,<>Grazie, {form.firstName}! Ti risponderò al più presto su WhatsApp al numero <b>{formatPhoneDisplay(form.phone)}</b>.</>,
+    segments(solution),
+    <>{contact('Ho appena inviato una richiesta per '+requestSummary+'. '+dupPrevSummary+'.')}{home}</>,
+    gap+(multiRoom?'Il soggiorno prevede camere diverse. ':'')+'La richiesta non è ancora una prenotazione. Attendi la mia conferma su WhatsApp.')
+  }
+  if(step==='confirm'){
+    const review=<>{errorMsg&&<span role="alert">{errorMsg} </span>}Controlla le date di arrivo e partenza per ogni periodo prima di inviare la richiesta.</>
+    if(form.selectedNights||proposalMultiRoom||proposal.length>1){
+      return screen(form.selectedNights?<>Le notti <em>che hai scelto</em></>:<>Soggiorno con <em>cambio camera</em></>,<>{proposalMultiRoom&&'Per queste notti ti propongo camere diverse. '}{review}</>,
+      segments(proposal),<><button className="primary" disabled={loading} onClick={handleConfirm}>{loading?"Attendi…":"Invia la richiesta"}</button>{form.selectedNights? action('Modifica la selezione',()=>{setErrorKind('partial');setStep('error')},'link'):change}</>,gap+pending)
+    }
+    const many=proposalFreeRooms.length>1
+    const id=confirmRoomId||proposal[0]?.roomId
+    const room=nameOf(ROOMS.find(r=>r.id===id)?.name)
+    return screen(many?<>Scegli la tua <em>camera</em></>:<>Una camera <em>per te</em></>,<>{selectedRoom&&requested+' è occupata. '}{many?'Queste camere sono disponibili per tutto il soggiorno.':'Per le stesse date è disponibile '+room+'. '+roomCards[id]?.desc}</>,
+    card(id,formatPeriodo(form.checkIn,form.checkOut).replace(/^dal/,'Dal'),nights),
+    <><button className="primary" disabled={loading} onClick={handleConfirm}>{loading?"Attendi…":"Invia la richiesta per "+room}</button>{change}</>,pending,
+    many&&proposalFreeRooms.map(r=><button type="button" className="choice" key={r.id} aria-pressed={id===r.id} disabled={loading} onClick={()=>setConfirmRoomId(r.id)}>
+    <Image src={roomCards[r.id].photo} width={152} height={116} alt=""/><div><b>{nameOf(r.name)}</b><small>{roomCards[r.id].desc}</small></div><span>{roomPricing(r.id,Number(form.numGuests))?.totalPerNight} €<small>a notte</small></span></button>))
+  }
+  if(errorKind==='partial'&&partialAvailability){
+    const periods=periodiDelleNotti(partialSelection)
+    const available=partialAlternatives.flatMap(p=>p.solution)
+    const chosen=partialSelection.map(day=>available.find(r=>day>=r.checkIn&&day<r.checkOut))
+    const one=chosen[0]?.roomId
+    const dates=<span>{periods.map(p=><span style={{display:'block'}} key={p.arrivo}>{range({checkIn:p.arrivo,checkOut:p.partenza})}</span>)}</span>
+    return screen(<>Alcune notti <em>disponibili</em></>,<>Non c’è disponibilità per tutto il soggiorno {formatPeriodo(partialRequestedDates.checkIn,partialRequestedDates.checkOut)}. Scegli le notti che ti interessano.</>,
+    one&&chosen.every(r=>r?.roomId===one)?card(one,dates,partialSelection.length):<div className="simple">{partialSelection.length?dates:'Nessuna notte selezionata'}</div>,
+    <><button className="primary" disabled={loading||!partialSelection.length} onClick={handlePartialAccept}>{loading?"Attendi…":"Controlla le notti scelte"}</button>{change}</>,(periods.length>1?'Le notti tra i periodi indicati sono escluse. ':'')+pending,
+    <NottiDisponibili checkIn={partialRequestedDates.checkIn} checkOut={partialRequestedDates.checkOut} periodi={partialAlternatives} selezionate={partialSelection} onChange={setPartialSelection} disabled={loading}/>)
+  }
+  const search=<div className="simple"><h2>La tua ricerca</h2>{periodSummary} · {guests}</div>
+  return screen(<>Invio <em>da verificare</em></>,<>{errorMsg&&<span role="alert">{errorMsg} </span>}Scrivimi su WhatsApp prima di riprovare, così possiamo verificare se la richiesta è arrivata.</>,search,
+  <>{contact('Ho avuto un problema con la richiesta per '+requestSummary+'. Puoi verificare se è arrivata?')}{action('Torna al modulo',edit,'link')}</>,null)
 }
