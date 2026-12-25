@@ -104,6 +104,19 @@ export default function RoomPageMobile({
           {serviceIcons && <svg className="hidden md:block" aria-hidden="true" viewBox="0 0 24 24"><path strokeLinejoin="round" d={serviceIcons[i]}/></svg>}{d}
         </li>)}</ul></div>
       </section>
+      <section id="humanitas">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M37 18c0 10-13 22-13 22S11 28 11 18a13 13 0 1 1 26 0Z"/>
+          <circle cx="24" cy="18" r="4.8"/>
+          <path d="M12 37C1 42 13 45 24 45s23-3 12-8"/>
+        </svg>
+        <div>
+          <h2>A due passi da Humanitas</h2>
+          <p>Da Casa Ania alla palazzina 8 dell’ospedale Humanitas di Rozzano sono circa <b>140 metri</b>, appena <b>2 minuti a piedi</b>.</p>
+          <Link href="/dormire-vicino-humanitas">Come arrivare e dove parcheggiare <span>→</span>
+          </Link>
+        </div>
+      </section>
       {related}
     </main>
     <footer><Link href="/#camere">← Tutte le camere</Link>Via Liguria 26 · Fizzonasco, Pieve Emanuele<a href="/info">Info utili →</a>
