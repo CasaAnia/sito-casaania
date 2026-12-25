@@ -4,9 +4,9 @@ import Image from 'next/image'
 import GuideAnchor from './GuideAnchor'
 import './guide.css'
 const TITLE =
-  'Dormire vicino a Humanitas Rozzano: la guida per chi arriva da fuori'
+  'Dormire vicino a Humanitas Rozzano – A 140 m | Casa Ania'
 const DESCRIPTION =
-  "Quanto dista, quanto costa e come si arriva: la guida pratica per chi deve dormire vicino all'ospedale Humanitas di Rozzano per un ricovero, un intervento o un ciclo di visite."
+  'Camere con bagno privato da 70 € a notte, a circa 2 minuti a piedi dalla palazzina 8 di Humanitas. Parcheggio pubblico gratuito a 150 m e transfer su richiesta.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -87,22 +87,21 @@ export default function DormireVicinoHumanitas() {
               <br />
               <span>a Humanitas</span>
             </h1>
-            <div className="distance">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              Circa 2 minuti a piedi dalla palazzina 8
+            <div className="facts">
+              <div>
+                <b>140 metri</b>dalla palazzina 8
+              </div>
+              <div>
+                <b>2 minuti</b>circa a piedi
+              </div>
+              <div>
+                <b>da 70 €</b>a notte
+              </div>
             </div>
             <p>
-              Da Casa Ania sono appena 140 metri. Tra una visita e l’altra puoi
-              tornare in camera, riposarti e raggiungere di nuovo l’ospedale a
-              piedi.
+              Se vieni a Rozzano per una visita o per accompagnare un familiare,
+              da Casa Ania puoi raggiungere la palazzina 8 di Humanitas a piedi
+              e tornare in camera tra un appuntamento e l’altro.
             </p>
             <Link className="btn" href="/prenota">
               Chiedi disponibilità →
@@ -196,6 +195,74 @@ export default function DormireVicinoHumanitas() {
             </svg>
           </figure>
         </article>
+        <h2 id="camere">Le camere di Casa Ania</h2>
+        <div className="rooms">
+          <Link href="/camere/ambra">
+            <Image
+              alt=""
+              width={540}
+              height={350}
+              sizes="(max-width:800px) 43vw,270px"
+              src="/home-ania/fb91281a126654.webp"
+            />
+            <span>Ambra →</span>
+            <div className="spec">
+              1–3 ospiti
+              <br />
+              Bagno in camera
+            </div>
+            <b className="cost">da 80 € / notte</b>
+          </Link>
+          <Link href="/camere/lena">
+            <Image
+              alt=""
+              width={540}
+              height={350}
+              sizes="(max-width:800px) 43vw,270px"
+              src="/home-ania/a0a276e46a8467.webp"
+            />
+            <span>Lena →</span>
+            <div className="spec">
+              1–4 ospiti
+              <br />
+              Bagno privato esterno
+            </div>
+            <b className="cost">da 80 € / notte</b>
+          </Link>
+          <Link href="/camere/allegra">
+            <Image
+              alt=""
+              width={540}
+              height={350}
+              sizes="(max-width:800px) 43vw,270px"
+              src="/home-ania/027a47fbf0253f.webp"
+            />
+            <span>Allegra →</span>
+            <div className="spec">
+              1–3 ospiti
+              <br />
+              Bagno in camera
+            </div>
+            <b className="cost">da 80 € / notte</b>
+          </Link>
+          <Link href="/camere/singola">
+            <Image
+              alt=""
+              width={540}
+              height={350}
+              sizes="(max-width:800px) 43vw,270px"
+              src="/home-ania/ce4d63cbf78bc6.webp"
+            />
+            <span>Amelia →</span>
+            <div className="spec">
+              1–2 ospiti
+              <br />
+              Bagno in camera
+            </div>
+            <b className="cost">da 70 € / notte</b>
+          </Link>
+        </div>
+
         <div className="places">
           <div>
             <b>Casa Ania</b>
@@ -216,6 +283,36 @@ export default function DormireVicinoHumanitas() {
           Prima di partire, controlla la palazzina indicata sul foglio
           dell’appuntamento. I tempi a piedi cambiano in base all’ingresso.
         </p>
+        <div className="life">
+          <section>
+            <h2>Se accompagni un familiare</h2>
+            <p>
+              Quando un familiare è ricoverato a Humanitas, può capitare di
+              avere qualche ora libera tra una visita e l’altra. Puoi rientrare
+              a Casa Ania per riposarti, fare una doccia o cambiarti e poi
+              tornare in ospedale a piedi.
+            </p>
+            <p>
+              Se arrivate in due e preferite letti separati, scrivimi prima di
+              prenotare. Ti aiuterò a scegliere la camera più adatta.
+            </p>
+            <a href="#camere">Confronta le camere ↑</a>
+          </section>
+          <section>
+            <h2>A Humanitas senza auto</h2>
+            <p>
+              Da Milano puoi prendere la metropolitana verde M2 fino a Piazza
+              Abbiategrasso e proseguire con il bus 230 fino alla fermata Via
+              Manzoni (Ospedale).
+            </p>
+            <p>
+              Se arrivi in treno o in aereo e preferisci un trasferimento
+              diretto, scrivimi da dove parti e a che ora arrivi. Ti farò sapere
+              disponibilità e prezzo.
+            </p>
+            <a href="#via1">Vedi il percorso con i mezzi ↓</a>
+          </section>
+        </div>
         <div className="split">
           <div>
             <h2>Come arrivare</h2>
@@ -480,7 +577,10 @@ export default function DormireVicinoHumanitas() {
                 </p>
                 <ul>
                   <li>
-                    • Camera singola: <strong>70 €</strong> a notte
+                    • Amelia per una persona: <strong>70 €</strong> a notte
+                  </li>
+                  <li>
+                    • Amelia per due persone: <strong>75 €</strong> a notte
                   </li>
                   <li>
                     • Camera matrimoniale: <strong>80 €</strong> a notte
@@ -594,49 +694,6 @@ export default function DormireVicinoHumanitas() {
               </div>
             </details>
           </div>
-        </div>
-        <h2>Le camere</h2>
-        <div className="rooms">
-          <Link href="/camere/ambra">
-            <Image
-              alt=""
-              width={540}
-              height={350}
-              sizes="(max-width:800px) 43vw,270px"
-              src="/home-ania/fb91281a126654.webp"
-            />
-            Ambra →
-          </Link>
-          <Link href="/camere/lena">
-            <Image
-              alt=""
-              width={540}
-              height={350}
-              sizes="(max-width:800px) 43vw,270px"
-              src="/home-ania/a0a276e46a8467.webp"
-            />
-            Lena →
-          </Link>
-          <Link href="/camere/allegra">
-            <Image
-              alt=""
-              width={540}
-              height={350}
-              sizes="(max-width:800px) 43vw,270px"
-              src="/home-ania/027a47fbf0253f.webp"
-            />
-            Allegra →
-          </Link>
-          <Link href="/camere/singola">
-            <Image
-              alt=""
-              width={540}
-              height={350}
-              sizes="(max-width:800px) 43vw,270px"
-              src="/home-ania/ce4d63cbf78bc6.webp"
-            />
-            Amelia →
-          </Link>
         </div>
         <div className="faq">
           <h2>Domande frequenti</h2>

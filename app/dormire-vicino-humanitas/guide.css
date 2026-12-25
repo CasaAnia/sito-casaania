@@ -311,3 +311,91 @@
     }
   }
 }
+
+.aniaGuide .facts {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  margin: 24px 0 18px;
+  font: 15px/1.4 var(--font-instrument);
+  color: #476357;
+}
+.aniaGuide .facts div + div {
+  border-left: 1px solid #c5dace;
+  padding-left: 16%;
+}
+.aniaGuide .facts b {
+  display: block;
+  color: #007954;
+  font: 600 clamp(21px, 2vw, 28px) / 1.35 var(--font-instrument);
+  margin-bottom: 3px;
+}
+.aniaGuide .life {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding: 38px 0;
+  border-block: 1px solid #d6e2da;
+  margin-top: 35px;
+}
+.aniaGuide .life section {
+  display: flex;
+  flex-direction: column;
+}
+.aniaGuide .life p {
+  margin: 0 0 13px;
+}
+.aniaGuide .life a {
+  margin-top: auto;
+}
+.aniaGuide .spec {
+  font: 16px/1.5 var(--font-instrument);
+  color: #344f45;
+  margin: 6px 0;
+}
+.aniaGuide .cost {
+  font: 700 17px var(--font-instrument);
+}
+.aniaGuide .rooms a:hover {
+  text-decoration: none;
+}
+.aniaGuide .rooms a:hover span {
+  text-decoration: underline;
+}
+.aniaGuide #camere {
+  scroll-margin: 20px;
+}
+@media (max-width: 800px) {
+  .aniaGuide .facts {
+    margin: 0;
+    font-size: clamp(11px, 3.35vw, 15px);
+  }
+  .aniaGuide .facts b {
+    font-size: clamp(17px, 5.25vw, 24px);
+  }
+  .aniaGuide .facts div + div {
+    padding-left: 12%;
+  }
+  .aniaGuide .life {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 27px 0;
+    margin-top: 26px;
+  }
+  .aniaGuide .spec {
+    font-size: 14px;
+  }
+  .aniaGuide .cost {
+    font: 600 16px var(--font-instrument);
+  }
+  .aniaGuide .rooms {
+    row-gap: 26px;
+  }
+}
+.aniaGuide .rooms {
+  margin-bottom: 36px;
+}
+@media (max-width: 800px) {
+  .aniaGuide .rooms {
+    margin-bottom: 26px;
+  }
+}
