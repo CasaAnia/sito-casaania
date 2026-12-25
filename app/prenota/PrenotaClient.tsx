@@ -1,6 +1,7 @@
 'use client'
 
 import './availability.css'
+import './full.css'
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -528,6 +529,30 @@ export default function PrenotaClient() {
     </div>
   }
 
+  if (step === 'error' && errorKind === 'full') {
+    const chat = waLink(`Ciao Ania! Sul sito risulta tutto pieno ${formatPeriodo(form.checkIn, form.checkOut)}. Se dovesse liberarsi una camera, potresti avvisarmi? Mi chiamo ${form.firstName} ${form.lastName}. Grazie mille!`)
+    return <main className="fullStay">
+      <header>
+        <button onClick={() => setStep('form')}>← Indietro</button>
+        <Link href="/">Casa Ania<small>AFFITTACAMERE</small></Link>
+        <a href={chat} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </header>
+      <section>
+        <h1>Camere <em>al completo</em></h1>
+        <p>Per il periodo che hai scelto ho già tutte le camere prenotate. Mi dispiace davvero non poterti accogliere questa volta.</p>
+        <p>Mi auguro di poterti ospitare molto presto, magari per un prossimo soggiorno.</p>
+        <article>
+          <h2>La tua ricerca</h2>
+          {formatPeriodo(form.checkIn, form.checkOut).replace(/^dal /, '')} · {form.numGuests} {Number(form.numGuests) === 1 ? 'ospite' : 'ospiti'} · {nights} {nights === 1 ? 'notte' : 'notti'}
+        </article>
+        <footer>
+          <a href={chat} target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp ↗</a>
+          <button onClick={() => setStep('form')}>Cambia le date</button>
+        </footer>
+      </section>
+    </main>
+  }
+
   return (
     <main className="min-h-screen text-[#3a3a35]" style={{ backgroundColor: '#f9f6f1' }}>
       <header className="hidden md:block bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -966,30 +991,6 @@ export default function PrenotaClient() {
             <p className="text-sm text-[#6f6a5e] leading-relaxed mt-5">
               La richiesta non è vincolante e non riserva la camera. Ania verificherà personalmente la disponibilità e le risponderà su WhatsApp o per telefono.
             </p>
-          </div>
-        )}
-
-        {step === 'error' && errorKind === 'full' && (
-          <div className="text-center">
-            <h2 className="text-3xl font-semibold text-[#1f3d2f] mt-4 mb-7 text-balance">Ci dispiace, per queste date siamo al completo</h2>
-            <p className="text-[#3a3a35] text-base mb-4">
-              Dal <strong className="text-black">{formatPeriodo(form.checkIn, form.checkOut).replace(/^dal /, '')}</strong> tutte le nostre camere sono già occupate.
-            </p>
-            <p className="text-[#3a3a35] text-base mb-4">
-              Se queste sono proprio le date che desideri, <strong className="text-black">non rinunciare ancora al tuo soggiorno.</strong>
-            </p>
-            <p className="text-[#3a3a35] text-base mb-9">
-              Puoi lasciare ad Ania il tuo nome e numero di telefono su WhatsApp. <strong className="text-black">Se si dovesse liberare una camera, sarà felice di contattarti personalmente.</strong>
-            </p>
-            <button onClick={() => setStep('form')}
-              className="block w-full bg-green-700 hover:bg-green-800 transition-colors text-white font-semibold py-4 rounded-2xl text-base mb-4">
-              Prova con altre date
-            </button>
-            <a href={waLink(`Ciao Ania! Sul sito risulta tutto pieno ${formatPeriodo(form.checkIn, form.checkOut)}. Se dovesse liberarsi una camera, potresti avvisarmi? Mi chiamo ${form.firstName} ${form.lastName}. Grazie mille!`)}
-              target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 text-sm text-green-700 font-semibold underline py-2">
-              <MessageCircle size={17} strokeWidth={2} aria-hidden="true" /> Scrivi ad Ania su WhatsApp
-            </a>
           </div>
         )}
 
