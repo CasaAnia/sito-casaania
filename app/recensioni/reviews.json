@@ -124,28 +124,21 @@
       "name": "Sandro T.",
       "text": "Ottima struttura",
       "rating": 5
-    }
-  ],
-  "TripAdvisor": [
-    {
-      "name": "Antonella P.",
-      "rating": 5,
-      "text": "Ottima struttura, ottima esperienza, qualità prezzo il top. La signora Ania una splendida persona."
     },
     {
-      "name": "Rosanna C.",
+      "name": "Wojciech R.",
       "rating": 5,
-      "text": "Ottima la nostra esperienza in Casa Granata. La signora Ania è stata accogliente e disponibile e molto empatica."
+      "text": ""
     },
     {
-      "name": "Lulu R.",
+      "name": "Dana D.",
       "rating": 5,
-      "text": "Ottima struttura, ottima posizione, molto pulita e proprietario molto disponibile e attento alle esigenze dei clienti."
+      "text": ""
     },
     {
-      "name": "Martina M.",
-      "rating": 4,
-      "text": "Camera pulita e dotata di un terrazzino. Personale cordiale e disponibile... a pochi minuti dall'Humanitas."
+      "name": "Barbara F.",
+      "rating": 5,
+      "text": ""
     }
   ]
 }

@@ -3,12 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import reviews from './reviews.json'
 
 const google = reviews.Google.map((r) => ({ ...r, source: 'Google' }))
-const trip = reviews.TripAdvisor.map((r) => ({ ...r, source: 'TripAdvisor' }))
-const filters = [
-  { name: 'Tutte', items: [...google, ...trip] },
-  { name: 'Google', items: google },
-  { name: 'TripAdvisor', items: trip },
-]
+const comments = google.filter((r) => r.text)
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -65,12 +60,10 @@ function Featured({ text, rating }: { text: string; rating: number }) {
   )
 }
 export default function Reviews({ children }: { children: React.ReactNode }) {
-  const [filter, setFilter] = useState(0)
   const [pos, setPos] = useState(0)
-  const list = filters[filter].items
-  const current = list[pos]
+  const current = comments[pos]
   function move(n: number) {
-    setPos((p) => (p + n + list.length) % list.length)
+    setPos((p) => (p + n + comments.length) % comments.length)
   }
   return (
     <>
@@ -101,29 +94,15 @@ export default function Reviews({ children }: { children: React.ReactNode }) {
         </aside>
       </div>
       <div className="tools">
-        <nav aria-label="Filtra recensioni">
-          {filters.map(({ name, items }, i) => (
-            <button
-              key={name}
-              aria-pressed={i === filter}
-              onClick={() => {
-                setFilter(i)
-                setPos(0)
-              }}
-            >
-              {name} · {items.length}
-            </button>
-          ))}
-        </nav>
-        <small>25 delle 27 valutazioni Google includono un commento.</small>
+        <small>{comments.length} delle {google.length} valutazioni Google includono un commento.</small>
       </div>
       <div className="grid">
-        {list
+        {google
           .filter((r) => r !== current)
           .map((r) => (
             <article key={r.name}>
               <Stars rating={r.rating} />
-              <p>{r.text}</p>
+              {r.text && <p>{r.text}</p>}
               <div className="by">
                 <b>{r.name}</b>
                 <em>{r.source}</em>

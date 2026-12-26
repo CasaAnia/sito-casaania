@@ -12,7 +12,7 @@ const pages: { path: string; updated: string; priority: number; changeFrequency:
   { path: '/camere/lena', updated: '2026-12-26', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/camere/singola', updated: '2026-12-26', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/prenota', updated: '2026-12-26', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/recensioni', updated: '2026-12-25', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/recensioni', updated: '2026-12-26', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/info', updated: '2026-12-26', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privacy', updated: '2026-12-25', priority: 0.2, changeFrequency: 'yearly' },
   { path: '/cookie', updated: '2026-12-25', priority: 0.2, changeFrequency: 'yearly' },

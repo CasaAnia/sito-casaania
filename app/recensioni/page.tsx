@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import reviews from './reviews.json'
 import Reviews from './Reviews'
 import './reviews.css'
 
 export const metadata = {
   title: 'Recensioni – Casa Ania | Affittacamere a 140 m da Humanitas Rozzano',
   description:
-    "Cosa dicono i nostri ospiti: recensioni raccolte su Google e su TripAdvisor. Camere pulite e accoglienti a 140 metri dall'ospedale Humanitas di Rozzano.",
+    "Cosa dicono i nostri ospiti: recensioni raccolte su Google. Camere pulite e accoglienti a 140 metri dall'ospedale Humanitas di Rozzano.",
   alternates: { canonical: '/recensioni' },
 }
 
@@ -28,7 +29,7 @@ export default function Page() {
           <b>5,0 / 5</b>
           <div className="stars">★★★★★</div>
           <a href="https://maps.google.com/?cid=12687762198889638693">
-            27 valutazioni Google ↗
+            {reviews.Google.length} valutazioni Google ↗
           </a>
         </div>
         <Reviews>

@@ -161,6 +161,9 @@ html:has(.guestReviews) {
     margin: 14px 0 22px;
     flex: 1;
   }
+  article .stars + .by {
+    margin-top: 16px;
+  }
   article .by {
     align-items: baseline;
   }
