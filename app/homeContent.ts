@@ -180,8 +180,8 @@ blockquote{font:21px/1.45 I;letter-spacing:0}
 .three>div{border-color:#9bb8a4;scroll-margin-top:100px}
 #dove{background:#f5efe4}
 summary{font:600 21px I}
-footer{background:#007954;color:#f9f6f1}
-footer h2,footer h3,footer small,footer a:hover{color:white}
+footer#contatti{background:#e2ece4;color:#007954}
+#contatti h2,#contatti h3,#contatti small,#contatti a{color:#007954}
 footer .btn{color:#007954;background:white}
 
 @media(max-width:1240px){header{flex-wrap:wrap}
@@ -261,7 +261,7 @@ body,header,.intro{background:#fff}
 #casa{scroll-margin-top:6vh}
 #recensioni{background:#F2F8F6}
 .soft .copy+div{border-color:#DBDEE6}
-footer#contatti{color:#fff}
+#contatti hr{border-color:#00795440}
 #casa.split.soft,#dove,#recensioni,.rail{background:#fff;color:#3a3a35}
 .rail{border-bottom:1px solid #c9dbd3}
 .rail svg,#casa .house svg,#casa .outline,#casa small,#dove small,#dove .copy a:not(.btn){color:#007954}
@@ -281,8 +281,8 @@ header .contact:hover{text-decoration:underline;background:none}
 
 #camere article .btn,footer .btn,footer .outline{background:transparent;color:#007954;border:0;border-top:1px solid #d5e4dc;border-radius:0;text-align:left;padding:13px 0;font-weight:600}
 #camere article .btn:after{content:" ↗"}
-footer .btn,footer .outline{color:white;border:0;text-decoration:underline}
-footer .btn:hover{background:none;color:white}
+footer .btn,footer .outline{color:#007954;border:0;text-decoration:underline}
+#contatti a:hover{background:none;color:#00543b}
 .maplink{color:#007954}
 
 #dock{position:fixed;bottom:22px;right:22px;z-index:12;display:flex;gap:12px}
@@ -347,7 +347,7 @@ h3{font-size:30px}
 summary{font-size:23px}
 details{padding:16px 0}
 footer{padding-bottom:80px}
-footer#contatti{box-shadow:0 0 0 100vmax #007954;clip-path:inset(0 -100vmax)}
+footer#contatti{box-shadow:0 0 0 100vmax #e2ece4;clip-path:inset(0 -100vmax)}
 small{font-size:14px}
 
 }
